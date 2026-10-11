@@ -1,3 +1,4 @@
+// Sustained star-mass decline detector. Independent of adapting clear anchors.
 #pragma once
 #include <algorithm>
 #include <cmath>
@@ -26,8 +27,7 @@ class MassDeclineDetector {
             for (int i = 0; i < 3; ++i) last[i] = values[(head + Capacity - 1 - i) % Capacity];
             return median(last, 3);
         }
-        // Three one-minute blocks reject spikes and isolated steps. Actual median sample times
-        // determine %/minute, so irregular guide cadence does not change the threshold's meaning.
+        // Three one-minute blocks reject spikes and isolated steps; %/minute comes from the actual sample times.
         bool estimate(int64_t t, float threshold, float& rate, float& reference, bool& sustained) const {
             float blocks[3][Capacity], offsets[3][Capacity];
             int sizes[3] = {};
@@ -62,7 +62,7 @@ class MassDeclineDetector {
             }
             return true;
         }
-    } history, input;
+    } history, input, overlap;   // overlap: ensemble readings taken with the latest primary inputs
     float threshold = 0.f, reference = -1.f, candidateReference = -1.f;
     double level = 1., segmentCarry = 1., segmentReference = -1.;
     unsigned generation = 0;
@@ -74,7 +74,7 @@ public:
     bool latched = false, usesEnsemble = false;
     void reset() { *this = MassDeclineDetector{}; }
     void resume(bool newSource = false) {
-        input.clear(); lastSampleMs = 0;
+        input.clear(); overlap.clear(); lastSampleMs = 0;
         if (newSource) {
             healthySince = 0;
             if (latched) {
@@ -107,7 +107,8 @@ public:
         }
         const bool haveMass = std::isfinite(mass) && mass > 0.f;
         const bool haveMulti = std::isfinite(multi) && multi > 0.f;
-        if ((!sourceChosen && (haveMass || haveMulti)) || (!usesEnsemble && haveMulti)) {
+        // Without a primary reading there is no overlap: start from the ensemble's own first median.
+        if ((!sourceChosen && (haveMass || haveMulti)) || (!usesEnsemble && haveMulti && !haveMass)) {
             resume(true); usesEnsemble = haveMulti; sourceChosen = true;
         }
         if (!sourceChosen || !(usesEnsemble ? haveMulti : haveMass)) {
@@ -126,6 +127,7 @@ public:
         } else if (observing) {
             observedMs += dt;
         }
+        // Keep raw noise in the significance window; median filtering is only for the published ratio.
         const double next = segmentCarry * (current / segmentReference);
         if (!std::isfinite(next) || next <= 0. || next > 1.e30) { resume(); return; }
         level = next;
@@ -144,5 +146,16 @@ public:
             }
         }
         ratio = latched ? (float) (level / reference) : -1.f;
+        if (usesEnsemble) return;
+        if (!haveMulti) { overlap.clear(); return; }
+        // Prefer the ensemble once three frames carry both sources.
+        overlap.push(multi, t);
+        if (overlap.count < 3) return;
+        const Window joined = overlap;
+        resume(true);
+        usesEnsemble = sourceChosen = true;
+        input = joined;
+        segmentReference = input.recent();
+        lastSampleMs = t;
     }
 };
