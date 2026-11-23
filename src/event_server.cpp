@@ -2764,6 +2764,7 @@ static void get_mount_caps(JObj& response, const json_value* params)
     response << NV("CanMoveAxisRA", canMoveAxisRA);
     response << NV("CanMoveAxisDec", canMoveAxisDec);
     response << NV("CanSync", pPointingSource->CanSync());
+    response << NV("CanSetPierSide", pPointingSource->CanSetSideOfPier());
     std::vector<Scope::AxisRate> axisRates;
     if (!pPointingSource->GetAxisRates(GUIDE_RA, &axisRates))
     {
@@ -3610,6 +3611,62 @@ static void get_mount_destination_side_of_pier(JObj& response, const json_value 
     JObj rslt;
     rslt << NV("pier_side", pier_side_name(side));
     response << jrpc_result(rslt);
+}
+
+static void set_mount_side_of_pier(JObj& response, const json_value *params)
+{
+    Params p("pier_side", params);
+    const json_value *val = p.param("pier_side");
+    PierSide side = PIER_SIDE_UNKNOWN;
+    if (val && val->type == JSON_STRING)
+    {
+        if (strcmp(val->string_value, "east") == 0)
+            side = PIER_SIDE_EAST;
+        else if (strcmp(val->string_value, "west") == 0)
+            side = PIER_SIDE_WEST;
+    }
+    if (side == PIER_SIDE_UNKNOWN)
+    {
+        response << jrpc_error(JSONRPC_INVALID_PARAMS, "expected pier_side param \"east\" or \"west\"");
+        return;
+    }
+
+    if (!pPointingSource || !pPointingSource->IsConnected())
+    {
+        response << jrpc_error(1, "mount not connected");
+        return;
+    }
+
+    if (pFrame->pGuider && pFrame->pGuider->IsCalibratingOrGuiding())
+    {
+        response << jrpc_error(1, "cannot set side of pier while calibrating or guiding");
+        return;
+    }
+
+    if (!pPointingSource->CanSetSideOfPier())
+    {
+        response << jrpc_error(1, "mount does not support setting side of pier");
+        return;
+    }
+
+    if (pPointingSource->CanCheckSlewing() && pPointingSource->Slewing())
+    {
+        response << jrpc_error(1, "mount is slewing");
+        return;
+    }
+
+    if (pPointingSource->SideOfPier() == side)
+    {
+        Debug.Write(wxString::Format("set_mount_side_of_pier: already %s\n", pier_side_name(side)));
+        response << jrpc_result(0);
+        return;
+    }
+
+    wxString errMsg;
+    if (!pPointingSource->SetSideOfPier(side, &errMsg))
+        response << jrpc_result(0);
+    else
+        response << jrpc_error(1, errMsg.empty() ? "failed to set side of pier" : errMsg);
 }
 
 static void get_site_coords(JObj& response, const json_value *params)
@@ -4490,6 +4547,7 @@ static bool handle_request(JRpcCall& call)
         { "get_drift_measurement", &get_drift_measurement, EXT_PROTOCOL_SOLAR2 },
         { "get_mount_side_of_pier", &get_mount_side_of_pier, EXT_PROTOCOL_SOLAR2 },
         { "get_mount_destination_side_of_pier", &get_mount_destination_side_of_pier, EXT_PROTOCOL_SOLAR2 },
+        { "set_mount_side_of_pier", &set_mount_side_of_pier, EXT_PROTOCOL_SOLAR2 },
         { "is_parked", &is_parked, EXT_PROTOCOL_SOLAR2 },
         { "park", &park, EXT_PROTOCOL_SOLAR2 },
         { "unpark", &unpark, EXT_PROTOCOL_SOLAR2 },

@@ -44,6 +44,7 @@
 
 # include "comdispatch.h"
 
+# include <atomic>
 # include <condition_variable>
 # include <mutex>
 # include <thread>
@@ -88,6 +89,7 @@ class ScopeASCOM : public Scope
     bool m_canSetRightAscensionRate;
     bool m_canMoveAxis[2];
     bool m_canSync;
+    bool m_canSetPierSide;
 
     bool m_abortSlewWhenGuidingStuck;
     bool m_checkForSyncPulseGuide;
@@ -96,6 +98,9 @@ class ScopeASCOM : public Scope
     std::mutex m_respondingThreadLock;
     std::condition_variable m_respondingThreadWake;
     bool m_respondingThreadStop;
+
+    std::thread m_pierSideThread;
+    std::atomic<bool> m_pierSideBusy;
 
     wxString m_choice; // name of chosen scope
 
@@ -107,6 +112,8 @@ class ScopeASCOM : public Scope
     void StartRespondingThread();
     void StopRespondingThread();
     void RespondingThreadLoop();
+    void PierSideThreadMain(PierSide side);
+    void JoinPierSideThread();
 
 public:
     ScopeASCOM(const wxString& choice);
@@ -168,6 +175,8 @@ public:
     bool DoesRefraction(bool *refraction) override;
     PierSide SideOfPier() override;
     PierSide DestinationSideOfPier(double ra, double dec) override;
+    bool CanSetSideOfPier() override;
+    bool SetSideOfPier(PierSide side, wxString *errMsg = nullptr) override;
 };
 
 #endif // GUIDE_ASCOM

@@ -2592,6 +2592,19 @@ PierSide Scope::SideOfPier()
     return PIER_SIDE_UNKNOWN;
 }
 
+bool Scope::CanSetSideOfPier()
+{
+    return false;
+}
+
+bool Scope::SetSideOfPier(PierSide side, wxString *errMsg)
+{
+    POSSIBLY_UNUSED(side);
+    if (errMsg)
+        *errMsg = "mount does not support setting side of pier";
+    return true; // error
+}
+
 // Sanity check that guide speeds reported by mount are sensible
 bool Scope::ValidGuideRates(double RAGuideRate, double DecGuideRate)
 {

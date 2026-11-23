@@ -75,6 +75,7 @@ ScopeASCOM::ScopeASCOM(const wxString& choice)
     m_canMoveAxis[GUIDE_RA] = false;
     m_canMoveAxis[GUIDE_DEC] = false;
     m_canSync = false;
+    m_canSetPierSide = false;
 
     dispid_connected = DISPID_UNKNOWN;
     dispid_ispulseguiding = DISPID_UNKNOWN;
@@ -97,12 +98,14 @@ ScopeASCOM::ScopeASCOM(const wxString& choice)
     dispid_trackingrate = DISPID_UNKNOWN;
 
     m_respondingThreadStop = false;
+    m_pierSideBusy = false;
 }
 
 ScopeASCOM::~ScopeASCOM()
 {
     EventServer::CancelMoveAxisWorkers(this);
     StopRespondingThread();
+    JoinPierSideThread();
 }
 
 static wxString displayName(const wxString& ascomName)
@@ -363,6 +366,11 @@ bool ScopeASCOM::Connect()
             dispid_sideofpier = DISPID_UNKNOWN;
         }
 
+        Variant vCanSetPierSide;
+        m_canSetPierSide = dispid_sideofpier != DISPID_UNKNOWN && pScopeDriver.GetProp(&vCanSetPierSide, L"CanSetPierSide") &&
+            vCanSetPierSide.boolVal == VARIANT_TRUE;
+        Debug.Write(wxString::Format("ASCOM scope CanSetPierSide is %s\n", m_canSetPierSide ? "true" : "false"));
+
         if (!pScopeDriver.GetDispatchId(&dispid_destinationsideofpier, L"DestinationSideOfPier"))
         {
             Debug.Write("cannot get dispid_destinationsideofpier\n");
@@ -604,6 +612,7 @@ bool ScopeASCOM::Disconnect()
 
         EventServer::CancelMoveAxisWorkers(this);
         StopRespondingThread();
+        JoinPierSideThread();
 
         // Setting the Connected property to false will cause the scope to be disconnected for all
         // ASCOM clients that are connected to the scope, and we do not want this!
@@ -1490,6 +1499,9 @@ bool ScopeASCOM::Slewing()
             throw ERROR_INFO("ASCOM Scope: Cannot check Slewing when not connected to mount");
         }
 
+        if (m_pierSideBusy)
+            return true;
+
         GITObjRef scope(m_gitEntry);
         bReturn = IsSlewing(&scope);
     }
@@ -1989,6 +2001,12 @@ bool ScopeASCOM::CanCheckResponding()
 
 bool ScopeASCOM::CheckResponding(wxString *error, unsigned int *code)
 {
+    if (m_pierSideBusy)
+    {
+        Debug.Write("ASCOM Scope: responding check skipped, side of pier change in progress\n");
+        return true;
+    }
+
     GITObjRef scope(m_gitEntry);
     Variant vRes;
     if (!scope.GetProp(&vRes, dispid_rightascension))
@@ -2705,6 +2723,98 @@ PierSide ScopeASCOM::DestinationSideOfPier(double ra, double dec)
     Debug.Write(wxString::Format("ScopeASCOM::DestinationSideOfPier(%.6f, %.6f) returns %d\n", ra, dec, pierSide));
 
     return pierSide;
+}
+
+bool ScopeASCOM::CanSetSideOfPier()
+{
+    return IsConnected() && m_canSetPierSide;
+}
+
+bool ScopeASCOM::SetSideOfPier(PierSide side, wxString *errMsg)
+{
+    bool bError = false;
+    if (errMsg)
+        errMsg->Clear();
+
+    try
+    {
+        if (!IsConnected())
+        {
+            throw ERROR_INFO("ASCOM Scope: cannot set side of pier when not connected");
+        }
+
+        if (!m_canSetPierSide)
+        {
+            throw THROW_INFO("ASCOM Scope: not capable of setting side of pier");
+        }
+
+        if (side != PIER_SIDE_EAST && side != PIER_SIDE_WEST)
+        {
+            throw THROW_INFO("ASCOM Scope: invalid side of pier");
+        }
+
+        if (m_pierSideBusy)
+        {
+            throw THROW_INFO("ASCOM Scope: side of pier change already in progress");
+        }
+
+        JoinPierSideThread();
+        m_pierSideBusy = true;
+        try
+        {
+            m_pierSideThread = std::thread(&ScopeASCOM::PierSideThreadMain, this, side);
+        }
+        catch (const std::exception& e)
+        {
+            m_pierSideBusy = false;
+            throw ERROR_INFO("ASCOM Scope: cannot start the side of pier thread: " + wxString(e.what()));
+        }
+    }
+    catch (const wxString& Msg)
+    {
+        if (errMsg)
+            *errMsg = Msg;
+        bError = true;
+    }
+
+    Debug.Write(wxString::Format("ScopeASCOM::SetSideOfPier(%d) %s\n", side, bError ? "refused" : "started"));
+
+    return bError;
+}
+
+void ScopeASCOM::PierSideThreadMain(PierSide side)
+{
+    HRESULT hr = CoInitializeEx(NULL, COINIT_MULTITHREADED);
+    wxStopWatch swatch;
+    wxString err;
+    {
+        GITObjRef scope(m_gitEntry);
+        if (!scope.PutProp(dispid_sideofpier, (LONG) side))
+            err = ExcepMsg(scope.Excep());
+    }
+    Debug.Write(wxString::Format("ScopeASCOM: SideOfPier set to %d %s after %ld ms%s\n", side,
+                                 err.empty() ? "returned" : "failed", swatch.Time(), err.empty() ? "" : ": " + err));
+    m_pierSideBusy = false;
+    if (!err.empty())
+        pFrame->Alert(wxString::Format(_("The mount did not change side of pier: %s"), err));
+    if (SUCCEEDED(hr))
+        CoUninitialize();
+}
+
+void ScopeASCOM::JoinPierSideThread()
+{
+    if (!m_pierSideThread.joinable())
+        return;
+    wxStopWatch swatch;
+    if (wxThread::IsMain())
+    {
+        HANDLE h = (HANDLE) m_pierSideThread.native_handle();
+        DWORD index;
+        CoWaitForMultipleHandles(COWAIT_DISPATCH_CALLS, INFINITE, 1, &h, &index);
+    }
+    m_pierSideThread.join();
+    if (swatch.Time() > 100)
+        Debug.Write(wxString::Format("ASCOM Scope: waited %ld ms for the side of pier change\n", swatch.Time()));
 }
 
 #endif /* GUIDE_ASCOM */
