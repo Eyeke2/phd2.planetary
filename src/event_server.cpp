@@ -2910,9 +2910,21 @@ static void sync_coordinates(JObj& response, const json_value* params)
         return;
     }
 
+    if (pFrame->pGuider && pFrame->pGuider->IsCalibratingOrGuiding())
+    {
+        response << jrpc_error(1, "cannot sync to coordinates while calibrating or guiding");
+        return;
+    }
+
     if (!pPointingSource->CanSync())
     {
         response << jrpc_error(1, "mount does not support sync to coordinates");
+        return;
+    }
+
+    if (pPointingSource->CanCheckSlewing() && pPointingSource->Slewing())
+    {
+        response << jrpc_error(1, "mount is slewing");
         return;
     }
 
