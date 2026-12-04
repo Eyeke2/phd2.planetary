@@ -261,6 +261,20 @@ static bool IsCustomRateInputKey(int keyCode)
     return (keyCode >= '0' && keyCode <= '9') || keyCode == '.' || keyCode == '+' || keyCode == '-';
 }
 
+static int PlanetToolMaxBinning()
+{
+    return pCamera ? (pCamera->Name == "Simulator" ? 1 : pCamera->MaxHwBinning) : 1;
+}
+
+static void SelectCameraBinning(wxChoice *binningCtrl)
+{
+    int const cameraBinning = pCamera ? pCamera->GetBinning() : 1;
+    int const maxBinning = wxMin((int) binningCtrl->GetCount(), PlanetToolMaxBinning());
+    int const sel = cameraBinning >= 1 && cameraBinning <= maxBinning ? cameraBinning - 1 : wxNOT_FOUND;
+    if (binningCtrl->GetSelection() != sel)
+        binningCtrl->SetSelection(sel);
+}
+
 PlanetToolWin::PlanetToolWin()
     : wxDialog(pFrame, wxID_ANY, wxGetTranslation(TITLE), wxDefaultPosition, wxDefaultSize, wxCAPTION | wxCLOSE_BOX),
       m_planetaryTimer(this), pSolarSystemObj(&pFrame->pGuider->m_SolarSystemObject), m_MouseHoverFlag(false)
@@ -439,7 +453,7 @@ PlanetToolWin::PlanetToolWin()
     m_ExposureCtrl = NewSpinner(this, _T("%5.0f"), 1000, PT_CAMERA_EXPOSURE_MIN, PT_CAMERA_EXPOSURE_MAX, 1);
     m_GainCtrl = NewSpinner(this, _T("%3.0f"), 0, 0, 100, 1);
     m_DelayCtrl = NewSpinner(this, _T("%5.0f"), 100, 0, 60000, 100);
-    int maxBinning = pCamera ? (pCamera->Name == "Simulator" ? 1 : pCamera->MaxHwBinning) : 1;
+    int maxBinning = PlanetToolMaxBinning();
     wxArrayString binningOpts;
     bool includeSwBinning = false; // TODO: SW binning UI
     GuideCamera::GetBinningOpts(&binningOpts, maxBinning, includeSwBinning);
@@ -536,7 +550,7 @@ PlanetToolWin::PlanetToolWin()
     m_NoiseFilter->SetValue(pSolarSystemObj->GetNoiseFilterState());
 #endif
     m_enableCheckBox->SetValue(pSolarSystemObj->Get_SolarSystemObjMode());
-    m_BinningCtrl->Select(pCamera ? pCamera->GetBinning() - 1 : 0);
+    SelectCameraBinning(m_BinningCtrl);
     m_saveVideoLogCheckBox->SetValue(pSolarSystemObj->GetVideoLogging());
     m_overrideCustomRate->SetValue(pFrame->m_planetToolCustomRatesEnabled);
     UpdateCustomRateLabels();
@@ -1202,14 +1216,14 @@ void PlanetToolWin::OnPlanetaryTimer(wxTimerEvent& event)
     }
 
     // Update camera binning
-    if (pCamera)
+    int const maxBinning = PlanetToolMaxBinning();
+    if ((int) m_BinningCtrl->GetCount() != maxBinning)
     {
-        int localBinning = m_BinningCtrl->GetSelection();
-        if (pCamera->GetBinning() != localBinning + 1)
-        {
-            m_BinningCtrl->Select(pCamera->GetBinning() - 1);
-        }
+        wxArrayString binningOpts;
+        GuideCamera::GetBinningOpts(&binningOpts, maxBinning, false);
+        m_BinningCtrl->Set(binningOpts);
     }
+    SelectCameraBinning(m_BinningCtrl);
 
     if (!pSolarSystemObj->GetSurfaceTrackingState())
     {
@@ -1323,6 +1337,13 @@ void PlanetToolWin::OnGainChanged(wxSpinDoubleEvent& event)
 void PlanetToolWin::OnBinningSelected(wxCommandEvent& event)
 {
     int sel = m_BinningCtrl->GetSelection();
+    int const maxBinning = PlanetToolMaxBinning();
+    if (sel < 0 || sel + 1 > maxBinning)
+    {
+        SelectCameraBinning(m_BinningCtrl);
+        Debug.Write(wxString::Format("Planetary tool: binning %d refused, camera offers 1-%d\n", sel + 1, maxBinning));
+        return;
+    }
     AdvancedDialog *pAdvancedDlg = pFrame->pAdvancedDialog;
     if (pAdvancedDlg)
     {

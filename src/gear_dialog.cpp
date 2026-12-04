@@ -1208,7 +1208,14 @@ bool GearDialog::DoConnectCamera(bool autoReconnecting)
         // the camera (user mistake) - if so, reset binning to 1. Must be done here
         // because orig binning level is not saved
         auto choices = m_pCamera->GetBinningChoices();
-        if (choices.find(profileBinning) == choices.end())
+        bool vpcBinning = false;
+#if defined(FRAME_MONITOR_CAMERA)
+        // the VPC must stay at 1x1
+        int const vpcHwBinning = m_pCamera->HwBinning;
+        int const vpcSwBinning = m_pCamera->SwBinning;
+        vpcBinning = m_pCamera->Name == FRAME_MONITOR_CAMERA && (vpcHwBinning != 1 || vpcSwBinning != 1);
+#endif
+        if (vpcBinning || choices.find(profileBinning) == choices.end())
         {
             int rslt;
             if (TheScope())
@@ -1218,6 +1225,36 @@ bool GearDialog::DoConnectCamera(bool autoReconnecting)
             }
             m_pCamera->SetBinning(1, 1);
             Debug.Write(wxString::Format("CamConfigDlg correcting bogus user binning value from %d to 1\n", profileBinning));
+#if defined(FRAME_MONITOR_CAMERA)
+            if (vpcBinning)
+            {
+                // clear the stored calibration too, so it is not reloaded
+                int const scopeCalBinning = pConfig->Profile.HasEntry("/scope/calibration/timestamp")
+                    ? pConfig->Profile.GetInt("/scope/calibration/binning", 1)
+                    : 0;
+                int const aoCalBinning = pConfig->Profile.HasEntry("/stepguider/calibration/timestamp")
+                    ? pConfig->Profile.GetInt("/stepguider/calibration/binning", 1)
+                    : 0;
+                Mount *scope = TheScope();
+                Mount *ao = TheAO();
+                bool const calibrationCleared = scopeCalBinning != 0 || aoCalBinning != 0 ||
+                    (scope && scope->MountIsCalibrated()) || (ao && ao->MountIsCalibrated());
+                if (scope)
+                    scope->ClearCalibration();
+                if (ao)
+                    ao->ClearCalibration();
+                pConfig->Profile.DeleteEntry("/scope/calibration/timestamp");
+                pConfig->Profile.DeleteEntry("/stepguider/calibration/timestamp");
+                Debug.Write(wxString::Format("VPC binning hw=%d sw=%d is not 1x1; set to 1, calibration cleared (scope bin=%d, "
+                                             "AO bin=%d)\n",
+                                             vpcHwBinning, vpcSwBinning, scopeCalBinning, aoCalBinning));
+                if (calibrationCleared)
+                    pFrame->Alert(wxString::Format(
+                        _("%s: binning was set to 1. The calibration was cleared and must be redone."), FRAME_MONITOR_CAMERA));
+                else
+                    pFrame->Alert(wxString::Format(_("%s: binning was set to 1."), FRAME_MONITOR_CAMERA));
+            }
+#endif
         }
 
         // force re-build of camera tab in case Connect updated any of

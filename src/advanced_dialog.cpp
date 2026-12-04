@@ -617,15 +617,20 @@ void AdvancedDialog::MakeImageScaleAdjustments()
     Debug.Write("Image scale has changed via AD UI - step-size and algo adjustments will be made\n");
     Debug.Write(wxString::Format("New image scale properties:  fl= %d, px= %.3fu, bin= %d\n", focalLength, pixelSize, binning));
 
-    // Determine a calibration step-size based on recommended distance and best estimator of mount guide speeds
-    guideSpeedX = DetermineGuideSpeed();
-    int calibrationStep;
-    int recDistance = CalstepDialog::GetCalibrationDistance(focalLength, pixelSize, binning);
-    int oldStepSize = TheScope()->GetCalibrationDuration();
-    CalstepDialog::GetCalibrationStepSize(focalLength, pixelSize, binning, guideSpeedX, CalstepDialog::DEFAULT_STEPS, 0,
-                                          recDistance, nullptr, &calibrationStep);
-    TheScope()->SetCalibrationDuration(calibrationStep);
-    Debug.Write(wxString::Format("Cal step-size changed from %d ms to %d ms\n", oldStepSize, calibrationStep));
+    if (TheScope())
+    {
+        // Determine a calibration step-size based on recommended distance and best estimator of mount guide speeds
+        guideSpeedX = DetermineGuideSpeed();
+        int calibrationStep;
+        int recDistance = CalstepDialog::GetCalibrationDistance(focalLength, pixelSize, binning);
+        int oldStepSize = TheScope()->GetCalibrationDuration();
+        CalstepDialog::GetCalibrationStepSize(focalLength, pixelSize, binning, guideSpeedX, CalstepDialog::DEFAULT_STEPS, 0,
+                                              recDistance, nullptr, &calibrationStep);
+        TheScope()->SetCalibrationDuration(calibrationStep);
+        Debug.Write(wxString::Format("Cal step-size changed from %d ms to %d ms\n", oldStepSize, calibrationStep));
+    }
+    else
+        Debug.Write("Cal step-size not changed because no scope is connected\n");
     // Clear the calibration to force a new one and reset the min-move values
     if (pMount)
     {
