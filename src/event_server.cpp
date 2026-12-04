@@ -4474,9 +4474,6 @@ static bool handle_request(JRpcCall& call)
         { "find_star", &find_star },
         { "get_pixel_scale", &get_pixel_scale },
         { "get_app_state", &get_app_state },
-        { "get_cloud_status", &get_cloud_status },
-        { "get_cloud_config", &get_cloud_config },
-        { "set_cloud_config", &set_cloud_config },
         { "flip_calibration", &flip_calibration },
         { "get_lock_shift_enabled", &get_lock_shift_enabled },
         { "set_lock_shift_enabled", &set_lock_shift_enabled },
@@ -4560,6 +4557,10 @@ static bool handle_request(JRpcCall& call)
         { "get_mount_caps", &get_mount_caps, EXT_PROTOCOL_SOLAR2 },
         { "get_equatorial_system", &get_equatorial_system, EXT_PROTOCOL_SOLAR2 },
         { "does_refraction", &does_refraction, EXT_PROTOCOL_SOLAR2 },
+
+        { "get_cloud_status", &get_cloud_status },
+        { "get_cloud_config", &get_cloud_config },
+        { "set_cloud_config", &set_cloud_config },
     };
 
     for (unsigned int i = 0; i < WXSIZEOF(methods); i++)
