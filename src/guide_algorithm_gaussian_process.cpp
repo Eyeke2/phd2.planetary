@@ -44,7 +44,9 @@
 #include "guide_algorithm_gaussian_process.h"
 #include "gaussian_process_guider.h"
 
+#include <cmath>
 #include <ctime>
+#include <exception>
 
 #include "math_tools.h"
 #include "gaussian_process.h"
@@ -965,7 +967,24 @@ double GuideAlgorithmGaussianProcess::result(double input)
 
     // the third parameter of result() is a floating-point in seconds, while RequestedExposureDuration() returns milliseconds
     const Star& star = pFrame->pGuider->PrimaryStar();
-    double control_signal = GPG->result(input, star.SNR, (double) pFrame->RequestedExposureDuration() / 1000.0);
+    double control_signal;
+    // guard against a crash in the GP update
+    try
+    {
+        control_signal = GPG->result(input, star.SNR, (double) pFrame->RequestedExposureDuration() / 1000.0);
+    }
+    catch (const std::exception& err)
+    {
+        Debug.Write(wxString::Format("PPEC: exception in result(): %s; resetting model\n", wxString(err.what())));
+        reset();
+        control_signal = std::fabs(input) < GetMinMove() ? 0.0 : GetControlGain() * input;
+    }
+    catch (...)
+    {
+        Debug.Write("PPEC: unknown exception in result(); resetting model\n");
+        reset();
+        control_signal = std::fabs(input) < GetMinMove() ? 0.0 : GetControlGain() * input;
+    }
 
     Debug.Write(wxString::Format("PPEC: input: %.2f, control: %.2f, exposure: %d\n", input, control_signal,
                                  pFrame->RequestedExposureDuration()));
@@ -975,7 +994,23 @@ double GuideAlgorithmGaussianProcess::result(double input)
 
 double GuideAlgorithmGaussianProcess::deduceResult()
 {
-    double control_signal = GPG->deduceResult((double) pFrame->RequestedExposureDuration() / 1000.0);
+    double control_signal;
+    try
+    {
+        control_signal = GPG->deduceResult((double) pFrame->RequestedExposureDuration() / 1000.0);
+    }
+    catch (const std::exception& err)
+    {
+        Debug.Write(wxString::Format("PPEC: exception in deduceResult(): %s; resetting model\n", wxString(err.what())));
+        reset();
+        control_signal = 0.0;
+    }
+    catch (...)
+    {
+        Debug.Write("PPEC: unknown exception in deduceResult(); resetting model\n");
+        reset();
+        control_signal = 0.0;
+    }
 
     Debug.Write(
         wxString::Format("PPEC (deduced): control: %.2f, exposure: %d\n", control_signal, pFrame->RequestedExposureDuration()));

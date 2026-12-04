@@ -41,6 +41,7 @@
 
 #include "gaussian_process_guider.h"
 
+#include <algorithm>
 #include <cmath>
 #include <ctime>
 #include <iostream>
@@ -60,8 +61,33 @@
 
 #define HYSTERESIS 0.1 // for the hybrid mode
 
+#ifdef _WIN32
+void GaussianProcessGuider::HighResolutionTimer::Reset()
+{
+    QueryPerformanceFrequency(&m_freq);
+    QueryPerformanceCounter(&m_start);
+}
+
+double GaussianProcessGuider::HighResolutionTimer::ElapsedSeconds() const
+{
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    return static_cast<double>(now.QuadPart - m_start.QuadPart) / static_cast<double>(m_freq.QuadPart);
+}
+#else
+void GaussianProcessGuider::HighResolutionTimer::Reset()
+{
+    m_start = clock::now();
+}
+
+double GaussianProcessGuider::HighResolutionTimer::ElapsedSeconds() const
+{
+    return std::chrono::duration<double>(clock::now() - m_start).count();
+}
+#endif
+
 GaussianProcessGuider::GaussianProcessGuider(guide_parameters parameters)
-    : start_time_(clock::now()), last_time_(clock::now()), control_signal_(0), prediction_(0), last_prediction_end_(0),
+    : timestamp_offset_(0.0), last_timestamp_(0.0), control_signal_(0), prediction_(0), last_prediction_end_(0),
       dither_steps_(0), dithering_active_(false), dither_offset_(0.0), circular_buffer_data_(CIRCULAR_BUFFER_SIZE),
       covariance_function_(), output_covariance_function_(), gp_(covariance_function_), learning_rate_(DEFAULT_LEARNING_RATE),
       parameters(parameters)
@@ -84,13 +110,24 @@ GaussianProcessGuider::GaussianProcessGuider(guide_parameters parameters)
 
 GaussianProcessGuider::~GaussianProcessGuider() { }
 
+double GaussianProcessGuider::CurrentTimestamp() const
+{
+    return timestamp_offset_ + timer_.ElapsedSeconds();
+}
+
+void GaussianProcessGuider::ResetTimer(double timestamp)
+{
+    timer_.Reset();
+    timestamp_offset_ = timestamp;
+    last_timestamp_ = timestamp;
+}
+
 void GaussianProcessGuider::SetTimestamp()
 {
-    auto current_time = clock::now();
-    double delta_measurement_time = std::chrono::duration<double>(current_time - last_time_).count();
-    last_time_ = current_time;
-    get_last_point().timestamp = std::chrono::duration<double>(current_time - start_time_).count() -
-        (delta_measurement_time / 2.0) // use the midpoint as time stamp
+    double current_timestamp = CurrentTimestamp();
+    double delta_measurement_time = current_timestamp - last_timestamp_;
+    last_timestamp_ = current_timestamp;
+    get_last_point().timestamp = current_timestamp - (delta_measurement_time / 2.0) // use the midpoint as time stamp
         + dither_offset_; // correct for the gear time offset from dithering
 }
 
@@ -238,7 +275,7 @@ double GaussianProcessGuider::PredictGearError(double prediction_location)
     // in the first step of each sequence, use the current time stamp as last prediction end
     if (last_prediction_end_ < 0.0)
     {
-        last_prediction_end_ = std::chrono::duration<double>(clock::now() - start_time_).count();
+        last_prediction_end_ = CurrentTimestamp();
     }
 
     // prediction from the last endpoint to the prediction point
@@ -296,8 +333,7 @@ double GaussianProcessGuider::result(double input, double SNR, double time_step,
     // the starting time is set at the first call of result after startup or reset
     if (get_number_of_measurements() == 1)
     {
-        start_time_ = clock::now();
-        last_time_ = start_time_; // this is OK, since last_time_ only provides a minor correction
+        ResetTimer();
     }
 
     // collect data point content, except for the control signal
@@ -325,7 +361,7 @@ double GaussianProcessGuider::result(double input, double SNR, double time_step,
     {
         if (prediction_point < 0.0)
         {
-            prediction_point = std::chrono::duration<double>(clock::now() - start_time_).count();
+            prediction_point = CurrentTimestamp();
         }
         // the point of highest precision shoud be between now and the next step
         UpdateGP(prediction_point + 0.5 * time_step);
@@ -380,7 +416,7 @@ double GaussianProcessGuider::deduceResult(double time_step, double prediction_p
     {
         if (prediction_point < 0.0)
         {
-            prediction_point = std::chrono::duration<double>(clock::now() - start_time_).count();
+            prediction_point = CurrentTimestamp();
         }
         // the point of highest precision should be between now and the next step
         UpdateGP(prediction_point + 0.5 * time_step);
@@ -416,8 +452,7 @@ void GaussianProcessGuider::reset()
     circular_buffer_data_[0].control = 0; // set first control to zero
 
     last_prediction_end_ = -1.0; // the negative value signals we didn't predict yet
-    start_time_ = clock::now();
-    last_time_ = clock::now();
+    ResetTimer();
 
     dither_offset_ = 0.0;
     dither_steps_ = 0;
@@ -573,7 +608,7 @@ void GaussianProcessGuider::inject_data_point(double timestamp, double input, do
     last_prediction_end_ = timestamp;
     get_last_point().timestamp = timestamp; // overrides the usual HandleTimestamps();
 
-    start_time_ = clock::now() - std::chrono::seconds((int) timestamp);
+    ResetTimer(timestamp);
 
     add_one_point(); // add new point here, since the control is for the next point in time
     HandleControls(control); // already store control signal
@@ -694,7 +729,8 @@ Eigen::MatrixXd GaussianProcessGuider::regularize_dataset(const Eigen::VectorXd&
     double last_variance = 0.0;
     double gear_error_sum = 0.0;
     double variance_sum = 0.0;
-    int grid_size = static_cast<int>(std::ceil(timestamps(timestamps.size() - 1) / grid_interval)) + 1;
+    double max_timestamp = timestamps.maxCoeff();
+    int grid_size = std::max(1, static_cast<int>(std::ceil(max_timestamp / grid_interval)) + 2);
     assert(grid_size > 0);
     Eigen::VectorXd reg_timestamps(grid_size);
     Eigen::VectorXd reg_gear_error(grid_size);
@@ -713,13 +749,10 @@ Eigen::MatrixXd GaussianProcessGuider::regularize_dataset(const Eigen::VectorXd&
         {
             while (timestamps(i) >= last_cell_end + grid_interval)
             {
-                if (dithering_active_) // generalizing this will require recovery in any function that calls UpdateGP
+                if (j >= reg_timestamps.size())
                 {
-                    if (j >= reg_timestamps.size())
-                    {
-                        GPDebug->Log("PPDbg: Index-over-run in regularize_dataset, j = %d", j);
-                        throw std::runtime_error("Index over-run in regularize_dataset");
-                    }
+                    GPDebug->Log("PPDbg: Index-over-run in regularize_dataset, j = %d", j);
+                    throw std::runtime_error("Index over-run in regularize_dataset");
                 }
                 double inter_timestamp = last_cell_end + grid_interval;
 

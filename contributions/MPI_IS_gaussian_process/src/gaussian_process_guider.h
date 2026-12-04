@@ -49,6 +49,16 @@
 
 #include <chrono>
 
+#ifdef _WIN32
+# ifndef NOMINMAX
+#  define NOMINMAX
+# endif
+# ifndef WIN32_LEAN_AND_MEAN
+#  define WIN32_LEAN_AND_MEAN
+# endif
+# include <windows.h>
+#endif
+
 enum Hyperparameters
 {
     SE0KLengthScale,
@@ -71,8 +81,6 @@ enum Hyperparameters
 class GaussianProcessGuider
 {
 public:
-    typedef std::chrono::steady_clock clock;
-
     struct data_point
     {
         double timestamp;
@@ -115,8 +123,26 @@ public:
     };
 
 private:
-    clock::time_point start_time_; // reference time
-    clock::time_point last_time_;
+    class HighResolutionTimer
+    {
+    public:
+        HighResolutionTimer() { Reset(); }
+        void Reset();
+        double ElapsedSeconds() const;
+
+    private:
+#ifdef _WIN32
+        LARGE_INTEGER m_freq {};
+        LARGE_INTEGER m_start {};
+#else
+        typedef std::chrono::steady_clock clock;
+        clock::time_point m_start;
+#endif
+    };
+
+    HighResolutionTimer timer_; // reference time
+    double timestamp_offset_;
+    double last_timestamp_;
 
     double control_signal_;
     double prediction_;
@@ -148,6 +174,8 @@ private:
      * Stores the current time and creates a timestamp for the GP.
      */
     void SetTimestamp();
+    double CurrentTimestamp() const;
+    void ResetTimer(double timestamp = 0.0);
 
     /**
      * Stores the measurement, SNR and resets last_prediction_end_.
