@@ -83,6 +83,7 @@ enum
 #define MSG_EXTENTED_PROTOCOL_VERSION_SOLAR2 "solar.2"
 #define MSG_EXTENTED_PROTOCOL_VERSION_SOLAR3 "solar.3"
 #define MSG_EXTENTED_PROTOCOL_VERSION_SOLAR4 "solar.4"
+#define MSG_EXTENTED_PROTOCOL_VERSION_SOLAR5 "solar.5"
 
 enum EXT_PROTOCOL_VERSION
 {
@@ -91,12 +92,15 @@ enum EXT_PROTOCOL_VERSION
     EXT_PROTOCOL_SOLAR2 = 2,
     EXT_PROTOCOL_SOLAR3 = 3,
     EXT_PROTOCOL_SOLAR4 = 4,
+    EXT_PROTOCOL_SOLAR5 = 5,
 };
 
 static const char *ext_protocol_version_name(EXT_PROTOCOL_VERSION version)
 {
     switch (version)
     {
+    case EXT_PROTOCOL_SOLAR5:
+        return MSG_EXTENTED_PROTOCOL_VERSION_SOLAR5;
     case EXT_PROTOCOL_SOLAR4:
         return MSG_EXTENTED_PROTOCOL_VERSION_SOLAR4;
     case EXT_PROTOCOL_SOLAR3:
@@ -849,6 +853,8 @@ static void set_extended_protocol(JObj& response, const json_value *params, Clie
         protocol = EXT_PROTOCOL_SOLAR3;
     else if (strcmp(version->string_value, MSG_EXTENTED_PROTOCOL_VERSION_SOLAR4) == 0)
         protocol = EXT_PROTOCOL_SOLAR4;
+    else if (strcmp(version->string_value, MSG_EXTENTED_PROTOCOL_VERSION_SOLAR5) == 0)
+        protocol = EXT_PROTOCOL_SOLAR5;
     else
     {
         response << jrpc_error(JSONRPC_INVALID_PARAMS, "unsupported protocol version");
@@ -4243,7 +4249,26 @@ static const char *parity_str(GuideParity p)
     }
 }
 
-static void get_calibration_data(JObj& response, const json_value *params)
+static void parity_detail(JObj& rslt, const char *name, const ParityRecord& r, const GuideParity *inForce)
+{
+    if (!r.decided && !(inForce && r.fromClient))
+        return;
+
+    JObj t;
+    if (inForce)
+        t << NV("source", ParitySourceName(*inForce, r.fromClient));
+    if (r.decided)
+    {
+        t << NV("decision", parity_str((GuideParity) r.parity)) << NV("reason", ParityReasonName(r.reason));
+        if (!std::isnan(r.reportedOut) && !std::isnan(r.reportedBack))
+            t << NV("reportedOut", r.reportedOut, 2) << NV("reportedBack", r.reportedBack, 2);
+        if (!std::isnan(r.starOut) && !std::isnan(r.starBack))
+            t << NV("starOut", r.starOut, 2) << NV("starBack", r.starBack, 2);
+    }
+    rslt << NV(name, t);
+}
+
+static void get_calibration_data(JObj& response, const json_value *params, ClientData *cd)
 {
     Params p("which", params);
 
@@ -4282,7 +4307,64 @@ static void get_calibration_data(JObj& response, const json_value *params)
              << NV("declination", degrees(m->GetCalibrationDeclination()));
     }
 
+    // without a calibration, those of the last calibration run
+    if (which == MOUNT && cd && cd->extProtocol >= EXT_PROTOCOL_SOLAR5)
+    {
+        CalibrationDetails d;
+        GuideParity const ra = m->RAParity(), dec = m->DecParity();
+        bool const calibrated = m->IsCalibrated();
+        if (calibrated)
+            m->LoadCalibrationDetails(&d);
+        else
+            d = TheScope()->CalibrationRunDetails();
+        parity_detail(rslt, "xParityDetail", d.raParity, calibrated ? &ra : nullptr);
+        parity_detail(rslt, "yParityDetail", d.decParity, calibrated ? &dec : nullptr);
+    }
+
     response << jrpc_result(rslt);
+}
+
+// {"method": "set_calibration_parity", "params": {"ra": "+", "dec": "-", "pier_side": "east"}, "id": 1}
+// ra or dec may be left out; pier_side is the calibration's side, "?" when it has none
+static void set_calibration_parity(JObj& response, const json_value *params)
+{
+    VERIFY_GUIDER(response);
+
+    Params p("ra", "dec", "pier_side", params);
+    auto str = [&p](const char *name) -> const char *
+    {
+        const json_value *val = p.param(name);
+        return !val ? nullptr : val->type == JSON_STRING ? val->string_value : "";
+    };
+    const char *ra = str("ra");
+    const char *dec = str("dec");
+
+    Scope *scope = TheScope();
+    const char *calSide = "?";
+    if (scope && scope->MountCal().pierSide != PIER_SIDE_UNKNOWN)
+        calSide = pier_side_name(scope->MountCal().pierSide);
+
+    bool badParams;
+    const char *err = CheckParityRequest(ra, dec, str("pier_side"), scope && scope->IsConnected(),
+                                         scope && scope->IsCalibrated(), calSide, &badParams);
+    if (err)
+    {
+        response << jrpc_error(badParams ? JSONRPC_INVALID_PARAMS : 1, err);
+        return;
+    }
+
+    scope->SetClientParity(ra ? (GuideParity) ParseParity(ra) : GUIDE_PARITY_UNCHANGED,
+                           dec ? (GuideParity) ParseParity(dec) : GUIDE_PARITY_UNCHANGED);
+
+    // a lock shift in RA/Dec rates depends on the parities
+    Guider *guider = pFrame->pGuider;
+    const LockPosShiftParams& shift = guider->GetLockPosShiftParams();
+    if (shift.shiftIsMountCoords && shift.shiftRate.IsValid())
+        guider->SetLockPosShiftRate(shift, false);
+
+    guider->Refresh();
+
+    response << jrpc_result(0);
 }
 
 static void set_cooler_state(JObj& response, const json_value *params)
@@ -4508,7 +4590,7 @@ static bool handle_request(JRpcCall& call)
         { "set_dec_guide_mode", &set_dec_guide_mode },
         { "get_settling", &get_settling },
         { "guide_pulse", &guide_pulse },
-        { "get_calibration_data", &get_calibration_data },
+        { "get_calibration_data", nullptr, EXT_PROTOCOL_UNSPECIFIED, &get_calibration_data },
         { "capture_single_frame", &capture_single_frame },
         { "get_cooler_status", &get_cooler_status },
         { "set_cooler_state", &set_cooler_state },
@@ -4552,6 +4634,8 @@ static bool handle_request(JRpcCall& call)
 
         { "get_sticky_lock", &get_sticky_lock, EXT_PROTOCOL_SOLAR4 },
         { "set_sticky_lock", &set_sticky_lock, EXT_PROTOCOL_SOLAR4 },
+
+        { "set_calibration_parity", &set_calibration_parity, EXT_PROTOCOL_SOLAR5 },
 
         { "get_drift_measurement", &get_drift_measurement, EXT_PROTOCOL_SOLAR2 },
         { "get_mount_side_of_pier", &get_mount_side_of_pier, EXT_PROTOCOL_SOLAR2 },

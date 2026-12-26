@@ -1628,9 +1628,11 @@ bool Scope::BeginCalibration(const PHD_Point& currentLocation)
         m_calibrationInitialLocation = currentLocation;
         m_calibrationStartingLocation.Invalidate();
         m_calibrationStartingCoords.Invalidate();
+        m_calibrationTurnCoords.Invalidate();
         m_calibrationState = CALIBRATION_STATE_GO_WEST;
         m_calibrationDetails.raSteps.clear();
         m_calibrationDetails.decSteps.clear();
+        m_calibrationDetails.raParity = m_calibrationDetails.decParity = ParityRecord();
         m_raSteps = 0;
         m_decSteps = 0;
         m_calibrationDetails.lastIssue = CI_None;
@@ -1740,6 +1742,25 @@ static void GetRADecCoordinates(PHD_Point *coords)
         coords->SetXY(ra, dec);
 }
 
+static ParityRecord MeasuredParity(bool isRA, const PHD_Point& start, const PHD_Point& turn, const PHD_Point& end, double outPx,
+                                   double backPx)
+{
+    bool const valid = start.IsValid() && turn.IsValid() && end.IsValid();
+    auto coord = [&](const PHD_Point& p) { return !valid ? NAN : isRA ? p.X : p.Y; };
+    double const scale = pFrame->GetCameraPixelScale();
+    bool const scaleKnown = scale != 1.0; // 1.0: no focal length or pixel size
+
+    ParityRecord r = DecideParity(isRA, coord(start), coord(turn), coord(end), valid ? start.Y : 0.0, outPx, backPx,
+                                  scaleKnown ? scale : 0.0);
+
+    Debug.Write(
+        wxString::Format("%s parity: %d, %s (mount reported %+.1f then %+.1f arcsec, star moved %.1f then %.1f px, %s)\n",
+                         isRA ? "RA" : "Dec", r.parity, ParityReasonName(r.reason), r.reportedOut, r.reportedBack, outPx,
+                         backPx, scaleKnown ? wxString::Format("%.2f arcsec/px", scale) : wxString("image scale not known")));
+
+    return r;
+}
+
 static wxString DecBacklashAlertKey()
 {
     // we want the key to be under "/Confirm" so ConfirmDialog::ResetAllDontAskAgain() resets it, but we also want the setting
@@ -1828,30 +1849,15 @@ bool Scope::UpdateCalibrationState(const PHD_Point& currentLocation)
             m_calibration.xAngle = m_calibrationStartingLocation.Angle(currentLocation);
             m_calibration.xRate = dist / (m_calibrationSteps * m_calibrationDuration);
 
+            // the parity needs the east leg too
             m_calibration.raGuideParity = GUIDE_PARITY_UNKNOWN;
             if (m_calibrationStartingCoords.IsValid())
-            {
-                PHD_Point endingCoords;
-                GetRADecCoordinates(&endingCoords);
-                if (endingCoords.IsValid())
-                {
-                    // true westward motion decreases RA
-                    double ONE_ARCSEC = 24.0 / (360. * 60. * 60.); // hours
-                    double dra = endingCoords.X - m_calibrationStartingCoords.X;
-                    if (dra < -ONE_ARCSEC)
-                        m_calibration.raGuideParity = GUIDE_PARITY_EVEN;
-                    else if (dra > ONE_ARCSEC)
-                        m_calibration.raGuideParity = GUIDE_PARITY_ODD;
-                }
-            }
+                GetRADecCoordinates(&m_calibrationTurnCoords);
 
-            Debug.Write(wxString::Format("WEST calibration completes with steps=%d angle=%.1f rate=%.3f parity=%d\n",
-                                         m_calibrationSteps, degrees(m_calibration.xAngle), m_calibration.xRate * 1000.0,
-                                         m_calibration.raGuideParity));
+            Debug.Write(wxString::Format("WEST calibration completes with steps=%d angle=%.1f rate=%.3f\n", m_calibrationSteps,
+                                         degrees(m_calibration.xAngle), m_calibration.xRate * 1000.0));
 
             m_raSteps = m_calibrationSteps;
-            GuideLog.CalibrationDirectComplete(this, "West", m_calibration.xAngle, m_calibration.xRate,
-                                               m_calibration.raGuideParity);
 
             // for GO_EAST m_recenterRemaining contains the total remaining duration.
             // Choose the largest pulse size that will not lose the guide star or exceed
@@ -1901,6 +1907,16 @@ bool Scope::UpdateCalibrationState(const PHD_Point& currentLocation)
                 break;
             }
 
+            PHD_Point eastEndingCoords;
+            GetRADecCoordinates(&eastEndingCoords);
+            m_calibrationDetails.raParity =
+                MeasuredParity(true, m_calibrationStartingCoords, m_calibrationTurnCoords, eastEndingCoords,
+                               m_calibrationStartingLocation.Distance(m_eastStartingLocation),
+                               m_eastStartingLocation.Distance(currentLocation));
+            m_calibration.raGuideParity = (GuideParity) m_calibrationDetails.raParity.parity;
+            GuideLog.CalibrationDirectComplete(this, "West", m_calibration.xAngle, m_calibration.xRate,
+                                               m_calibration.raGuideParity);
+
             // If not pulse-guiding check for obvious guide cable problem and no useful east moves
             if (!CanPulseGuide())
             {
@@ -1935,12 +1951,14 @@ bool Scope::UpdateCalibrationState(const PHD_Point& currentLocation)
                 // indicate lack of Dec calibration data, see Scope::IsCalibrated.
                 m_calibration.yRate = CALIBRATION_RATE_UNCALIBRATED;
                 m_calibration.decGuideParity = GUIDE_PARITY_UNKNOWN;
+                m_calibrationDetails.decParity.decided = true; // unknown, not measured
                 break;
             }
 
             m_calibrationState = CALIBRATION_STATE_CLEAR_BACKLASH;
             m_blMarkerPoint = currentLocation;
-            GetRADecCoordinates(&m_calibrationStartingCoords);
+            m_calibrationStartingCoords = eastEndingCoords;
+            m_calibrationTurnCoords.Invalidate();
             m_blExpectedBacklashStep = m_calibration.xRate * m_calibrationDuration * 0.6;
 
             double RASpeed;
@@ -2122,29 +2140,13 @@ bool Scope::UpdateCalibrationState(const PHD_Point& currentLocation)
 
             m_decSteps = m_calibrationSteps;
 
+            // the parity needs the south leg too
             m_calibration.decGuideParity = GUIDE_PARITY_UNKNOWN;
             if (m_calibrationStartingCoords.IsValid())
-            {
-                PHD_Point endingCoords;
-                GetRADecCoordinates(&endingCoords);
-                if (endingCoords.IsValid())
-                {
-                    // real Northward motion increases Dec
-                    double ONE_ARCSEC = 1.0 / (60. * 60.); // degrees
-                    double ddec = endingCoords.Y - m_calibrationStartingCoords.Y;
-                    if (ddec > ONE_ARCSEC)
-                        m_calibration.decGuideParity = GUIDE_PARITY_EVEN;
-                    else if (ddec < -ONE_ARCSEC)
-                        m_calibration.decGuideParity = GUIDE_PARITY_ODD;
-                }
-            }
+                GetRADecCoordinates(&m_calibrationTurnCoords);
 
-            Debug.Write(wxString::Format("NORTH calibration completes with angle=%.1f rate=%.3f parity=%d\n",
-                                         degrees(m_calibration.yAngle), m_calibration.yRate * 1000.0,
-                                         m_calibration.decGuideParity));
-
-            GuideLog.CalibrationDirectComplete(this, "North", m_calibration.yAngle, m_calibration.yRate,
-                                               m_calibration.decGuideParity);
+            Debug.Write(wxString::Format("NORTH calibration completes with angle=%.1f rate=%.3f\n",
+                                         degrees(m_calibration.yAngle), m_calibration.yRate * 1000.0));
 
             // for GO_SOUTH m_recenterRemaining contains the total remaining duration.
             // Choose the largest pulse size that will not lose the guide star or exceed
@@ -2196,6 +2198,16 @@ bool Scope::UpdateCalibrationState(const PHD_Point& currentLocation)
             southDistMoved = m_southStartingLocation.Distance(currentLocation);
             northDistMoved = m_calibrationStartingLocation.Distance(m_southStartingLocation);
             southAngle = currentLocation.Angle(m_southStartingLocation);
+
+            PHD_Point southEndingCoords;
+            if (m_calibrationTurnCoords.IsValid())
+                GetRADecCoordinates(&southEndingCoords);
+            m_calibrationDetails.decParity = MeasuredParity(false, m_calibrationStartingCoords, m_calibrationTurnCoords,
+                                                            southEndingCoords, northDistMoved, southDistMoved);
+            m_calibration.decGuideParity = (GuideParity) m_calibrationDetails.decParity.parity;
+            GuideLog.CalibrationDirectComplete(this, "North", m_calibration.yAngle, m_calibration.yRate,
+                                               m_calibration.decGuideParity);
+
             // Want a significant south movement that re-traces the north vector to within 30 degrees
             if (fabs(southDistMoved) < 0.25 * northDistMoved ||
                 fabs(norm_angle(southAngle - (m_calibration.yAngle + M_PI))) > radians(30))

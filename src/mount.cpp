@@ -1691,6 +1691,92 @@ void Mount::SetCalibration(const Calibration& cal)
     pConfig->Profile.SetDouble(prefix + "rotatorAngle", m_cal.rotatorAngle);
 }
 
+static void save_parity_record(const wxString& prefix, const ParityRecord& r)
+{
+    if (r.decided)
+    {
+        pConfig->Profile.SetInt(prefix + "decision", r.parity);
+        pConfig->Profile.SetInt(prefix + "reason", r.reason);
+        if (!std::isnan(r.reportedOut) && !std::isnan(r.reportedBack))
+        {
+            pConfig->Profile.SetDouble(prefix + "reported_out", r.reportedOut);
+            pConfig->Profile.SetDouble(prefix + "reported_back", r.reportedBack);
+        }
+        if (!std::isnan(r.starOut) && !std::isnan(r.starBack))
+        {
+            pConfig->Profile.SetDouble(prefix + "star_out", r.starOut);
+            pConfig->Profile.SetDouble(prefix + "star_back", r.starBack);
+        }
+    }
+    if (r.fromClient)
+        pConfig->Profile.SetBoolean(prefix + "from_client", true);
+}
+
+static ParityRecord load_parity_record(const wxString& prefix)
+{
+    ParityRecord r;
+    r.decided = pConfig->Profile.HasEntry(prefix + "decision");
+    if (r.decided)
+    {
+        r.parity = pConfig->Profile.GetInt(prefix + "decision", 0);
+        r.reason = (ParityReason) pConfig->Profile.GetInt(prefix + "reason", PARITY_NOT_MEASURED);
+        r.reportedOut = pConfig->Profile.GetDouble(prefix + "reported_out", NAN);
+        r.reportedBack = pConfig->Profile.GetDouble(prefix + "reported_back", NAN);
+        r.starOut = pConfig->Profile.GetDouble(prefix + "star_out", NAN);
+        r.starBack = pConfig->Profile.GetDouble(prefix + "star_back", NAN);
+    }
+    r.fromClient = pConfig->Profile.GetBoolean(prefix + "from_client", false);
+    return r;
+}
+
+// The timestamp ties the records to their calibration
+static void save_parity_records(const wxString& calPrefix, const CalibrationDetails& details)
+{
+    wxString prefix = calPrefix + "parity";
+    pConfig->Profile.DeleteGroup(prefix);
+    pConfig->Profile.SetString(prefix + "/timestamp", details.origTimestamp);
+    save_parity_record(prefix + "/ra_", details.raParity);
+    save_parity_record(prefix + "/dec_", details.decParity);
+}
+
+static void load_parity_records(const wxString& calPrefix, CalibrationDetails *details)
+{
+    wxString prefix = calPrefix + "parity";
+    details->raParity = details->decParity = ParityRecord();
+    if (pConfig->Profile.GetString(prefix + "/timestamp", wxEmptyString) == details->origTimestamp)
+    {
+        details->raParity = load_parity_record(prefix + "/ra_");
+        details->decParity = load_parity_record(prefix + "/dec_");
+    }
+}
+
+void Mount::SetClientParity(GuideParity raParity, GuideParity decParity)
+{
+    CalibrationDetails details;
+    LoadCalibrationDetails(&details);
+    if (raParity != GUIDE_PARITY_UNCHANGED)
+        details.raParity.fromClient = true;
+    if (decParity != GUIDE_PARITY_UNCHANGED)
+        details.decParity.fromClient = true;
+
+    if (raParity == GUIDE_PARITY_UNCHANGED)
+        raParity = m_cal.raGuideParity;
+    if (decParity == GUIDE_PARITY_UNCHANGED)
+        decParity = m_cal.decGuideParity;
+
+    Debug.Write(wxString::Format("Mount::SetClientParity (%s) %s/%s -> %s/%s, calibration pier side %s\n", GetMountClassName(),
+                                 ParityStr(m_cal.raGuideParity), ParityStr(m_cal.decGuideParity), ParityStr(raParity),
+                                 ParityStr(decParity), ::PierSideStr(m_cal.pierSide)));
+
+    m_cal.raGuideParity = raParity;
+    m_cal.decGuideParity = decParity;
+
+    wxString prefix = "/" + GetMountClassName() + "/calibration/";
+    pConfig->Profile.SetInt(prefix + "raGuideParity", raParity);
+    pConfig->Profile.SetInt(prefix + "decGuideParity", decParity);
+    save_parity_records(prefix, details);
+}
+
 void Mount::SaveCalibrationDetails(const CalibrationDetails& calDetails) const
 {
     wxString prefix = "/" + GetMountClassName() + "/calibration/";
@@ -1744,6 +1830,7 @@ void Mount::SaveCalibrationDetails(const CalibrationDetails& calDetails) const
     pConfig->Profile.SetInt(prefix + "ra_step_count", calDetails.raStepCount);
     pConfig->Profile.SetInt(prefix + "dec_step_count", calDetails.decStepCount);
     pConfig->Profile.SetInt(prefix + "last_issue", (int) calDetails.lastIssue);
+    save_parity_records(prefix, calDetails);
 }
 
 inline static PierSide pier_side(int val)
@@ -1898,6 +1985,7 @@ void Mount::LoadCalibrationDetails(CalibrationDetails *details) const
     details->lastIssue = (CalibrationIssueType) pConfig->Profile.GetInt(prefix + "last_issue", 0);
     details->origTimestamp = pConfig->Profile.GetString(prefix + "orig_timestamp", "Unknown");
     details->origPierSide = pier_side(pConfig->Profile.GetInt(prefix + "orig_pierside", PIER_SIDE_UNKNOWN));
+    load_parity_records(prefix, details);
     if (pPointingSource && !pPointingSource->m_CalDetailsValidated)
     {
         if (!(details->raGuideSpeed == -1.0 || details->decGuideSpeed == -1.0))

@@ -125,6 +125,7 @@ class Scope : public Mount
     PHD_Point
         m_calibrationStartingLocation; // position of guide star at start of calibration measurement (after clear backlash etc.)
     PHD_Point m_calibrationStartingCoords; // ra,dec coordinates at start of calibration measurement
+    PHD_Point m_calibrationTurnCoords; // ra,dec coordinates at the turn, between the leg out and the return leg
     PHD_Point m_southStartingLocation; // Needed to be sure nudging is in south-only direction
     PHD_Point m_eastStartingLocation; // For basic sanity check that east moves worked at all
     PHD_Point m_lastLocation;
@@ -292,6 +293,7 @@ public:
     void SetCalibrationDetails(const CalibrationDetails& calDetails, double xAngle, double yAngle, int binning);
     virtual void FlagCalibrationIssue(const CalibrationDetails& calDetails, CalibrationIssueType issue);
     bool IsCalibrated() const override;
+    const CalibrationDetails& CalibrationRunDetails() const { return m_calibrationDetails; }
     bool BeginCalibration(const PHD_Point& currentLocation) override;
     bool UpdateCalibrationState(const PHD_Point& currentLocation) override;
 

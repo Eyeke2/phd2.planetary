@@ -36,6 +36,7 @@
 #ifndef MOUNT_H_INCLUDED
 #define MOUNT_H_INCLUDED
 
+#include "calibration_parity.h"
 #include "guide_algorithms.h"
 #include "image_math.h"
 #include "messagebox_proxy.h"
@@ -117,6 +118,8 @@ struct CalibrationDetails
     CalibrationIssueType lastIssue;
     wxString origTimestamp;
     PierSide origPierSide;
+    ParityRecord raParity; // not changed by a flip
+    ParityRecord decParity;
 
     CalibrationDetails() : raStepCount(0) { }
     bool IsValid() const { return raStepCount > 0; }
@@ -382,6 +385,7 @@ public:
     virtual bool IsCalibrated() const;
     virtual void ClearCalibration();
     virtual void SetCalibration(const Calibration& cal);
+    void SetClientParity(GuideParity raParity, GuideParity decParity);
 
     void SaveCalibrationDetails(const CalibrationDetails& calDetails) const;
     void LoadCalibrationDetails(CalibrationDetails *calDetails) const;
