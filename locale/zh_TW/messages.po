@@ -34,7 +34,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PHD2 2.6.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 02:36+0300\n"
+"POT-Creation-Date: 2026-12-27 14:06+0200\n"
 "PO-Revision-Date: 2025-11-13 11:45+0800\n"
 "Last-Translator: Tsung-Chi Wu <tc.wooo@gmail.com>\n"
 "Language-Team: 天體暨宇宙事件攝影觀測聯萌 <tc.wooo@gmail.com>\n"
@@ -46,7 +46,7 @@ msgstr ""
 "X-Generator: Poedit 3.8\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
-#: about_dialog.cpp:47 myframe.cpp:646
+#: about_dialog.cpp:47 myframe.cpp:647
 #, c-format
 msgid "About %s"
 msgstr "關於 %s"
@@ -61,8 +61,8 @@ msgstr "整體"
 msgid "Camera"
 msgstr "相機"
 
-#: advanced_dialog.cpp:102 advanced_dialog.cpp:181 myframe.cpp:2022
-#: myframe.cpp:2635 scope_manual_pointing.cpp:70
+#: advanced_dialog.cpp:102 advanced_dialog.cpp:181 myframe.cpp:2023
+#: myframe.cpp:2644 scope_manual_pointing.cpp:70
 msgid "Guiding"
 msgstr "導星"
 
@@ -74,17 +74,17 @@ msgstr "導星演算法"
 msgid "Other Devices"
 msgstr "其他裝置"
 
-#: advanced_dialog.cpp:120 myframe.cpp:554 myframe.cpp:1110
+#: advanced_dialog.cpp:120 myframe.cpp:555 myframe.cpp:1111
 msgid "Advanced Settings"
 msgstr "進階設定"
 
-#: advanced_dialog.cpp:223 guiding_assistant.cpp:543 myframe.cpp:1469
+#: advanced_dialog.cpp:223 guiding_assistant.cpp:543 myframe.cpp:1470
 #: profile_wizard.cpp:411
 msgid "Help"
 msgstr "幫助"
 
 #: advanced_dialog.cpp:383 aui_controls.cpp:699 calreview_dialog.cpp:92
-#: config_indi.cpp:108 eegg.cpp:140 gear_dialog.cpp:276 gear_dialog.cpp:279
+#: config_indi.cpp:108 eegg.cpp:141 gear_dialog.cpp:276 gear_dialog.cpp:279
 #: gear_simulator.cpp:2675 testguide.cpp:161 testguide.cpp:205
 msgid "Mount"
 msgstr "赤道儀"
@@ -234,7 +234,7 @@ msgid "Aux Mount"
 msgstr "AUX 赤道儀"
 
 #: aui_controls.cpp:717 calreview_dialog.cpp:101 config_indi.cpp:112
-#: eegg.cpp:138 gear_dialog.cpp:324 gear_dialog.cpp:327 testguide.cpp:173
+#: eegg.cpp:139 gear_dialog.cpp:324 gear_dialog.cpp:327 testguide.cpp:173
 msgid "AO"
 msgstr "AO"
 
@@ -243,7 +243,7 @@ msgstr "AO"
 msgid "Rotator"
 msgstr "相場旋轉器"
 
-#: aui_controls.cpp:748 calibration_assistant.cpp:940
+#: aui_controls.cpp:748 calibration_assistant.cpp:942
 msgid ", "
 msgstr ", "
 
@@ -386,8 +386,8 @@ msgstr "測量中斷"
 #: calibration_assistant.cpp:152 calstep_dialog.cpp:200 cam_FrameMon.cpp:248
 #: cam_qhy.cpp:288 camcal_import_dialog.cpp:46 camera.cpp:1009
 #: configdialog.cpp:62 configdialog.cpp:237 darks_dialog.cpp:52
-#: gear_simulator.cpp:2392 guide_algorithm_gaussian_process.cpp:189
-#: myframe.cpp:3640 planetary_tool.cpp:176 planetary_tool.cpp:186
+#: gear_simulator.cpp:2392 guide_algorithm_gaussian_process.cpp:191
+#: myframe.cpp:3650 planetary_tool.cpp:176 planetary_tool.cpp:186
 #: Refine_DefMap.cpp:62 starcross_test.cpp:51
 msgid ": "
 msgstr ": "
@@ -410,33 +410,33 @@ msgid "Calibration Location"
 msgstr "校準地點"
 
 #: calibration_assistant.cpp:189 calibration_assistant.cpp:212
-#: calibration_assistant.cpp:1103
+#: calibration_assistant.cpp:1105
 msgid "Pointing"
 msgstr "指向"
 
 #: calibration_assistant.cpp:190 calibration_assistant.cpp:213
-#: calibration_assistant.cpp:1104 calreview_dialog.cpp:305
+#: calibration_assistant.cpp:1106 calreview_dialog.cpp:305
 #: calreview_dialog.cpp:349 gear_simulator.cpp:3021 mount.cpp:91
 #: testguide.cpp:164
 msgid "West"
 msgstr "西"
 
 #: calibration_assistant.cpp:191 calibration_assistant.cpp:216
-#: calibration_assistant.cpp:1107 calreview_dialog.cpp:304
+#: calibration_assistant.cpp:1109 calreview_dialog.cpp:304
 #: calreview_dialog.cpp:348 gear_simulator.cpp:3021 mount.cpp:89
 #: testguide.cpp:164
 msgid "East"
 msgstr "東"
 
 #: calibration_assistant.cpp:195 calibration_assistant.cpp:206
-#: calibration_assistant.cpp:1097 calreview_dialog.cpp:137
+#: calibration_assistant.cpp:1099 calreview_dialog.cpp:137
 #: calreview_dialog.cpp:142 calreview_dialog.cpp:388 mount.cpp:227
 #: pierflip_tool.cpp:96 statswindow.cpp:105
 msgid "Declination"
 msgstr "赤緯"
 
 #: calibration_assistant.cpp:196 calibration_assistant.cpp:210
-#: calibration_assistant.cpp:1101
+#: calibration_assistant.cpp:1103
 msgid "Meridian offset (degrees)"
 msgstr "中天偏移量 (度)"
 
@@ -456,7 +456,7 @@ msgstr ""
 "根據 “指向” 按鈕東或西向 (低於建議值 15 度), 目標與中央子午線的偏移量，以度為"
 "單位；"
 
-#: calibration_assistant.cpp:214 calibration_assistant.cpp:1105
+#: calibration_assistant.cpp:214 calibration_assistant.cpp:1107
 msgid "Scope on the east side of pier, pointing west"
 msgstr "望遠鏡位於赤道儀東側，指向西側"
 
@@ -517,8 +517,8 @@ msgid ""
 "open to monitor and assess results"
 msgstr "開始 PHD2 校準。 校準小幫手視窗將保持打開狀態以監控和評估校準結果"
 
-#: calibration_assistant.cpp:254 calibration_assistant.cpp:1136
-#: calibration_assistant.cpp:1189 camcal_import_dialog.cpp:128
+#: calibration_assistant.cpp:254 calibration_assistant.cpp:1138
+#: calibration_assistant.cpp:1191 camcal_import_dialog.cpp:128
 #: darks_dialog.cpp:228 darks_dialog.cpp:380 gear_simulator.cpp:2817
 #: guiding_assistant.cpp:135 phdupdate.cpp:809 profile_wizard.cpp:1639
 msgid "Cancel"
@@ -580,7 +580,7 @@ msgid "Mount can't report its pointing position"
 msgstr "赤道儀無法回報其指向的位置"
 
 #: calibration_assistant.cpp:452 calibration_assistant.cpp:649
-#: calibration_assistant.cpp:1037
+#: calibration_assistant.cpp:1039
 msgid "MERIDIAN FLIP!"
 msgstr "過中天翻轉！"
 
@@ -640,7 +640,7 @@ msgstr "手動將望遠鏡轉到接近赤緯 %d 的位置"
 msgid "Slewing..."
 msgstr "轉向中..."
 
-#: calibration_assistant.cpp:701 calibration_assistant.cpp:754
+#: calibration_assistant.cpp:701 calibration_assistant.cpp:756
 msgid "Slew failed! Make sure scope is tracking at sidereal rate"
 msgstr "轉向失敗！ 請確定赤道儀的追蹤速率為恆星時"
 
@@ -648,178 +648,178 @@ msgstr "轉向失敗！ 請確定赤道儀的追蹤速率為恆星時"
 msgid "Slew was cancelled"
 msgstr "轉向動作已取消"
 
-#: calibration_assistant.cpp:731 calibration_assistant.cpp:745
+#: calibration_assistant.cpp:732 calibration_assistant.cpp:747
 msgid "Pausing..."
 msgstr "暫停中..."
 
-#: calibration_assistant.cpp:748 calibration_assistant.cpp:818
+#: calibration_assistant.cpp:750 calibration_assistant.cpp:820
 msgid ""
 "Wait for tracking to stabilize, then click 'Calibrate' to start calibration "
 "or 'Cancel' to exit"
 msgstr "待追蹤穩定後, 點擊 “校準” 開始校準或 “取消” 退出"
 
-#: calibration_assistant.cpp:783
+#: calibration_assistant.cpp:785
 msgid ""
 "Could not determine tracking status. Make sure scope is un-parked and ready "
 "to slew"
 msgstr ""
 
-#: calibration_assistant.cpp:792
+#: calibration_assistant.cpp:794
 msgid ""
 "Could not start tracking. Make sure scope is un-parked and ready to slew"
 msgstr ""
 
-#: calibration_assistant.cpp:796
+#: calibration_assistant.cpp:798
 msgid "Mount tracking enabled"
 msgstr ""
 
-#: calibration_assistant.cpp:812
+#: calibration_assistant.cpp:814
 msgid "Initial slew to approximate position"
 msgstr "初始轉向到接近的位置"
 
-#: calibration_assistant.cpp:815
+#: calibration_assistant.cpp:817
 msgid "Final slew north to pre-clear Dec backlash"
 msgstr "最後轉向北方以預清除赤緯回差"
 
-#: calibration_assistant.cpp:823
+#: calibration_assistant.cpp:825
 msgid "Slewing to calibration location"
 msgstr "轉向校準位置中"
 
-#: calibration_assistant.cpp:825
+#: calibration_assistant.cpp:827
 msgid ""
 "Wait for tracking to stabilize, then Click 'Calibrate' to start calibration "
 "or 'Cancel' to exit"
 msgstr "待追蹤穩定後, 點擊 “校準” 開始校準或 “取消” 退出"
 
-#: calibration_assistant.cpp:905
+#: calibration_assistant.cpp:907
 msgid "Steps"
 msgstr "步數"
 
-#: calibration_assistant.cpp:913 calibration_assistant.cpp:1279
+#: calibration_assistant.cpp:915 calibration_assistant.cpp:1281
 msgid "Orthogonality"
 msgstr "正交誤差"
 
-#: calibration_assistant.cpp:922 comet_tool.cpp:141
+#: calibration_assistant.cpp:924 comet_tool.cpp:141
 msgid "Rates"
 msgstr "追蹤速率"
 
-#: calibration_assistant.cpp:931
+#: calibration_assistant.cpp:933
 msgid "Sky location (Dec comp disabled)"
 msgstr "天空位置 (赤緯補償被關閉)"
 
-#: calibration_assistant.cpp:936
+#: calibration_assistant.cpp:938
 msgid "Sky location"
 msgstr "天空位置"
 
-#: calibration_assistant.cpp:940
+#: calibration_assistant.cpp:942
 #, c-format
 msgid "(%s)"
 msgstr "(%s)"
 
-#: calibration_assistant.cpp:946
+#: calibration_assistant.cpp:948
 msgid ""
 "Calibration result was good, guiding is active using the new calibration"
 msgstr "校準結果很好，導星正使用新校準結果"
 
-#: calibration_assistant.cpp:952
+#: calibration_assistant.cpp:954
 msgid ""
 "Calibration result was acceptable, guiding is active using the new "
 "calibration"
 msgstr "校準結果可被接受，導星正使用新校準結果"
 
-#: calibration_assistant.cpp:959
+#: calibration_assistant.cpp:961
 msgid ""
 "Calibration result was poor, consider re-doing it while following all "
 "recommendations"
 msgstr "校準結果不佳，請考慮在依循所有建議的情況下重新進行校準"
 
-#: calibration_assistant.cpp:966
+#: calibration_assistant.cpp:968
 msgid "Calibration failed - probably because the mount didn't move at all"
 msgstr "校準失敗 - 可能是因為赤道儀根本沒有就沒有動作"
 
-#: calibration_assistant.cpp:988
+#: calibration_assistant.cpp:990
 msgid "Scope isn't reporting current position"
 msgstr "望遠鏡未回報目前所指向的位置"
 
-#: calibration_assistant.cpp:999
+#: calibration_assistant.cpp:1001
 msgid "Slew the scope closer to Dec = 0"
 msgstr "轉動赤道儀讓望遠鏡指到赤緯 = 0附近"
 
-#: calibration_assistant.cpp:1006
+#: calibration_assistant.cpp:1008
 msgid "Pre-clearing backlash"
 msgstr "預清除回差"
 
-#: calibration_assistant.cpp:1015
+#: calibration_assistant.cpp:1017
 msgid "Waiting for calibration to complete"
 msgstr "等待校準結束"
 
-#: calibration_assistant.cpp:1021
+#: calibration_assistant.cpp:1023
 msgid "Calibration could not start - suspend any imaging automation apps"
 msgstr "無法啟動校準 - 暫停任何拍攝自動化應用程式"
 
-#: calibration_assistant.cpp:1087
+#: calibration_assistant.cpp:1089
 msgid "Save Customized Calibration Position"
 msgstr "儲存自訂校準位置"
 
-#: calibration_assistant.cpp:1091
+#: calibration_assistant.cpp:1093
 msgid "Target Position"
 msgstr "指向目標"
 
-#: calibration_assistant.cpp:1096
+#: calibration_assistant.cpp:1098
 msgid ""
 "Target declination for slew, as close to Dec = 0 as possible for your "
 "location"
 msgstr "轉動赤道儀盡可能讓望遠鏡指到赤緯貼近您所在位置容許的 Dec = 0 附近"
 
-#: calibration_assistant.cpp:1100
+#: calibration_assistant.cpp:1102
 msgid ""
 "Target offset from central meridian, in degrees; east or west based on "
 "'Pointing' buttons"
 msgstr "根據 “指向” 按鈕東或西向, 目標與中央子午線的偏移量，以度為單位"
 
-#: calibration_assistant.cpp:1108
+#: calibration_assistant.cpp:1110
 msgid "Scope on the west side of pier, pointing east"
 msgstr "望遠鏡位於赤道儀西側，指向東側"
 
-#: calibration_assistant.cpp:1121
+#: calibration_assistant.cpp:1123
 msgid ""
 "Check this if calibration can only be done on a particular side of the "
 "meridian because of nearby obstructions"
 msgstr ""
 "如果由於附近有障礙物而只能在子午線（中天) 的特定一側進行校準的話，請核選此項"
 
-#: calibration_assistant.cpp:1123 calibration_assistant.cpp:1171
+#: calibration_assistant.cpp:1125 calibration_assistant.cpp:1173
 msgid "Western sky only"
 msgstr "僅適用於西方天空"
 
-#: calibration_assistant.cpp:1125 calibration_assistant.cpp:1175
+#: calibration_assistant.cpp:1127 calibration_assistant.cpp:1177
 msgid "Eastern sky only"
 msgstr "僅適用於東方天空"
 
-#: calibration_assistant.cpp:1129
+#: calibration_assistant.cpp:1131
 msgid ""
 "If your site location requires a unique sky position for calibration, you "
 "can specify it here."
 msgstr "如果您所在地點需要指定某特定的天空位置進行校準，您可以在此處指定。"
 
-#: calibration_assistant.cpp:1134 calibration_assistant.cpp:1320
-#: planetary_tool.cpp:481 planetary_tool.cpp:1402 planetary_tool.cpp:1419
+#: calibration_assistant.cpp:1136 calibration_assistant.cpp:1322
+#: planetary_tool.cpp:503 planetary_tool.cpp:1436 planetary_tool.cpp:1453
 msgid "Ok"
 msgstr "OK"
 
-#: calibration_assistant.cpp:1179
+#: calibration_assistant.cpp:1181
 msgid "Calibration Parameters Check"
 msgstr "檢查校準參數"
 
-#: calibration_assistant.cpp:1187
+#: calibration_assistant.cpp:1189
 msgid "Recalc"
 msgstr "重計算"
 
-#: calibration_assistant.cpp:1239
+#: calibration_assistant.cpp:1241
 msgid "Explanation of Results"
 msgstr "結果說明"
 
-#: calibration_assistant.cpp:1246
+#: calibration_assistant.cpp:1248
 msgid ""
 "Assuming you have followed all the recommendations of the Calibration "
 "Assistant, the information below can help you identify any remaining "
@@ -827,11 +827,11 @@ msgid ""
 msgstr ""
 "假設您已遵循校準小幫手的所有建議，以下資訊可幫您判別其他可能存在的問題。"
 
-#: calibration_assistant.cpp:1251
+#: calibration_assistant.cpp:1253
 msgid "Too Few Steps"
 msgstr "步數太少"
 
-#: calibration_assistant.cpp:1255
+#: calibration_assistant.cpp:1257
 msgid ""
 "Calibration was completed with fewer than the desired number of steps.  This "
 "is usually caused by changes to binning, focal length, or mount guide speed "
@@ -842,11 +842,11 @@ msgstr ""
 "profile-wizard) 的情況下手動去修改了併合、焦距或赤道儀導星速率所造成的。 請執"
 "行設定精靈以恢復正確的校準參數。"
 
-#: calibration_assistant.cpp:1265
+#: calibration_assistant.cpp:1267
 msgid "Unexpected Rates"
 msgstr "預期外的速率"
 
-#: calibration_assistant.cpp:1268
+#: calibration_assistant.cpp:1270
 msgid ""
 "Measured RA and Dec movements on the camera sensor aren't related by the "
 "expected ratio (cos(dec)).  This can be caused by substantial weight "
@@ -856,7 +856,7 @@ msgstr ""
 "相機感測器上測得的赤經與赤緯位移關係不符合預期比例（即cos(dec）。此現象可能源"
 "於赤緯軸存在顯著重量失衡，或因纜線纏繞、齒輪咬合過緊等物理阻力導致轉動受阻。"
 
-#: calibration_assistant.cpp:1283
+#: calibration_assistant.cpp:1285
 msgid ""
 "The mount is wandering off-target on one axis while PHD2 is measuring "
 "movement on the other axis. This can be caused by large periodic error in RA "
@@ -867,11 +867,11 @@ msgstr ""
 "赤經軸有較大周期性誤差或極軸有大於 10 弧分的偏差所造成。 如果正交誤差非常大，"
 "則赤道儀可能無法正確進行導星。"
 
-#: calibration_assistant.cpp:1293
+#: calibration_assistant.cpp:1295
 msgid "Sky Location"
 msgstr "天空位置"
 
-#: calibration_assistant.cpp:1297
+#: calibration_assistant.cpp:1299
 msgid ""
 "Calibration wasn't done with Dec in the range of -20 to +20.  Outside that "
 "range, measurement errors may degrade the calibration accuracy. If Dec is "
@@ -881,11 +881,11 @@ msgstr ""
 "未使用 -20 至 20 範圍內的赤緯值進行校準。超出該範圍，測量誤差可能會降低校準精"
 "度。 如果赤緯值超出 -60 到 60 的範圍，赤緯補償將無法正常工作。"
 
-#: calibration_assistant.cpp:1307
+#: calibration_assistant.cpp:1309
 msgid "Not Enough Movement"
 msgstr "移動量不足"
 
-#: calibration_assistant.cpp:1310
+#: calibration_assistant.cpp:1312
 msgid ""
 "If you saw an alert saying the guide star did not move enough, the mount may "
 "not be receiving or handling guide commands. If you are using an ST-4 guide "
@@ -1271,8 +1271,8 @@ msgid "Approximate declination where you will do calibration"
 msgstr "校準時約略的偏差"
 
 #: calstep_dialog.cpp:169 camera.cpp:1015 darks_dialog.cpp:220
-#: gear_simulator.cpp:2810 mount.cpp:284 mount.cpp:337 planetary_tool.cpp:1395
-#: planetary_tool.cpp:1411 Refine_DefMap.cpp:181 starcross_test.cpp:146
+#: gear_simulator.cpp:2810 mount.cpp:284 mount.cpp:337 planetary_tool.cpp:1429
+#: planetary_tool.cpp:1445 Refine_DefMap.cpp:181 starcross_test.cpp:146
 #: testguide.cpp:105
 msgid "Reset"
 msgstr "重設"
@@ -1384,7 +1384,7 @@ msgstr "無法取得 Altair 相機的解析度數值。"
 msgid "Memory allocation error"
 msgstr "記憶體配置錯誤"
 
-#: cam_ascom.cpp:415 scope_ascom.cpp:1427
+#: cam_ascom.cpp:415 scope_ascom.cpp:1436
 msgid ""
 "ASCOM driver failed checking IsPulseGuiding. See the debug log for more "
 "information."
@@ -1665,11 +1665,11 @@ msgstr "設定增益發生錯誤"
 #: cam_skyraider.cpp:140 cam_skyraider.cpp:149 cam_svb.cpp:193 cam_wdm.cpp:175
 #: cam_wdm.cpp:184 cam_wdm.cpp:224 cam_wdm.cpp:301 cam_wdm.cpp:324
 #: cam_wdm.cpp:331 cam_wdm.cpp:339 cam_wdm.cpp:354 cam_wdm.cpp:362
-#: cam_zwo.cpp:287 gear_dialog.cpp:1467 gear_dialog.cpp:2213
-#: gear_dialog.cpp:2222 gear_dialog.cpp:2229 gear_dialog.cpp:2276
-#: gear_dialog.cpp:2282 scope_ascom.cpp:230 scope_ascom.cpp:261
-#: scope_ascom.cpp:268 scope_ascom.cpp:277 scope_ascom.cpp:293
-#: scope_ascom.cpp:300 scope_ascom.cpp:400 scope_ascom.cpp:408
+#: cam_zwo.cpp:287 gear_dialog.cpp:1504 gear_dialog.cpp:2254
+#: gear_dialog.cpp:2263 gear_dialog.cpp:2270 gear_dialog.cpp:2317
+#: gear_dialog.cpp:2323 scope_ascom.cpp:233 scope_ascom.cpp:264
+#: scope_ascom.cpp:271 scope_ascom.cpp:280 scope_ascom.cpp:296
+#: scope_ascom.cpp:303 scope_ascom.cpp:408 scope_ascom.cpp:416
 #: scope_eqmac.cpp:145 scope_eqmac.cpp:150 scope_equinox.cpp:146
 #: scope_equinox.cpp:151 scope_GC_USBST4.cpp:143 scope_GC_USBST4.cpp:162
 #: scope_GC_USBST4.cpp:176 scope_GC_USBST4.cpp:187 scope_GC_USBST4.cpp:209
@@ -2334,9 +2334,9 @@ msgstr "選擇你想使用內含暗場影像庫的配置檔:"
 #: camcal_import_dialog.cpp:184 camcal_import_dialog.cpp:188 camera.cpp:263
 #: camera.cpp:445 gear_dialog.cpp:459 gear_dialog.cpp:463 gear_dialog.cpp:467
 #: gear_dialog.cpp:471 gear_dialog.cpp:475 gear_dialog.cpp:712
-#: gear_dialog.cpp:1157 gear_dialog.cpp:1967 gear_dialog.cpp:1968
-#: gear_dialog.cpp:1969 log_uploader.cpp:190 mount.cpp:168 mount.cpp:193
-#: mount.cpp:889 myframe.cpp:3494 profile_wizard.cpp:429
+#: gear_dialog.cpp:1157 gear_dialog.cpp:2006 gear_dialog.cpp:2007
+#: gear_dialog.cpp:2008 log_uploader.cpp:190 mount.cpp:168 mount.cpp:193
+#: mount.cpp:889 myframe.cpp:3504 profile_wizard.cpp:429
 #: profile_wizard.cpp:430 profile_wizard.cpp:431 profile_wizard.cpp:679
 #: profile_wizard.cpp:684 profile_wizard.cpp:712 profile_wizard.cpp:908
 #: profile_wizard.cpp:1174 profile_wizard.cpp:1189 profile_wizard.cpp:1224
@@ -2574,7 +2574,7 @@ msgid "Comet Tracking - Active"
 msgstr "彗星追蹤 - Active"
 
 #: comet_tool.cpp:88 comet_tool.cpp:204 guider_multistar.cpp:1754
-#: scope.cpp:2788
+#: scope.cpp:2813
 msgid "Enable"
 msgstr "啟用"
 
@@ -3128,20 +3128,20 @@ msgstr "轉向失敗!"
 msgid "Slew was canceled"
 msgstr "轉向被中斷"
 
-#: drift_tool.cpp:607
+#: drift_tool.cpp:608
 msgid "Slewing ..."
 msgstr "轉向中...."
 
-#: drift_tool.cpp:626
+#: drift_tool.cpp:628
 msgid "Coordinates saved."
 msgstr "座標已儲存。"
 
-#: drift_tool.cpp:835 eegg.cpp:291 myframe_events.cpp:937
+#: drift_tool.cpp:837 eegg.cpp:292 myframe_events.cpp:955
 #: polardrift_toolwin.cpp:58 staticpa_toolwin.cpp:103
 msgid "Please connect a camera first."
 msgstr "請先連接相機."
 
-#: drift_tool.cpp:843
+#: drift_tool.cpp:845
 msgid ""
 "The Drift Align tool is most effective when PHD2 knows your guide\n"
 "scope focal length and camera pixel size.\n"
@@ -3163,37 +3163,37 @@ msgstr ""
 msgid "There is no calibration data available."
 msgstr "無校準資料."
 
-#: eegg.cpp:71 eegg.cpp:296 myframe_events.cpp:1269 myframe_events.cpp:1286
+#: eegg.cpp:71 eegg.cpp:297 myframe_events.cpp:1287 myframe_events.cpp:1304
 msgid "Please connect a mount first."
 msgstr "請連接赤道儀."
 
-#: eegg.cpp:122
+#: eegg.cpp:123
 #, c-format
 msgid "Invalid calibration data: %s"
 msgstr ""
 
-#: eegg.cpp:144
+#: eegg.cpp:145
 msgid ", Mount"
 msgstr ", 赤道儀"
 
-#: eegg.cpp:149
+#: eegg.cpp:150
 #, c-format
 msgid ""
 "%s calibration will be cleared - calibration will be re-done when guiding is "
 "started."
 msgstr "%s 校準資料將會被清除-在導星動作開始時會重新做校準動作。"
 
-#: eegg.cpp:151
+#: eegg.cpp:152
 msgid "Clear Calibration"
 msgstr "清除校準資料"
 
-#: eegg.cpp:174
+#: eegg.cpp:175
 msgid ""
 "Scope has no current calibration data - you should just do a fresh "
 "calibration."
 msgstr "望遠鏡無校準資料 - 你必須進行初始的校準."
 
-#: eegg.cpp:185
+#: eegg.cpp:186
 msgid ""
 "This is unnecessary because PHD2 has pointing info from the mount.  If you "
 "are seeing run-away Dec guiding after a meridian flip, use Help and look in "
@@ -3202,18 +3202,18 @@ msgstr ""
 "因為 PHD2 沒有來自赤道儀的指向資料, 因此沒必要這樣做, 如果你發現赤緯方向導星"
 "動作在過中天翻轉後有異常, 請參考輔助說明中的 ’反向赤緯輸出’ 來尋求解決."
 
-#: eegg.cpp:195
+#: eegg.cpp:196
 msgid ""
 "Failed to flip calibration - please upload debug log file to PHD2 forum for "
 "assistance."
 msgstr "翻轉校準資料失敗 - 請上傳除錯日誌檔到 PHD2 論壇來尋求幫助."
 
-#: eegg.cpp:201
+#: eegg.cpp:202
 #, c-format
 msgid "Calibration angles flipped: (%.2f, %.2f) to (%.2f, %.2f)"
 msgstr "校準角度已翻轉: (%.2f, %.2f) 至 (%.2f, %.2f)"
 
-#: eegg.cpp:306
+#: eegg.cpp:307
 msgid ""
 "The Guiding Assitant will disable guide output and\n"
 "allow the guide star to drift.\n"
@@ -3224,7 +3224,7 @@ msgstr ""
 "讓導星星體飄移。\n"
 "按下【OK]】關閉導星訊號輸出？"
 
-#: eegg.cpp:310
+#: eegg.cpp:311
 msgid "Confirm Disable Guiding"
 msgstr "確認關閉導星動作"
 
@@ -3385,7 +3385,7 @@ msgstr "中斷所有"
 msgid "Disconnect all equipment"
 msgstr "中斷所有的設備"
 
-#: gear_dialog.cpp:361 myframe.cpp:1464 polardrift_toolwin.cpp:199
+#: gear_dialog.cpp:361 myframe.cpp:1465 polardrift_toolwin.cpp:199
 #: staticpa_toolwin.cpp:414
 msgid "Close"
 msgstr "關閉"
@@ -3451,119 +3451,130 @@ msgstr ""
 msgid "Camera Change Warning"
 msgstr "警告: 更改相機"
 
-#: gear_dialog.cpp:1254
+#: gear_dialog.cpp:1253
+#, c-format
+msgid ""
+"%s: binning was set to 1. The calibration was cleared and must be redone."
+msgstr ""
+
+#: gear_dialog.cpp:1255
+#, c-format
+msgid "%s: binning was set to 1."
+msgstr ""
+
+#: gear_dialog.cpp:1291
 msgid "Camera Connected"
 msgstr "相機連接成功"
 
-#: gear_dialog.cpp:1262
+#: gear_dialog.cpp:1299
 msgid "Camera Connect Failed"
 msgstr "相機連接失敗"
 
-#: gear_dialog.cpp:1318
+#: gear_dialog.cpp:1355
 msgid "Camera Disconnected"
 msgstr "相機已中斷"
 
-#: gear_dialog.cpp:1455
+#: gear_dialog.cpp:1492
 msgid "Connecting to Mount ..."
 msgstr "正在連接赤道儀..."
 
-#: gear_dialog.cpp:1467
+#: gear_dialog.cpp:1504
 msgid "Mount does not support the required PulseGuide interface"
 msgstr "赤道儀不具備所需的 PulaseGuide 介面"
 
-#: gear_dialog.cpp:1471
+#: gear_dialog.cpp:1508
 msgid "Mount Connected"
 msgstr "赤道儀連接成功"
 
-#: gear_dialog.cpp:1485
+#: gear_dialog.cpp:1522
 msgid "Mount Connect Failed"
 msgstr "赤道儀連接失敗"
 
-#: gear_dialog.cpp:1507
+#: gear_dialog.cpp:1544
 msgid "Connecting to Aux Mount ..."
 msgstr "正在連接 AUX 赤道儀..."
 
-#: gear_dialog.cpp:1516
+#: gear_dialog.cpp:1553
 msgid "Aux Mount Connected"
 msgstr "AUX 赤道儀連接成功"
 
-#: gear_dialog.cpp:1527
+#: gear_dialog.cpp:1564
 msgid "Aux Mount Connect Failed"
 msgstr "AUX 赤道儀連接失敗"
 
-#: gear_dialog.cpp:1551
+#: gear_dialog.cpp:1589
 msgid "Mount Disconnected"
 msgstr "赤道儀已切斷"
 
-#: gear_dialog.cpp:1585
+#: gear_dialog.cpp:1624
 msgid "Aux Mount Disconnected"
 msgstr "AUX 赤道儀已中斷"
 
-#: gear_dialog.cpp:1619
+#: gear_dialog.cpp:1658
 msgid "Hide"
 msgstr "隱藏"
 
-#: gear_dialog.cpp:1625
+#: gear_dialog.cpp:1664
 msgid "More Equipment ..."
 msgstr "其他裝置..."
 
-#: gear_dialog.cpp:1696
+#: gear_dialog.cpp:1735
 msgid "Connecting to AO ..."
 msgstr "正在連接 AO ..."
 
-#: gear_dialog.cpp:1705
+#: gear_dialog.cpp:1744
 msgid "Centering AO ..."
 msgstr "進行 AO 置中..."
 
-#: gear_dialog.cpp:1715
+#: gear_dialog.cpp:1754
 msgid "AO Connected"
 msgstr "AO 連接成功"
 
-#: gear_dialog.cpp:1729
+#: gear_dialog.cpp:1768
 msgid "AO Connect Failed"
 msgstr "AO 連接失敗"
 
-#: gear_dialog.cpp:1760
+#: gear_dialog.cpp:1799
 msgid "AO Disconnected"
 msgstr "AO 已中斷"
 
-#: gear_dialog.cpp:1836
+#: gear_dialog.cpp:1875
 msgid "Connecting to Rotator ..."
 msgstr "正在連接相場旋轉器..."
 
-#: gear_dialog.cpp:1848
+#: gear_dialog.cpp:1887
 msgid "Rotator Connected"
 msgstr "相場旋轉器連接成功"
 
-#: gear_dialog.cpp:1862
+#: gear_dialog.cpp:1901
 msgid "Rotator Connect Failed"
 msgstr "相場旋轉器連接失敗"
 
-#: gear_dialog.cpp:1887
+#: gear_dialog.cpp:1926
 msgid "Rotator Disconnected"
 msgstr "相場旋轉器已切斷"
 
-#: gear_dialog.cpp:2162
+#: gear_dialog.cpp:2203
 msgid "New Equipment Profile"
 msgstr "新建設備配置檔案"
 
-#: gear_dialog.cpp:2170
+#: gear_dialog.cpp:2211
 msgid "Name"
 msgstr "檔名"
 
-#: gear_dialog.cpp:2175
+#: gear_dialog.cpp:2216
 msgid "Enter the name of the new equipment profile"
 msgstr "輸入新建設備配置檔案檔名"
 
-#: gear_dialog.cpp:2179
+#: gear_dialog.cpp:2220
 msgid "PHD Defaults"
 msgstr "PHD 預設"
 
-#: gear_dialog.cpp:2182
+#: gear_dialog.cpp:2223
 msgid "Profile initial settings"
 msgstr "設備配置檔案初始設定"
 
-#: gear_dialog.cpp:2187
+#: gear_dialog.cpp:2228
 msgid ""
 "Select PHD Defaults to create a profile with default PHD settings, or select "
 "an existing Equipment Profile to copy its settings into your new profile."
@@ -3571,48 +3582,48 @@ msgstr ""
 "選擇【PHD預設值】，以建立包含 PHD預設值的設備配置檔案, 或者選擇已存在的設備配"
 "置檔案並拷貝其內容到新建的設備配置檔案。"
 
-#: gear_dialog.cpp:2212
+#: gear_dialog.cpp:2253
 #, c-format
 msgid "Cannot create profile %s, there is already a profile with that name"
 msgstr "無法建立設備配置檔案 %s，已存在相同檔名的配置檔"
 
-#: gear_dialog.cpp:2222
+#: gear_dialog.cpp:2263
 #, c-format
 msgid "Could not create profile %s from profile %s"
 msgstr "無法建立設備配置檔案 %s，來源檔案 %s"
 
-#: gear_dialog.cpp:2229 profile_wizard.cpp:1051
+#: gear_dialog.cpp:2270 profile_wizard.cpp:1051
 #, c-format
 msgid "Could not create profile %s"
 msgstr "無法建立設備配置檔案 %s"
 
-#: gear_dialog.cpp:2245
+#: gear_dialog.cpp:2286
 #, c-format
 msgid "Delete profile %s?"
 msgstr "刪除設備配置檔案 %s ?"
 
-#: gear_dialog.cpp:2245
+#: gear_dialog.cpp:2286
 msgid "Delete Equipment Profile"
 msgstr "删除配置文件"
 
-#: gear_dialog.cpp:2265
+#: gear_dialog.cpp:2306
 #, c-format
 msgid "Rename %s"
 msgstr "重新命名  %s"
 
-#: gear_dialog.cpp:2265
+#: gear_dialog.cpp:2306
 msgid "Rename Equipment Profile"
 msgstr "重新命名設備配置檔案"
 
-#: gear_dialog.cpp:2282
+#: gear_dialog.cpp:2323
 msgid "Could not rename profile"
 msgstr "無法重新命名設備配置檔案"
 
-#: gear_dialog.cpp:2296
+#: gear_dialog.cpp:2337
 msgid "Import PHD Equipment Profiles"
 msgstr "匯入 PHD 設備配置檔案"
 
-#: gear_dialog.cpp:2330
+#: gear_dialog.cpp:2371
 msgid "Export PHD Equipment Profile"
 msgstr "匯出 PHD 設備配置檔案"
 
@@ -3693,7 +3704,7 @@ msgstr "週期誤差的振幅及週期需為大於 0 的數值"
 msgid "Camera Simulator"
 msgstr "相機模擬器"
 
-#: gear_simulator.cpp:2584 myframe.cpp:3623
+#: gear_simulator.cpp:2584 myframe.cpp:3633
 msgid "Mode: "
 msgstr "模式: "
 
@@ -3760,8 +3771,8 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: gear_simulator.cpp:2645 gear_simulator.cpp:2915 planetary_tool.cpp:482
-#: planetary_tool.cpp:546 planetary_tool.cpp:1064 planetary_tool.cpp:1451
+#: gear_simulator.cpp:2645 gear_simulator.cpp:2915 planetary_tool.cpp:504
+#: planetary_tool.cpp:568 planetary_tool.cpp:1089 planetary_tool.cpp:1485
 msgid "Pause"
 msgstr ""
 
@@ -4026,7 +4037,7 @@ msgstr ""
 msgid "Side of pier: %s"
 msgstr "赤道儀方向: %s"
 
-#: graph-stepguider.cpp:87 myframe.cpp:387 myframe.cpp:452
+#: graph-stepguider.cpp:87 myframe.cpp:387 myframe.cpp:453
 msgid "AO Position"
 msgstr "AO 位置"
 
@@ -4191,19 +4202,19 @@ msgstr "Dither"
 msgid "DEC"
 msgstr "赤緯"
 
-#: guide_algorithm_gaussian_process.cpp:84
+#: guide_algorithm_gaussian_process.cpp:86
 msgid "Expert Settings"
 msgstr "進階設定"
 
-#: guide_algorithm_gaussian_process.cpp:91
+#: guide_algorithm_gaussian_process.cpp:93
 msgid "Warning!  Intended for use by experts"
 msgstr "警告! 非專業人士請勿嘗試"
 
-#: guide_algorithm_gaussian_process.cpp:101
+#: guide_algorithm_gaussian_process.cpp:103
 msgid "Approximation Data Points"
 msgstr "趨近數值點"
 
-#: guide_algorithm_gaussian_process.cpp:102
+#: guide_algorithm_gaussian_process.cpp:104
 #, c-format
 msgid ""
 "Number of data points used in the approximation. Both prediction accuracy as "
@@ -4212,11 +4223,11 @@ msgstr ""
 "用以計算趨近點的數據點數。預測精準度及執行時間都會隨著數據點的數量增加而上"
 "升。預設值 = %d"
 
-#: guide_algorithm_gaussian_process.cpp:110
+#: guide_algorithm_gaussian_process.cpp:112
 msgid "Minimum Worm Cycles (Prediction)"
 msgstr "最小渦輪轉動周數 (預測)"
 
-#: guide_algorithm_gaussian_process.cpp:111
+#: guide_algorithm_gaussian_process.cpp:113
 #, c-format
 msgid ""
 "Minimal number of worm cycles needed to use the prediction. If there are too "
@@ -4225,11 +4236,11 @@ msgstr ""
 "預測所需的最低渦輪轉動次數。如果數據點太少，所產生的預測結果可能會很差。預設"
 "值 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:121
+#: guide_algorithm_gaussian_process.cpp:123
 msgid "Minimum Worm Cycles (Period Estimation)"
 msgstr "最小渦輪轉動周數 (週期預估)"
 
-#: guide_algorithm_gaussian_process.cpp:122
+#: guide_algorithm_gaussian_process.cpp:124
 #, c-format
 msgid ""
 "Minimal number of worm cycles for estimating the period length. If there are "
@@ -4238,11 +4249,11 @@ msgstr ""
 "用於估計週期長度的最小渦輪轉動周數。如果數據點太少，所產生的估計值可能無效。"
 "預設值 = %d"
 
-#: guide_algorithm_gaussian_process.cpp:130
+#: guide_algorithm_gaussian_process.cpp:132
 msgid "Length Scale (Long Range)"
 msgstr "時間長度（長期的）"
 
-#: guide_algorithm_gaussian_process.cpp:131
+#: guide_algorithm_gaussian_process.cpp:133
 #, c-format
 msgid ""
 "The length scale (in seconds) of the large non-periodic structure. This is "
@@ -4252,20 +4263,20 @@ msgstr ""
 "大型非週期結構性的時間長度（以秒為單位）。本質上是周期性誤差的高通過濾器，長"
 "度大小定義了拐角頻率。預設值 =  %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:140
+#: guide_algorithm_gaussian_process.cpp:142
 msgid "Signal Variance (Long Range)"
 msgstr "訊號偏差 (長範的)"
 
-#: guide_algorithm_gaussian_process.cpp:141
+#: guide_algorithm_gaussian_process.cpp:143
 #, c-format
 msgid "Signal variance (in pixels) of the long-term variations. Default = %.2f"
 msgstr "長時間變動的訊號偏差 (以像素為單位), 預設值 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:148
+#: guide_algorithm_gaussian_process.cpp:150
 msgid "Length Scale (Periodic)"
 msgstr "時間長度（週期性）"
 
-#: guide_algorithm_gaussian_process.cpp:149
+#: guide_algorithm_gaussian_process.cpp:151
 #, c-format
 msgid ""
 "The length scale (in seconds) defines the \"wigglyness\" of the periodic "
@@ -4276,20 +4287,20 @@ msgstr ""
 "定義 “wigglyness” 這種週期性結構的時間長度 (以秒為單位), 時間越短就會學到越多"
 "的結構內容，如果這個數值設得太短，也會取樣道類似的非週期性結構。預設值 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:158
+#: guide_algorithm_gaussian_process.cpp:160
 msgid "Signal Variance (Periodic)"
 msgstr "訊號偏差 (週期性)"
 
-#: guide_algorithm_gaussian_process.cpp:159
+#: guide_algorithm_gaussian_process.cpp:161
 #, c-format
 msgid "The signal variance (in pixels) of the periodic error. Default = %.2f"
 msgstr "週期性誤差的訊號偏差 (以像素為單位)，預設值 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:168
+#: guide_algorithm_gaussian_process.cpp:170
 msgid "Length Scale (Short Range)"
 msgstr "時間長度（短期的）"
 
-#: guide_algorithm_gaussian_process.cpp:169
+#: guide_algorithm_gaussian_process.cpp:171
 #, c-format
 msgid ""
 "Length scale (in seconds) of the short range non-periodic parts of the gear "
@@ -4299,18 +4310,18 @@ msgstr ""
 "短期非週期的齒輪誤差時間長度 (以秒為單位)。其實質上是週期性誤差的低通過濾器，"
 "時間長度定義了拐角頻率大小。預設值 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:178
+#: guide_algorithm_gaussian_process.cpp:180
 msgid "Signal Variance (Short Range)"
 msgstr "訊號變異 (短期的)"
 
-#: guide_algorithm_gaussian_process.cpp:179
+#: guide_algorithm_gaussian_process.cpp:181
 #, c-format
 msgid ""
 "Signal variance (in pixels) of the short-term variations. Default = %.2f"
 msgstr "短時間內的訊號偏差 (以像素為單位), 預設值 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:237
-#: guide_algorithm_gaussian_process.cpp:325
+#: guide_algorithm_gaussian_process.cpp:239
+#: guide_algorithm_gaussian_process.cpp:327
 #, c-format
 msgid ""
 "What percent of the predictive guide correction should be applied? Default = "
@@ -4319,12 +4330,12 @@ msgstr ""
 "要套用多少百分比的預測性導星修正 (predictive guide correction) ？預設值 = %.f"
 "%%，增加百分比代表偏向預測值的層度越高"
 
-#: guide_algorithm_gaussian_process.cpp:242
+#: guide_algorithm_gaussian_process.cpp:244
 msgid "PredWt"
 msgstr "PredWt"
 
-#: guide_algorithm_gaussian_process.cpp:248
-#: guide_algorithm_gaussian_process.cpp:333
+#: guide_algorithm_gaussian_process.cpp:250
+#: guide_algorithm_gaussian_process.cpp:335
 #, c-format
 msgid ""
 "What percent of the reactive guide correction should be applied? Default = %."
@@ -4333,12 +4344,12 @@ msgstr ""
 "要套用多少百分比的反應性導星修正 (reactive guide correction)？預設 = %.f%%，"
 "當有回應速度太慢或太快的情況發生時，可以調整該數值"
 
-#: guide_algorithm_gaussian_process.cpp:253
+#: guide_algorithm_gaussian_process.cpp:255
 msgid "ReactWt"
 msgstr "ReactWt"
 
-#: guide_algorithm_gaussian_process.cpp:261
-#: guide_algorithm_gaussian_process.cpp:342
+#: guide_algorithm_gaussian_process.cpp:263
+#: guide_algorithm_gaussian_process.cpp:344
 #, c-format
 msgid ""
 "How many (fractional) pixels must the star move to trigger a reactive guide "
@@ -4350,66 +4361,66 @@ msgstr ""
 "數值是併合後巷素大小的某個分數值，但這種狀況併不諱對預測性導星修正有影響。預"
 "設 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:267 guide_algorithm_hysteresis.cpp:332
+#: guide_algorithm_gaussian_process.cpp:269 guide_algorithm_hysteresis.cpp:332
 #: guide_algorithm_lowpass.cpp:285 guide_algorithm_lowpass2.cpp:306
 #: guide_algorithm_resistswitch.cpp:391 guide_algorithm_zfilter.cpp:355
 msgid "MnMo"
 msgstr "MnMo"
 
-#: guide_algorithm_gaussian_process.cpp:317
+#: guide_algorithm_gaussian_process.cpp:319
 msgid "Predictive PEC Guide Algorithm"
 msgstr "預測性 PEC 導星眼算法"
 
-#: guide_algorithm_gaussian_process.cpp:324
+#: guide_algorithm_gaussian_process.cpp:326
 msgid "Predictive Weight"
 msgstr "預期權重"
 
-#: guide_algorithm_gaussian_process.cpp:332
+#: guide_algorithm_gaussian_process.cpp:334
 msgid "Reactive Weight"
 msgstr "反應權重 (Reactive Weight)"
 
-#: guide_algorithm_gaussian_process.cpp:341 guide_algorithm_hysteresis.cpp:251
+#: guide_algorithm_gaussian_process.cpp:343 guide_algorithm_hysteresis.cpp:251
 #: guide_algorithm_lowpass.cpp:221 guide_algorithm_lowpass2.cpp:243
 #: guide_algorithm_resistswitch.cpp:317 guide_algorithm_zfilter.cpp:287
 msgid "Minimum Move (pixels)"
 msgstr "星點最少移動量 (像素)"
 
-#: guide_algorithm_gaussian_process.cpp:351
+#: guide_algorithm_gaussian_process.cpp:353
 msgid "Auto-adjust period"
 msgstr "自動調整時間"
 
-#: guide_algorithm_gaussian_process.cpp:353
+#: guide_algorithm_gaussian_process.cpp:355
 #, c-format
 msgid ""
 "Auto-adjust the period length based on identified repetitive errors. Default "
 "= %s"
 msgstr "根據所判定的重複性誤差自動調整週期長度。預設值 = %s"
 
-#: guide_algorithm_gaussian_process.cpp:354
+#: guide_algorithm_gaussian_process.cpp:356
 msgid "On"
 msgstr "On"
 
-#: guide_algorithm_gaussian_process.cpp:354 scope.cpp:297
+#: guide_algorithm_gaussian_process.cpp:356 scope.cpp:297
 msgid "Off"
 msgstr "關"
 
-#: guide_algorithm_gaussian_process.cpp:356
+#: guide_algorithm_gaussian_process.cpp:358
 msgid "Period Length"
 msgstr "週期長度"
 
-#: guide_algorithm_gaussian_process.cpp:357
+#: guide_algorithm_gaussian_process.cpp:359
 #, c-format
 msgid ""
 "The period length (in seconds) of the strongest periodic error component.  "
 "Default = %.2f"
 msgstr "最大周期性誤差的周期長度 (以秒為單位)，預設值 = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:365
+#: guide_algorithm_gaussian_process.cpp:367
 #, c-format
 msgid "Retain model (%% period)"
 msgstr "保留樣板 (%% 週期)"
 
-#: guide_algorithm_gaussian_process.cpp:366
+#: guide_algorithm_gaussian_process.cpp:368
 #, c-format
 msgid ""
 "Enter a percentage greater than 0 to retain the PPEC model after guiding "
@@ -4417,11 +4428,11 @@ msgid ""
 msgstr ""
 "輸入大於 0 的百分比以在導星停止後保留 PPEC 樣板, 默認值 = 週期長度的 %.f%% ."
 
-#: guide_algorithm_gaussian_process.cpp:370
+#: guide_algorithm_gaussian_process.cpp:372
 msgid "Expert..."
 msgstr "進階…"
 
-#: guide_algorithm_gaussian_process.cpp:372
+#: guide_algorithm_gaussian_process.cpp:374
 msgid "Change expert options for tuning the predictions. Use at your own risk!"
 msgstr "更改進階選項來微調預測值，請小心使用！"
 
@@ -4650,15 +4661,15 @@ msgstr ""
 msgid "star lost"
 msgstr "星點遺失"
 
-#: guider.cpp:1782 myframe.cpp:2256
+#: guider.cpp:1782 myframe.cpp:2265
 msgid "Paused"
 msgstr "暫停"
 
-#: guider.cpp:1782 myframe.cpp:2256
+#: guider.cpp:1782 myframe.cpp:2265
 msgid "/full"
 msgstr "/full"
 
-#: guider.cpp:1782 myframe.cpp:2256
+#: guider.cpp:1782 myframe.cpp:2265
 msgid "/looping"
 msgstr "/迴圈"
 
@@ -4913,7 +4924,7 @@ msgid ""
 "spike fragments, are rejected like stars outside the HFD limits."
 msgstr ""
 
-#: guider_multistar.cpp:1805 myframe.cpp:999 myframe.cpp:1082 scope.cpp:299
+#: guider_multistar.cpp:1805 myframe.cpp:1000 myframe.cpp:1083 scope.cpp:299
 msgid "Auto"
 msgstr "自動"
 
@@ -5240,8 +5251,8 @@ msgstr "ms (測試失敗)"
 msgid "Apply"
 msgstr "套用"
 
-#: guiding_assistant.cpp:1453 guiding_assistant.cpp:2182 myframe.cpp:3577
-#: myframe.cpp:3589
+#: guiding_assistant.cpp:1453 guiding_assistant.cpp:2182 myframe.cpp:3587
+#: myframe.cpp:3599
 msgid " "
 msgstr " "
 
@@ -5699,7 +5710,7 @@ msgstr "赤經:"
 msgid "DEC:"
 msgstr "赤緯:"
 
-#: mount.cpp:1328
+#: mount.cpp:1365
 msgid ""
 "Mount guide speeds are different from those used in last calibration.  Do a "
 "new calibration or reset mount guide speed settings to previous values. "
@@ -5707,7 +5718,7 @@ msgstr ""
 "赤道儀導星速率與最近一次進行校準所用的不同. 請重新做一次校準或將赤道儀導星速"
 "率設成與前次校準所用的數值. "
 
-#: mount.cpp:1342
+#: mount.cpp:1379
 msgid ""
 "Current calibration did not have side-of-pier information, so PHD2 can't "
 "automatically correct for meridian flips. You should do a fresh calibration "
@@ -5716,727 +5727,727 @@ msgstr ""
 "目前的校準資料沒有 side-of-pier 相關資訊, 因此 PHD2 無法自動地修正過中天翻面"
 "的問題, 你得重新做校準來解決這個問題."
 
-#: mount.cpp:1354
+#: mount.cpp:1391
 msgid ""
 "Profile pixel size doesn't match camera-reported pixel size.  Re-calibrate "
 "to restore correct guiding."
 msgstr "設定檔中的像素大小與相機所回報的不同，重新校準以恢復正確的導星動作。"
 
-#: mount.cpp:1400
+#: mount.cpp:1437
 msgid "Rotator position has changed, recalibration is needed."
 msgstr "因為相場旋轉器位置改變, 必須要重新校準。"
 
-#: mount.cpp:1438
+#: mount.cpp:1481
 msgid "Calibration was too far from equator, recalibration is needed."
 msgstr "校準參考區遠離天球赤道，需重做校準。"
 
-#: mount.cpp:1596
+#: mount.cpp:1640
 msgid "calibration is not marked valid"
 msgstr ""
 
-#: mount.cpp:1598
+#: mount.cpp:1642
 msgid "RA rate is invalid"
 msgstr ""
 
-#: mount.cpp:1600
+#: mount.cpp:1644
 msgid "Dec rate is invalid"
 msgstr ""
 
-#: mount.cpp:1602
+#: mount.cpp:1646
 msgid "RA angle is invalid"
 msgstr ""
 
-#: mount.cpp:1604
+#: mount.cpp:1648
 msgid "Dec angle is invalid"
 msgstr ""
 
-#: mount.cpp:1606
+#: mount.cpp:1650
 msgid "camera binning is invalid"
 msgstr ""
 
-#: mount.cpp:1608
+#: mount.cpp:1652
 msgid "declination is invalid"
 msgstr ""
 
-#: mount.cpp:1610
+#: mount.cpp:1654
 msgid "rotator angle is invalid"
 msgstr ""
 
-#: mount.cpp:1620
+#: mount.cpp:1664
 msgid "mount is not calibrated"
 msgstr ""
 
-#: myframe.cpp:381 myframe.cpp:450
+#: myframe.cpp:381 myframe.cpp:451
 msgid "History"
 msgstr "歷史"
 
-#: myframe.cpp:384 myframe.cpp:451
+#: myframe.cpp:384 myframe.cpp:452
 msgid "Guide Stats"
 msgstr "導星狀態"
 
-#: myframe.cpp:390 myframe.cpp:453
+#: myframe.cpp:390 myframe.cpp:454
 msgid "Star Profile"
 msgstr "星點狀態"
 
-#: myframe.cpp:393 myframe.cpp:454 target.cpp:52
+#: myframe.cpp:393 myframe.cpp:455 target.cpp:52
 msgid "Target"
 msgstr "目標"
 
-#: myframe.cpp:543
+#: myframe.cpp:544
 msgid "&Save Image..."
 msgstr "儲存影像..."
 
-#: myframe.cpp:543
+#: myframe.cpp:544
 msgid "Save current image"
 msgstr "儲存目前影像"
 
-#: myframe.cpp:544
+#: myframe.cpp:545
 msgid "E&xit\tAlt-X"
 msgstr "退出\tAlt-X"
 
-#: myframe.cpp:544
+#: myframe.cpp:545
 msgid "Quit this program"
 msgstr "離開本程式"
 
-#: myframe.cpp:547
+#: myframe.cpp:548
 msgid "&Connect Equipment\tCtrl-C"
 msgstr "連接裝置\tCtrl-C"
 
-#: myframe.cpp:547
+#: myframe.cpp:548
 msgid "Connect or disconnect equipment"
 msgstr "連接或斷開裝置"
 
-#: myframe.cpp:548
+#: myframe.cpp:549
 msgid "&Loop Exposures\tCtrl-L"
 msgstr "連續曝光\tCtrl-L"
 
-#: myframe.cpp:548
+#: myframe.cpp:549
 msgid "Begin looping exposures"
 msgstr "開始連續曝光"
 
-#: myframe.cpp:550
+#: myframe.cpp:551
 msgid "&Guide\tCtrl-G"
 msgstr "導星\tCtrl-G"
 
-#: myframe.cpp:550
+#: myframe.cpp:551
 msgid "Begin guiding"
 msgstr "開始導星"
 
-#: myframe.cpp:552
+#: myframe.cpp:553
 msgid "&Stop\tCtrl-S"
 msgstr "停止導星\tCtrl-S"
 
-#: myframe.cpp:552 myframe.cpp:1104
+#: myframe.cpp:553 myframe.cpp:1105
 msgid "Stop looping and guiding"
 msgstr "停止曝光及導星"
 
-#: myframe.cpp:554
+#: myframe.cpp:555
 msgid "&Advanced Settings\tCtrl-A"
 msgstr "進階設定\tCtrl-A"
 
-#: myframe.cpp:555
+#: myframe.cpp:556
 msgid "&Camera Settings"
 msgstr "設定相機"
 
-#: myframe.cpp:555 myframe.cpp:1111 planetary_tool.cpp:436
+#: myframe.cpp:556 myframe.cpp:1112 planetary_tool.cpp:458
 msgid "Camera settings"
 msgstr "相機設定"
 
-#: myframe.cpp:559
+#: myframe.cpp:560
 msgid "&Manual Guide"
 msgstr "手動導星"
 
-#: myframe.cpp:559
+#: myframe.cpp:560
 msgid "Manual / test guide dialog"
 msgstr "手動/測試導星交談框"
 
-#: myframe.cpp:560
+#: myframe.cpp:561
 msgid "&Auto-select Star\tAlt-S"
 msgstr "自動選星\tAlt-S"
 
-#: myframe.cpp:560
+#: myframe.cpp:561
 msgid "Automatically select star"
 msgstr "自動選擇被導星體"
 
-#: myframe.cpp:561 myframe_events.cpp:1161 myframe_events.cpp:1168
+#: myframe.cpp:562 myframe_events.cpp:1179 myframe_events.cpp:1186
 msgid "Calibration Assistant..."
 msgstr "校準小幫手..."
 
-#: myframe.cpp:561
+#: myframe.cpp:562
 msgid "Slew to a preferred calibration position"
 msgstr "轉到想要的校準位置"
 
-#: myframe.cpp:562
+#: myframe.cpp:563
 msgid "&Review Calibration Data\tAlt-C"
 msgstr "檢視校準資料\tAlt-C"
 
-#: myframe.cpp:563
+#: myframe.cpp:564
 msgid "Review calibration data from last successful calibration"
 msgstr "檢視上回成功的校準資料"
 
-#: myframe.cpp:566
+#: myframe.cpp:567
 msgid "Restore Calibration Data..."
 msgstr "恢復校準資料..."
 
-#: myframe.cpp:567
+#: myframe.cpp:568
 msgid "Restore calibration data from last successful calibration"
 msgstr "由上回校準成功資料中恢復"
 
-#: myframe.cpp:568
+#: myframe.cpp:569
 msgid "Enter Calibration Data..."
 msgstr "輸入校準資料..."
 
-#: myframe.cpp:568
+#: myframe.cpp:569
 msgid "Manually enter the calibration data"
 msgstr "手動輸入校準資料"
 
-#: myframe.cpp:569
+#: myframe.cpp:570
 msgid "Flip Calibration Now"
 msgstr "翻轉校準資料"
 
-#: myframe.cpp:569
+#: myframe.cpp:570
 msgid "Flip the calibration data now"
 msgstr "翻轉校準資料"
 
-#: myframe.cpp:570
+#: myframe.cpp:571
 msgid "Clear Calibration Data..."
 msgstr "清除校準資料..."
 
-#: myframe.cpp:570
+#: myframe.cpp:571
 msgid "Clear calibration data currently in use"
 msgstr "清除目前使用中的較準資料"
 
-#: myframe.cpp:571
+#: myframe.cpp:572
 msgid "Modify Calibration"
 msgstr "修改校準資料"
 
-#: myframe.cpp:574
+#: myframe.cpp:575
 msgid "Adjust &Lock Position"
 msgstr "調整鎖定位置"
 
-#: myframe.cpp:574
+#: myframe.cpp:575
 msgid "Adjust the lock position"
 msgstr "調整鎖定位置"
 
-#: myframe.cpp:575
+#: myframe.cpp:576
 msgid "&Comet Tracking"
 msgstr "彗星追蹤"
 
-#: myframe.cpp:575
+#: myframe.cpp:576
 msgid "Run the Comet Tracking tool"
 msgstr "執行彗星追蹤工具"
 
-#: myframe.cpp:576
+#: myframe.cpp:577
 msgid "&Planetary and Solar Guiding Tool\tCtrl-P"
 msgstr ""
 
-#: myframe.cpp:577
+#: myframe.cpp:578
 msgid "Run the solar/lunar/planetary guiding tool"
 msgstr ""
 
-#: myframe.cpp:578 myframe_events.cpp:1286 starcross_test.cpp:75
+#: myframe.cpp:579 myframe_events.cpp:1304 starcross_test.cpp:75
 msgid "Star-Cross Test"
 msgstr "十字星點移動測試"
 
-#: myframe.cpp:578
+#: myframe.cpp:579
 msgid "Run a star-cross test for mount diagnostics"
 msgstr "執行一次十字星點移動測試來檢測赤道儀"
 
-#: myframe.cpp:579
+#: myframe.cpp:580
 msgid "Calibrate meridian flip"
 msgstr "過中天翻轉校準"
 
-#: myframe.cpp:580
+#: myframe.cpp:581
 msgid "Automatically determine the correct meridian flip settings"
 msgstr "自動決定過中天翻轉設定"
 
-#: myframe.cpp:581
+#: myframe.cpp:582
 msgid "&Guiding Assistant"
 msgstr "導星小幫手"
 
-#: myframe.cpp:581
+#: myframe.cpp:582
 msgid "Run the Guiding Assistant"
 msgstr "執行導星小幫手"
 
-#: myframe.cpp:582
+#: myframe.cpp:583
 msgid "&Drift Align"
 msgstr "飄移法極軸校準"
 
-#: myframe.cpp:583
+#: myframe.cpp:584
 msgid "Align by analyzing star drift near the celestial equator (Accurate)"
 msgstr "透過分析天球赤道附近的恆星漂移進行校準（精確）"
 
-#: myframe.cpp:584
+#: myframe.cpp:585
 msgid "&Polar Drift Align"
 msgstr "極點飄移對極軸"
 
-#: myframe.cpp:585
+#: myframe.cpp:586
 msgid "Align by analyzing star drift near the celestial pole (Simple)"
 msgstr "透過分析天極附近的恆星漂移進行校準（簡單）"
 
-#: myframe.cpp:586
+#: myframe.cpp:587
 msgid "&Static Polar Align"
 msgstr "靜態對極軸"
 
-#: myframe.cpp:587
+#: myframe.cpp:588
 msgid "Align by measuring the RA axis offset from the celestial pole (Fast)"
 msgstr "依據量測極區附近的赤經軸偏移量來對極軸 (快速)"
 
-#: myframe.cpp:589
+#: myframe.cpp:590
 msgid "Enable Server"
 msgstr "啟用伺服器"
 
-#: myframe.cpp:589
+#: myframe.cpp:590
 msgid "Enable PHD2 server capability"
 msgstr "啟用 PHD2 伺服器功能"
 
-#: myframe.cpp:590 nudge_lock.cpp:163
+#: myframe.cpp:591 nudge_lock.cpp:163
 msgid "Sticky Lock Position"
 msgstr "標定鎖定位置"
 
-#: myframe.cpp:591
+#: myframe.cpp:592
 msgid "Keep the same lock position when guiding starts"
 msgstr "當導星開始後保持相同的鎖定位置"
 
-#: myframe.cpp:594
+#: myframe.cpp:595
 msgid "Display Toolbar"
 msgstr "顯示工具列"
 
-#: myframe.cpp:594
+#: myframe.cpp:595
 msgid "Enable / disable tool bar"
 msgstr "啟用/關閉顯示工具列"
 
-#: myframe.cpp:595
+#: myframe.cpp:596
 msgid "Display &Graph"
 msgstr "顯示圖型"
 
-#: myframe.cpp:595
+#: myframe.cpp:596
 msgid "Enable / disable graph"
 msgstr "啟用/關閉顯示圖型"
 
-#: myframe.cpp:596
+#: myframe.cpp:597
 msgid "Display &Stats"
 msgstr "顯示狀態"
 
-#: myframe.cpp:596
+#: myframe.cpp:597
 msgid "Enable / disable guide stats"
 msgstr "啟用/關閉顯示狀態"
 
-#: myframe.cpp:597
+#: myframe.cpp:598
 msgid "Display &AO Graph"
 msgstr "顯示 AO 狀態圖型"
 
-#: myframe.cpp:597
+#: myframe.cpp:598
 msgid "Enable / disable AO graph"
 msgstr "啟用/關閉顯示 AO 狀態圖型"
 
-#: myframe.cpp:598
+#: myframe.cpp:599
 msgid "Display &Target"
 msgstr "顯示星點分布圖"
 
-#: myframe.cpp:598
+#: myframe.cpp:599
 msgid "Enable / disable target"
 msgstr "啟用/關閉顯示星點分布圖"
 
-#: myframe.cpp:599
+#: myframe.cpp:600
 msgid "Display Star &Profile"
 msgstr "顯示星點狀態圖"
 
-#: myframe.cpp:599
+#: myframe.cpp:600
 msgid "Enable / disable star profile view"
 msgstr "啟用/關閉顯示星點狀態圖"
 
-#: myframe.cpp:601
+#: myframe.cpp:602
 msgid "&No Overlay"
 msgstr "無底圖"
 
-#: myframe.cpp:601
+#: myframe.cpp:602
 msgid "No additional crosshairs"
 msgstr "無額外的十字線"
 
-#: myframe.cpp:602
+#: myframe.cpp:603
 msgid "&Bullseye"
 msgstr "標靶線"
 
-#: myframe.cpp:602
+#: myframe.cpp:603
 msgid "Centered bullseye overlay"
 msgstr "標靶線底圖"
 
-#: myframe.cpp:603
+#: myframe.cpp:604
 msgid "&Fine Grid"
 msgstr "細網格線"
 
-#: myframe.cpp:603 myframe.cpp:604
+#: myframe.cpp:604 myframe.cpp:605
 msgid "Grid overlay"
 msgstr "網格線底圖"
 
-#: myframe.cpp:604
+#: myframe.cpp:605
 msgid "&Coarse Grid"
 msgstr "粗網格線"
 
-#: myframe.cpp:605
+#: myframe.cpp:606
 msgid "&RA/Dec"
 msgstr "赤經/赤緯線"
 
-#: myframe.cpp:605
+#: myframe.cpp:606
 msgid "RA and Dec overlay"
 msgstr "赤經及赤緯線底圖"
 
-#: myframe.cpp:606
+#: myframe.cpp:607
 msgid "Spectrograph S&lit"
 msgstr "光譜儀狹縫"
 
-#: myframe.cpp:606
+#: myframe.cpp:607
 msgid "Spectrograph slit overlay"
 msgstr "光譜儀狹縫底圖"
 
-#: myframe.cpp:608
+#: myframe.cpp:609
 msgid "Slit Position..."
 msgstr "狹縫位置..."
 
-#: myframe.cpp:610
+#: myframe.cpp:611
 msgid "Restore Window Positions"
 msgstr "恢復視窗位置"
 
-#: myframe.cpp:611
+#: myframe.cpp:612
 msgid "Restore all windows to their default/docked positions"
 msgstr "將所有視窗回復到預設的位置及擺放點"
 
-#: myframe.cpp:614
+#: myframe.cpp:615
 msgid "Dark &Library..."
 msgstr "暗場影像庫..."
 
-#: myframe.cpp:614
+#: myframe.cpp:615
 msgid "Build a dark library for this profile"
 msgstr "將暗場影像庫套用至配置檔案中"
 
-#: myframe.cpp:615
+#: myframe.cpp:616
 msgid "Bad-pixel &Map..."
 msgstr "壞點影像..."
 
-#: myframe.cpp:616
+#: myframe.cpp:617
 msgid "Adjust parameters to create or modify the bad-pixel map"
 msgstr "調整參數以建立或修改壞像素影像"
 
-#: myframe.cpp:617
+#: myframe.cpp:618
 msgid "Import From Profile..."
 msgstr "由配置檔匯入..."
 
-#: myframe.cpp:618
+#: myframe.cpp:619
 msgid "Import existing dark library/bad-pixel map from a different profile"
 msgstr "由不同的組態檔案匯入已經存在的暗場影像庫/壞點影像庫"
 
-#: myframe.cpp:621
+#: myframe.cpp:622
 msgid "Use &Dark Library"
 msgstr "使用暗場影像庫"
 
-#: myframe.cpp:621
+#: myframe.cpp:622
 msgid "Use the the dark library for this profile"
 msgstr "讓配置檔使用此暗場影像庫"
 
-#: myframe.cpp:623
+#: myframe.cpp:624
 msgid "Use &Bad-pixel Map"
 msgstr "使用壞點影像庫"
 
-#: myframe.cpp:623
+#: myframe.cpp:624
 msgid "Use the bad-pixel map for this profile"
 msgstr "將壞點影像庫套用至配置檔案中"
 
-#: myframe.cpp:628
+#: myframe.cpp:629
 msgid "&Save settings"
 msgstr "儲存設定"
 
-#: myframe.cpp:628
+#: myframe.cpp:629
 msgid "Save current camera settings"
 msgstr "儲存目前相機的設定"
 
-#: myframe.cpp:629
+#: myframe.cpp:630
 msgid "&Restore settings"
 msgstr "恢復設定"
 
-#: myframe.cpp:629
+#: myframe.cpp:630
 msgid "Restore camera settings"
 msgstr "恢復相機設定"
 
-#: myframe.cpp:634
+#: myframe.cpp:635
 msgid "Show &Bookmarks\tb"
 msgstr "顯示標記\tB"
 
-#: myframe.cpp:634
+#: myframe.cpp:635
 msgid "Hide or show bookmarks"
 msgstr "顯示或隱藏標記"
 
-#: myframe.cpp:638
+#: myframe.cpp:639
 msgid "Bookmark &Lock Pos\tShift-B"
 msgstr "鎖定位置標記\tShift-B"
 
-#: myframe.cpp:639
+#: myframe.cpp:640
 msgid "Set a bookmark at the current lock position"
 msgstr "在目前鎖定位置設定一個標記"
 
-#: myframe.cpp:641
+#: myframe.cpp:642
 msgid "Bookmark &Star Pos"
 msgstr "標記星點位置"
 
-#: myframe.cpp:642
+#: myframe.cpp:643
 msgid "Set a bookmark at the position of the currently selected star"
 msgstr "將所選擇星點位置設置一個標記"
 
-#: myframe.cpp:643
+#: myframe.cpp:644
 msgid "&Delete all\tCtrl-B"
 msgstr "刪除全部標記\tCtrl-B"
 
-#: myframe.cpp:643
+#: myframe.cpp:644
 msgid "Remove all bookmarks"
 msgstr "移除所有的標記"
 
-#: myframe.cpp:646
+#: myframe.cpp:647
 msgid "&About..."
 msgstr "關於..."
 
-#: myframe.cpp:647
+#: myframe.cpp:648
 msgid "&Check for updates"
 msgstr "檢查更新"
 
-#: myframe.cpp:647
+#: myframe.cpp:648
 msgid "Check for PHD2 software updates"
 msgstr "檢查 PHD2 軟體更新"
 
-#: myframe.cpp:648
+#: myframe.cpp:649
 msgid "Online Support"
 msgstr "線上支援"
 
-#: myframe.cpp:648
+#: myframe.cpp:649
 msgid "Ask for help in the PHD2 Forum"
 msgstr "請在 PHD2 論壇上尋求解答"
 
-#: myframe.cpp:649
+#: myframe.cpp:650
 msgid "Open Log Folder"
 msgstr "打開日誌檔案夾"
 
-#: myframe.cpp:649
+#: myframe.cpp:650
 msgid "Open the log folder"
 msgstr "打開該日誌檔案夾"
 
-#: myframe.cpp:650
+#: myframe.cpp:651
 msgid "Upload Log Files..."
 msgstr "上傳日誌檔案中..."
 
-#: myframe.cpp:650
+#: myframe.cpp:651
 msgid "Upload log files for review"
 msgstr "上傳日誌檔案以供檢視"
 
-#: myframe.cpp:651
+#: myframe.cpp:652
 msgid "&Contents...\tF1"
 msgstr "內容"
 
-#: myframe.cpp:651
+#: myframe.cpp:652
 msgid "Full help"
 msgstr "全部輔助文件"
 
-#: myframe.cpp:652
+#: myframe.cpp:653
 msgid "&Impatient Instructions"
 msgstr "簡介"
 
-#: myframe.cpp:652
+#: myframe.cpp:653
 msgid "Quick instructions for the impatient"
 msgstr "快速說明"
 
-#: myframe.cpp:655
+#: myframe.cpp:656
 msgid "&File"
 msgstr "檔案"
 
-#: myframe.cpp:656
+#: myframe.cpp:657
 msgid "&Guide"
 msgstr "&G導星"
 
-#: myframe.cpp:665
+#: myframe.cpp:666
 msgid "&Tools"
 msgstr "工具"
 
-#: myframe.cpp:666
+#: myframe.cpp:667
 msgid "&View"
 msgstr "檢視"
 
-#: myframe.cpp:667
+#: myframe.cpp:668
 msgid "&Darks"
 msgstr "暗場"
 
-#: myframe.cpp:668
+#: myframe.cpp:669
 msgid "&Bookmarks"
 msgstr "標記"
 
-#: myframe.cpp:669
+#: myframe.cpp:670
 msgid "&Help"
 msgstr "輔助"
 
-#: myframe.cpp:709
+#: myframe.cpp:710
 msgid "Custom: 0.999 s"
 msgstr ""
 
-#: myframe.cpp:743 myframe.cpp:980 myframe.cpp:1085
+#: myframe.cpp:744 myframe.cpp:981 myframe.cpp:1086
 #, c-format
 msgid "Custom: %g s"
 msgstr "自定: %g s"
 
-#: myframe.cpp:876
+#: myframe.cpp:877
 #, c-format
 msgid "%g s"
 msgstr "%g s"
 
-#: myframe.cpp:879
+#: myframe.cpp:880
 #, c-format
 msgid "%.*f s"
 msgstr "%.*f s"
 
-#: myframe.cpp:1086
+#: myframe.cpp:1087
 msgid "Edit Custom..."
 msgstr "編輯自定..."
 
-#: myframe.cpp:1090
+#: myframe.cpp:1091
 msgid "Camera exposure duration"
 msgstr "相機曝光時間"
 
-#: myframe.cpp:1095
+#: myframe.cpp:1096
 msgid "Screen gamma (brightness)"
 msgstr "螢幕灰度(亮度)"
 
-#: myframe.cpp:1098
+#: myframe.cpp:1099
 msgid ""
 "Connect to equipment. Shift-click to reconnect the same equipment last "
 "connected."
 msgstr "連接到設備. 按 Shift-click 來連接到上次所連接的相同設備。"
 
-#: myframe.cpp:1099
+#: myframe.cpp:1100
 msgid "Begin looping exposures for frame and focus"
 msgstr "開始連續曝光以對焦及對準影像"
 
-#: myframe.cpp:1101
+#: myframe.cpp:1102
 msgid "Auto-select Star. Shift-click to de-select star."
 msgstr "自動選星, [Shitf]+點擊來取消選星。"
 
-#: myframe.cpp:1103
+#: myframe.cpp:1104
 msgid "Begin guiding (PHD). Shift-click to force calibration."
 msgstr "開始導星 (PHD), 按下 Shit-Click 進行強制校準."
 
-#: myframe.cpp:1106
+#: myframe.cpp:1107
 msgid "Exposure duration"
 msgstr "曝光時間"
 
-#: myframe.cpp:1107
+#: myframe.cpp:1108
 msgid "Gamma"
 msgstr "Gamma"
 
-#: myframe.cpp:1108
+#: myframe.cpp:1109
 msgid "Lost-star sound"
 msgstr ""
 
-#: myframe.cpp:1108 myframe.cpp:3266
+#: myframe.cpp:1109 myframe.cpp:3276
 msgid "Mute lost-star alarm"
 msgstr ""
 
-#: myframe.cpp:1112 myframe.cpp:1113
+#: myframe.cpp:1113 myframe.cpp:1114
 msgid "Planetary and Solar Guiding Tool"
 msgstr ""
 
-#: myframe.cpp:1179
+#: myframe.cpp:1180
 #, c-format
 msgid "Could not find help file %s"
 msgstr "找不到 %s 輔助檔案"
 
-#: myframe.cpp:1395 myframe_events.cpp:651 myframe_events.cpp:690
-#: myframe_events.cpp:695
+#: myframe.cpp:1396 myframe_events.cpp:654 myframe_events.cpp:693
+#: myframe_events.cpp:698
 msgid "Mount stopped tracking - guiding will stop if tracking does not resume."
 msgstr ""
 
-#: myframe.cpp:1401
+#: myframe.cpp:1402
 msgid "Trouble-shooting and Analysis"
 msgstr "除錯與分析"
 
-#: myframe.cpp:1454
+#: myframe.cpp:1455
 msgid ""
 "Don't show\n"
 " again"
 msgstr "不再顯示"
 
-#: myframe.cpp:2024 myframe.cpp:2301
+#: myframe.cpp:2025 myframe.cpp:2310
 msgid "Looping"
 msgstr "迴圈中"
 
-#: myframe.cpp:2154
+#: myframe.cpp:2163
 msgid "Capturing single exposure"
 msgstr "單張曝光拍攝中"
 
-#: myframe.cpp:2224
+#: myframe.cpp:2233
 msgid "Waiting for devices..."
 msgstr "等待設備回應..."
 
-#: myframe.cpp:2270
+#: myframe.cpp:2279
 msgid "Resumed"
 msgstr "重啟"
 
-#: myframe.cpp:2319
+#: myframe.cpp:2328
 msgid ""
 "Cannot guide while refining a Bad-pixel Map. Please close the Refine Bad-"
 "pixel Map window."
 msgstr "在微調壞點影像時無法進行導星, 請將微調壞點影像視窗關閉。"
 
-#: myframe.cpp:2330 myframe.cpp:2336
+#: myframe.cpp:2339 myframe.cpp:2345
 #, c-format
 msgid "Invalid calibration data: %s. Please clear calibration and recalibrate."
 msgstr ""
 
-#: myframe.cpp:2462
+#: myframe.cpp:2471
 #, c-format
 msgid "Dither by %.2f,%.2f"
 msgstr "Dither by %.2f,%.2f"
 
-#: myframe.cpp:2510
+#: myframe.cpp:2519
 msgid "Are you sure you want to exit while capturing is active?"
 msgstr "確定要在影像拍攝進行當中關閉程式?"
 
-#: myframe.cpp:2511
+#: myframe.cpp:2520
 msgid "Confirm Exit"
 msgstr "確認關閉"
 
-#: myframe.cpp:2839
+#: myframe.cpp:2849
 #, c-format
 msgid "FITS file is not of an image: %s"
 msgstr "FITS 檔案: %s 不是一個正確的影像檔"
 
-#: myframe.cpp:2847 usImage.cpp:460
+#: myframe.cpp:2857 usImage.cpp:460
 #, c-format
 msgid "Unsupported type or read error loading FITS file %s"
 msgstr "不支援的檔案格式或載入 %s FITS 檔案時發生讀取錯誤"
 
-#: myframe.cpp:2857
+#: myframe.cpp:2867
 msgid ""
 "Existing dark library has frames with incompatible formats - please rebuild "
 "the dark library from scratch."
 msgstr "目前的暗場影像庫係以不相容格式建立, 請重建暗場影像庫。"
 
-#: myframe.cpp:2869
+#: myframe.cpp:2879
 #, c-format
 msgid "Memory allocation error reading FITS file %s"
 msgstr "讀取 FITS 檔案 %s 時發生記憶體配置錯誤"
 
-#: myframe.cpp:2876
+#: myframe.cpp:2886
 #, c-format
 msgid "Error reading data from %s"
 msgstr "讀取 %s 資料時發生錯誤"
 
-#: myframe.cpp:2928 usImage.cpp:515
+#: myframe.cpp:2938 usImage.cpp:515
 #, c-format
 msgid "Error opening FITS file %s"
 msgstr "開啟 FITS 檔案 %s 時發生錯誤"
 
-#: myframe.cpp:2994
+#: myframe.cpp:3004
 msgid ""
 "Dark library does not match the camera in this profile. Check that you are "
 "connected to the camera you want to use for guiding."
 msgstr "暗場資料庫與此設定中的相機不匹配。檢查您是否已連接到導星用的相機。"
 
-#: myframe.cpp:3047
+#: myframe.cpp:3057
 msgid ""
 "Dark library and bad-pixel maps don't match the current camera. Check that "
 "you are connected to the camera you want to use for guiding."
@@ -6444,92 +6455,92 @@ msgstr ""
 "暗場資料庫及壞像素圖庫與此設定中的相機不匹配。檢查您是否已連接到導星用的相"
 "機。"
 
-#: myframe.cpp:3085
+#: myframe.cpp:3095
 msgid "You must connect a camera before loading dark frames"
 msgstr "載入暗場影像時須先連接相機"
 
-#: myframe.cpp:3092
+#: myframe.cpp:3102
 msgid "Darks not loaded"
 msgstr "暗場影像未能載入"
 
-#: myframe.cpp:3099
+#: myframe.cpp:3109
 msgid "Darks loaded"
 msgstr "載入暗場影像"
 
-#: myframe.cpp:3112
+#: myframe.cpp:3122
 #, c-format
 msgid "Error saving darks FITS file %s"
 msgstr "儲存暗場 FITS 檔案 %s 時發生錯誤"
 
-#: myframe.cpp:3266
+#: myframe.cpp:3276
 msgid "Unmute lost-star alarm"
 msgstr ""
 
-#: myframe.cpp:3326
+#: myframe.cpp:3336
 msgid ""
 "Binning or camera pixel size changed unexpectedly. You should use separate "
 "profiles for different image scales."
 msgstr ""
 "像素合併或相機像素尺寸意外改變。您應該為不同的影像比例使用不同的設定檔。"
 
-#: myframe.cpp:3336
+#: myframe.cpp:3346
 msgid "Global Settings"
 msgstr "整體設定"
 
-#: myframe.cpp:3384
+#: myframe.cpp:3394
 #, c-format
 msgid "Enter a focal length in millimeters, between %.f and %.f"
 msgstr "輸入範圍介於%.f 和 %.f 之間的焦長值 (單位為毫米)"
 
-#: myframe.cpp:3434 myframe.cpp:3519
+#: myframe.cpp:3444 myframe.cpp:3529
 msgid "System default"
 msgstr "系統預設"
 
-#: myframe.cpp:3446
+#: myframe.cpp:3456
 msgid "Language-Name"
 msgstr "正體中文(台灣)"
 
-#: myframe.cpp:3487
+#: myframe.cpp:3497
 msgid "Reset Configuration"
 msgstr "重置所有的設定"
 
-#: myframe.cpp:3489
+#: myframe.cpp:3499
 msgid ""
 "Reset all configuration and program settings to fresh install status. This "
 "will require restarting PHD2"
 msgstr "重置所有的組態和程式設定回到初始值, 如此會重啟 PHD2 程式"
 
-#: myframe.cpp:3490
+#: myframe.cpp:3500
 msgid "Reset \"Don't Show Again\" messages"
 msgstr "重置【不再顯示】訊息"
 
-#: myframe.cpp:3492
+#: myframe.cpp:3502
 msgid ""
 "Restore any messages that were hidden when you checked \"Don't show this "
 "again\"."
 msgstr "恢復所有因為設定了「不再顯示該訊息」選項而被隱藏的訊息。"
 
-#: myframe.cpp:3494
+#: myframe.cpp:3504
 msgid "2x2 mean"
 msgstr "2x2 平均"
 
-#: myframe.cpp:3494
+#: myframe.cpp:3504
 msgid "3x3 median"
 msgstr "3x3 中位數"
 
-#: myframe.cpp:3500
+#: myframe.cpp:3510
 msgid "Noise Reduction"
 msgstr "降噪"
 
-#: myframe.cpp:3501
+#: myframe.cpp:3511
 msgid "Technique to reduce noise in images"
 msgstr "用來降噪的技術"
 
-#: myframe.cpp:3507 planetary_tool.cpp:468
+#: myframe.cpp:3517 planetary_tool.cpp:490
 msgid "Time Lapse (ms)"
 msgstr "延時 (ms)"
 
-#: myframe.cpp:3508
+#: myframe.cpp:3518
 msgid ""
 "How long should PHD wait between guide frames? Default = 0ms, useful when "
 "using very short exposures (e.g., using a video camera) but wanting to send "
@@ -6538,83 +6549,83 @@ msgstr ""
 "PHD 等待個別導星影像的時間, 預設值為 0ms，這個數值在使用曝光時間很短(如使用視"
 "訊攝影機)而想減少對赤道儀送出導星訊號頻率以免產生過度修正問題的情況下非常有用"
 
-#: myframe.cpp:3516
+#: myframe.cpp:3526
 msgid "Focal length (mm)"
 msgstr "焦長 (mm)"
 
-#: myframe.cpp:3517
+#: myframe.cpp:3527
 msgid ""
 "Guider telescope focal length, used with the camera pixel size to display "
 "guiding error in arc-sec."
 msgstr "導星鏡焦長, 結合相機像素大小來計算並以角秒為單位顯示導星誤差。"
 
-#: myframe.cpp:3522
+#: myframe.cpp:3532
 msgid "Language"
 msgstr "正體中文(台灣)"
 
-#: myframe.cpp:3523
+#: myframe.cpp:3533
 #, c-format
 msgid "%s Language. You'll have to restart PHD to take effect."
 msgstr "%s 語言 . 您必須重新啟動 PHD2 才會生效。"
 
-#: myframe.cpp:3528 phdupdate.cpp:960 phdupdate.cpp:966
+#: myframe.cpp:3538 phdupdate.cpp:960 phdupdate.cpp:966
 msgid "Software Update"
 msgstr "軟體更新"
 
-#: myframe.cpp:3529
+#: myframe.cpp:3539
 msgid "Automatically check for updates"
 msgstr "自動檢查更新"
 
-#: myframe.cpp:3530
+#: myframe.cpp:3540
 msgid "Check for software updates when PHD2 starts (recommended)"
 msgstr "啟動 PHD2 時檢查軟體更新 (建議)"
 
-#: myframe.cpp:3532
+#: myframe.cpp:3542
 msgid "Only check for major releases"
 msgstr "只檢查是否為主要發行版本"
 
-#: myframe.cpp:3533
+#: myframe.cpp:3543
 msgid "Ignore minor (development) releases when checking for updates"
 msgstr "檢查更新時自動忽略小版本(開發版)的更新"
 
-#: myframe.cpp:3540
+#: myframe.cpp:3550
 msgid "Log File Location"
 msgstr "日誌檔案儲存位置"
 
-#: myframe.cpp:3543
+#: myframe.cpp:3553
 msgid ""
 "Folder for guide and debug logs; empty string to restore the default location"
 msgstr "存放導星及除錯日誌記錄的目錄，空白的話，則會存放於預設的目錄下"
 
-#: myframe.cpp:3544
+#: myframe.cpp:3554
 msgid "Browse..."
 msgstr "瀏灠..."
 
-#: myframe.cpp:3557
+#: myframe.cpp:3567
 msgid "Enable diagnostic image logging"
 msgstr "啟用除錯影像記錄"
 
-#: myframe.cpp:3558
+#: myframe.cpp:3568
 msgid "Save guider images based on options below"
 msgstr "根據以下選項來儲存導星影像"
 
-#: myframe.cpp:3561
+#: myframe.cpp:3571
 msgid "Save Guider Images"
 msgstr "儲存導星影像"
 
-#: myframe.cpp:3564
+#: myframe.cpp:3574
 msgid "For all lost-star frames"
 msgstr "所有遺失星點的影像"
 
-#: myframe.cpp:3565
+#: myframe.cpp:3575
 msgid "Save guider image whenever a lost-star event occurs"
 msgstr "無論是否發生星點遺失事件都儲存導星影像"
 
-#: myframe.cpp:3567
+#: myframe.cpp:3577
 msgid "For all Auto-select Star frames"
 msgstr "所有自動選星的影像"
 
-#: myframe.cpp:3568
+#: myframe.cpp:3578
 msgid ""
 "Save guider image when a star auto-selection is made. Note: the image is "
 "always saved when star auto-selection fails, regardless of this setting."
@@ -6622,11 +6633,11 @@ msgstr ""
 "當某星點於自動選星模式下被選取時就儲存導星影像，注意，不論是否有勾選此選項，"
 "當自動選星失敗時，都會立刻儲存影像。"
 
-#: myframe.cpp:3572
+#: myframe.cpp:3582
 msgid "When relative error exceeds"
 msgstr "當超過相對錯誤時"
 
-#: myframe.cpp:3574
+#: myframe.cpp:3584
 msgid ""
 "Save guider images when the error for the current frame exceeds the average "
 "error by this factor. For example, if the average (RMS) error is 0.5 pixels, "
@@ -6635,178 +6646,178 @@ msgstr ""
 "當目前影像的錯誤超過該數值的平均誤差時就儲存導星影像。如，如果平均（RMS）誤差"
 "為 0.5 個像素，目前影像的誤差為 1.5 個像素，則相對誤差為 3"
 
-#: myframe.cpp:3580
+#: myframe.cpp:3590
 msgid ""
 "Relative error threshold. Relative error is the ratio between the current "
 "frame's error and the average error"
 msgstr "相對誤差門檻值，相對誤差是目前影像誤差與平均誤差之間的相對比值"
 
-#: myframe.cpp:3585
+#: myframe.cpp:3595
 msgid "When absolute error exceeds (pixels)"
 msgstr "當絕對誤差超過 (像素) 時"
 
-#: myframe.cpp:3587
+#: myframe.cpp:3597
 msgid ""
 "Save guider images when the distance between the guide star and the lock "
 "position exceeds this many pixels"
 msgstr "當導星影像和鎖定位置之間的距離超過多少像素時，就儲存導星影像"
 
-#: myframe.cpp:3591
+#: myframe.cpp:3601
 msgid "Absolute error threshold in pixels"
 msgstr "絕對誤差門檻值 (以像素為計算單位)"
 
-#: myframe.cpp:3596
+#: myframe.cpp:3606
 msgid "Until this count is reached"
 msgstr "直到達到此數值"
 
-#: myframe.cpp:3597
+#: myframe.cpp:3607
 msgid ""
 "Save each guider image until the specified number of images have been saved"
 msgstr "儲存每張導星影像到所設定的影像數量為止"
 
-#: myframe.cpp:3600
+#: myframe.cpp:3610
 msgid "Number of images to save"
 msgstr "要儲存的影像數"
 
-#: myframe.cpp:3615
+#: myframe.cpp:3625
 msgid "Dither Settings"
 msgstr "抖動設定"
 
-#: myframe.cpp:3616
+#: myframe.cpp:3626
 msgid "Random"
 msgstr "隨機的"
 
-#: myframe.cpp:3617
+#: myframe.cpp:3627
 msgid ""
 "Each dither command moves the lock position a random distance on each axis"
 msgstr "每次抖動命令會將鎖定位置往每個軸向移動某個隨機的距離"
 
-#: myframe.cpp:3618
+#: myframe.cpp:3628
 msgid "Spiral"
 msgstr "螺旋狀"
 
-#: myframe.cpp:3619
+#: myframe.cpp:3629
 msgid "Each dither command moves the lock position along a spiral path"
 msgstr "每次抖動命令會沿著螺旋狀路徑移動鎖定位置"
 
-#: myframe.cpp:3620
+#: myframe.cpp:3630
 msgid "Random Spiral"
 msgstr ""
 
-#: myframe.cpp:3621
+#: myframe.cpp:3631
 msgid "Each dither command adds a spiral step and half of a random step"
 msgstr ""
 
-#: myframe.cpp:3629
+#: myframe.cpp:3639
 msgid "RA only"
 msgstr "僅 RA"
 
-#: myframe.cpp:3630
+#: myframe.cpp:3640
 msgid "Constrain dither to RA only"
 msgstr "Dither 將僅在赤經方向進行"
 
-#: myframe.cpp:3636
+#: myframe.cpp:3646
 msgid "Scaling for dither commands. Default = 1.0 (0.1-100.0)"
 msgstr "抖動命令的尺度。 預設值 = 1.0 (0.1-100.0)"
 
-#: myframe.cpp:3640 testguide.cpp:126
+#: myframe.cpp:3650 testguide.cpp:126
 msgid "Scale"
 msgstr "比例"
 
-#: myframe.cpp:3648
+#: myframe.cpp:3658
 msgid "Show graph time cursor"
 msgstr ""
 
-#: myframe.cpp:3650
+#: myframe.cpp:3660
 msgid ""
 "Show a vertical cursor line in the guiding graph with the timestamp and "
 "error values for the cursor position"
 msgstr ""
 
-#: myframe.cpp:3653 profile_wizard.cpp:396
+#: myframe.cpp:3663 profile_wizard.cpp:396
 msgid "Auto restore calibration"
 msgstr "自動恢復校準"
 
-#: myframe.cpp:3656
+#: myframe.cpp:3666
 msgid ""
 "For this equipment profile, automatically restore data from last successful "
 "calibration after gear is connected."
 msgstr ""
 "針對此設備組態腳本，當連接赤道儀後會自動恢復最近一次成功校準所得的資料。"
 
-#: myframe.cpp:3673 scope.cpp:2815
+#: myframe.cpp:3683 scope.cpp:2840
 msgid "Min"
 msgstr "最短"
 
-#: myframe.cpp:3673
+#: myframe.cpp:3683
 msgid "Auto exposure minimum duration"
 msgstr "自動曝光的最短時間"
 
-#: myframe.cpp:3674 scope.cpp:2818
+#: myframe.cpp:3684 scope.cpp:2843
 msgid "Max"
 msgstr "最長"
 
-#: myframe.cpp:3674
+#: myframe.cpp:3684
 msgid "Auto exposure maximum duration"
 msgstr "自動曝光的最長時間"
 
-#: myframe.cpp:3676
+#: myframe.cpp:3686
 msgid "Target SNR"
 msgstr "標的 SNR"
 
-#: myframe.cpp:3676
+#: myframe.cpp:3686
 msgid "Auto exposure target SNR value"
 msgstr "自動曝光標的的 SNR 值"
 
-#: myframe.cpp:3678
+#: myframe.cpp:3688
 msgid "Auto Exposure"
 msgstr "自動曝光"
 
-#: myframe.cpp:3686
+#: myframe.cpp:3696
 msgid "Use Variable Exposure Delays"
 msgstr "使用可變動的曝光延遲"
 
-#: myframe.cpp:3688
+#: myframe.cpp:3698
 msgid ""
 "Use \"short\" delay for calibration, looping, dithering, GA, \"long\" delay "
 "for normal guiding"
 msgstr "使用“短”延遲進行校準、循環曝光、抖動、GA，使用“長”延遲進行導星"
 
-#: myframe.cpp:3695
+#: myframe.cpp:3705
 msgid "Short delay (sec)"
 msgstr "短延遲 (秒)"
 
-#: myframe.cpp:3696
+#: myframe.cpp:3706
 msgid "Short delay for calibration, looping, dithering, GA"
 msgstr "供校準、循環、抖動、GA 使用的短延遲"
 
-#: myframe.cpp:3697
+#: myframe.cpp:3707
 msgid "Long delay (sec)"
 msgstr "長延遲 (秒)"
 
-#: myframe.cpp:3698
+#: myframe.cpp:3708
 msgid "Long delay for normal guiding"
 msgstr "供導星用的長時間延遲"
 
-#: myframe.cpp:3700
+#: myframe.cpp:3710
 msgid "Variable Exposure Delay (High-precision encoder mounts)"
 msgstr "可變曝光延遲（高精度編碼器的赤道儀）"
 
-#: myframe.cpp:3795
+#: myframe.cpp:3805
 msgid ""
 "This will reset all PHD2 configuration values and restart the program.  Are "
 "you sure?"
 msgstr "這個動作會將 PHD2 所有組態設定重置並離開程式, 確定？"
 
-#: myframe.cpp:3796
+#: myframe.cpp:3806
 msgid "Confirmation"
 msgstr "確認"
 
-#: myframe.cpp:3831
+#: myframe.cpp:3841
 msgid "Restart PHD2"
 msgstr "重啟 PHD2"
 
-#: myframe.cpp:3832
+#: myframe.cpp:3842
 msgid ""
 "You must restart PHD2 for the language change to take effect.\n"
 "Would you like to restart PHD2 now?"
@@ -6909,12 +6920,12 @@ msgstr "該影像無法儲存 %s"
 msgid "%s saved"
 msgstr "%s 已儲存"
 
-#: myframe_events.cpp:384 myframe_events.cpp:774 myframe_events.cpp:905
+#: myframe_events.cpp:384 myframe_events.cpp:792 myframe_events.cpp:923
 msgid "Please connect to a camera first"
 msgstr "請先連接相機"
 
-#: myframe_events.cpp:384 myframe_events.cpp:774 myframe_events.cpp:781
-#: myframe_events.cpp:905 myframe_events.cpp:912 myframe_events.cpp:944
+#: myframe_events.cpp:384 myframe_events.cpp:792 myframe_events.cpp:799
+#: myframe_events.cpp:923 myframe_events.cpp:930 myframe_events.cpp:962
 #: Refine_DefMap.cpp:307
 msgid "Info"
 msgstr "提示"
@@ -6932,15 +6943,15 @@ msgstr ""
 "為優化壞點影像, PHD2 現顯示相機的基礎影像檔, 此檔案與此相機平常作為導星用的影"
 "像大小不同。"
 
-#: myframe_events.cpp:668
+#: myframe_events.cpp:671
 msgid "Guiding stopped: the mount is parked."
 msgstr ""
 
-#: myframe_events.cpp:696 scope.cpp:727
+#: myframe_events.cpp:699 scope.cpp:727
 msgid "Guiding stopped: the mount is not tracking."
 msgstr ""
 
-#: myframe_events.cpp:710
+#: myframe_events.cpp:713
 #, c-format
 msgid ""
 "The AO exceeded its travel limit stepping from (%d, %d) to (%d, %d) and "
@@ -6950,7 +6961,7 @@ msgstr ""
 "AO 由 (%d, %d) 到 (%d, %d) 已經超出它的移動限制步數且校準無法繼續進行; 請降"
 "低 AO 移動設定為 %d 或更小的數值再試一次。"
 
-#: myframe_events.cpp:719
+#: myframe_events.cpp:722
 #, c-format
 msgid ""
 "The AO exceeded its travel limit stepping from (%d, %d) to (%d, %d) and has "
@@ -6959,59 +6970,59 @@ msgstr ""
 "AO 由 (%d, %d) 到 (%d, %d) 已經超出它的移動限制步數且已經重新回到中心位置; 請"
 "降低 AO 移動設定為 %d 或更小的數值。"
 
-#: myframe_events.cpp:781 myframe_events.cpp:944
+#: myframe_events.cpp:799 myframe_events.cpp:962
 msgid " does not support the Dark Library feature"
 msgstr ""
 
-#: myframe_events.cpp:797
+#: myframe_events.cpp:815
 msgid "You must connect a camera before loading a dark library"
 msgstr "載入暗場影像前你必需要連接到相機"
 
-#: myframe_events.cpp:805
+#: myframe_events.cpp:823
 msgid "LoadDarkHandler: "
 msgstr ""
 
-#: myframe_events.cpp:805
+#: myframe_events.cpp:823
 msgid " does not support the Dark Library feature\n"
 msgstr ""
 
-#: myframe_events.cpp:834
+#: myframe_events.cpp:852
 msgid "Dark library unloaded"
 msgstr "無法卸載暗場影像庫"
 
-#: myframe_events.cpp:850
+#: myframe_events.cpp:868
 msgid "You must connect a camera before loading a bad-pixel map"
 msgstr "載入壞點影像前你必需要連接到相機"
 
-#: myframe_events.cpp:858
+#: myframe_events.cpp:876
 msgid "LoadDefectMapHandler: "
 msgstr ""
 
-#: myframe_events.cpp:858
+#: myframe_events.cpp:876
 msgid " does not support the Defect Map feature\n"
 msgstr ""
 
-#: myframe_events.cpp:875
+#: myframe_events.cpp:893
 msgid "Defect map loaded"
 msgstr "載入壞點影像"
 
-#: myframe_events.cpp:879
+#: myframe_events.cpp:897
 msgid "Defect map not loaded"
 msgstr "壞點影像未能載入"
 
-#: myframe_events.cpp:891
+#: myframe_events.cpp:909
 msgid "Bad-pixel map unloaded"
 msgstr "壞點影像已經卸載"
 
-#: myframe_events.cpp:912 Refine_DefMap.cpp:307
+#: myframe_events.cpp:930 Refine_DefMap.cpp:307
 msgid " does not support the Bad Pixel Map feature"
 msgstr ""
 
-#: myframe_events.cpp:1055
+#: myframe_events.cpp:1073
 msgid "Guider"
 msgstr "導星設定"
 
-#: myframe_events.cpp:1142
+#: myframe_events.cpp:1160
 msgid ""
 "For best results, use a Dark Library or a Bad-pixel Map while guiding. This "
 "will help prevent PHD from locking on to a hot pixel. Use the Darks menu to "
@@ -7020,51 +7031,51 @@ msgstr ""
 "為取得最佳的結果，建議在導星時使用暗場影像或壞點影像庫，如此可以避免 PHD 選到"
 "熱噪點當導星星體，請利用【暗場】功能表項來建立暗場或壞點影像庫."
 
-#: myframe_events.cpp:1159
+#: myframe_events.cpp:1177
 msgid ""
 "Scope isn't pointing in recommended sky area for calibration - run the "
 "Calibration Assistant to improve results."
 msgstr "望遠鏡未指向建議的校準天空區域 - 執行校準小幫手以改善結果。"
 
-#: myframe_events.cpp:1161 myframe_events.cpp:1168
+#: myframe_events.cpp:1179 myframe_events.cpp:1186
 msgid "Calibrate here"
 msgstr "在此校準"
 
-#: myframe_events.cpp:1164
+#: myframe_events.cpp:1182
 msgid ""
 "With the scope pointing this close to the pole, calibration can be degraded "
 "and may "
 msgstr "當望遠鏡指向接近極點附近時，校準精度可能會降低並且可能 "
 
-#: myframe_events.cpp:1165
+#: myframe_events.cpp:1183
 msgid ""
 "fail altogether.  Run the Calibration Assistant and follow the instructions "
 "to eliminate these risks, "
 msgstr "徹底失敗，執行校準小幫手並按照指示操作以消除這些風險, "
 
-#: myframe_events.cpp:1167
+#: myframe_events.cpp:1185
 msgid ""
 "including slewing the scope as close as practical to the recommended "
 "position."
 msgstr "包括將望遠鏡盡可能轉至建議的位置。"
 
-#: myframe_events.cpp:1215
+#: myframe_events.cpp:1233
 msgid "Are you sure you want to force recalibration?"
 msgstr "確定要強制重新校準嗎？"
 
-#: myframe_events.cpp:1216
+#: myframe_events.cpp:1234
 msgid "Force Recalibration"
 msgstr "強制重新校準"
 
-#: myframe_events.cpp:1269 testguide.cpp:158
+#: myframe_events.cpp:1287 testguide.cpp:158
 msgid "Manual Guide"
 msgstr "手動導星"
 
-#: myframe_events.cpp:1302 pierflip_tool.cpp:78
+#: myframe_events.cpp:1320 pierflip_tool.cpp:78
 msgid "Meridian Flip Calibration Tool"
 msgstr "過中天翻轉校準工具"
 
-#: myframe_events.cpp:1361
+#: myframe_events.cpp:1379
 msgid ""
 "With your current setting for Dec guide mode, this version of PHD2 will "
 "dither in Declination. To restore the old behavior you can set the RA-only "
@@ -7073,11 +7084,11 @@ msgstr ""
 "由於目前所設定的赤緯導星模式的關係, 此版本的 PHD2 將僅在赤緯方向做抖動, 將進"
 "階設定交談框內的抖動設定改成僅赤經方向 (RA-only) 就可以回復到原來的動作狀態。"
 
-#: myframe_events.cpp:1364
+#: myframe_events.cpp:1382
 msgid "Set RA-only now"
 msgstr "設定為僅赤經方向 (RA-only)"
 
-#: myframe_events.cpp:1384
+#: myframe_events.cpp:1402
 msgid ""
 "It looks like this is a first-time connection to your camera and mount. The "
 "Setup Wizard can help\n"
@@ -7088,15 +7099,15 @@ msgstr ""
 "似乎這是第一次連接到你的相機和赤道儀, 設定精靈將會幫助你為你所使用設備\n"
 "設定導星所需的基本參數。是否要使用設定精靈呢?"
 
-#: myframe_events.cpp:1387 profile_wizard.cpp:1635
+#: myframe_events.cpp:1405 profile_wizard.cpp:1635
 msgid "Yes"
 msgstr "是"
 
-#: myframe_events.cpp:1387 profile_wizard.cpp:1637
+#: myframe_events.cpp:1405 profile_wizard.cpp:1637
 msgid "No"
 msgstr "否"
 
-#: myframe_events.cpp:1387
+#: myframe_events.cpp:1405
 msgid "Setup Wizard Recommendation"
 msgstr "設定精靈建議值"
 
@@ -7478,71 +7489,71 @@ msgstr ""
 "過中天翻轉校準工具無法在停用赤緯導星的情況下運行, 如果您的赤道儀可以做赤緯導"
 "星, 請將赤緯島星模式設置為自動, 然後再重試。"
 
-#: planetary.cpp:253
+#: planetary.cpp:255
 msgid "Solar/planetary guiding mode: enabled\n"
 msgstr ""
 
-#: planetary.cpp:267
+#: planetary.cpp:269
 msgid "Solar/planetary guiding mode: disabled\n"
 msgstr ""
 
-#: planetary.cpp:337
+#: planetary.cpp:339
 msgid "SHARPNESS: "
 msgstr ""
 
-#: planetary.cpp:339
+#: planetary.cpp:341
 msgid "RADIUS: "
-msgstr ""
-
-#: planetary.cpp:562
-#, c-format
-msgid "Object at (%.1f, %.1f)"
 msgstr ""
 
 #: planetary.cpp:564
 #, c-format
+msgid "Object at (%.1f, %.1f)"
+msgstr ""
+
+#: planetary.cpp:566
+#, c-format
 msgid "Object at (%.1f, %.1f) radius=%d"
 msgstr ""
 
-#: planetary.cpp:1002
+#: planetary.cpp:1004
 msgid "RefineDiskCenter: failed to start a thread\n"
 msgstr ""
 
-#: planetary.cpp:1314
+#: planetary.cpp:1316
 msgid ""
 "Too many contour points detected. Please apply pixel binning, enable ROI, or "
 "increase the Edge Detection Threshold."
 msgstr ""
 
-#: planetary.cpp:1452
+#: planetary.cpp:1454
 msgid "\\"
 msgstr ""
 
-#: planetary.cpp:1453
+#: planetary.cpp:1455
 msgid "PHD2"
 msgstr ""
 
-#: planetary.cpp:1482 planetary_tool.cpp:1075 scope.cpp:367
+#: planetary.cpp:1484 planetary_tool.cpp:1100 scope.cpp:367
 msgid "INDI Mount"
 msgstr "INDI 赤道儀"
 
-#: planetary.cpp:1715
+#: planetary.cpp:1913
 msgid "Object not found"
 msgstr ""
 
-#: planetary.cpp:1762
+#: planetary.cpp:1960
 msgid ""
 "ERROR: camera frame size exceeds maximum limit. Please apply binning to "
 "reduce the frame size."
 msgstr ""
 
-#: planetary.cpp:1852
+#: planetary.cpp:2050
 msgid ""
 "ERROR: exception occurred during image processing: change detection "
 "parameters"
 msgstr ""
 
-#: planetary.cpp:1858
+#: planetary.cpp:2056
 msgid "ERROR: unknown exception occurred in solar system object detection"
 msgstr ""
 
@@ -7564,83 +7575,83 @@ msgstr ""
 msgid "Planetary and solar guiding | paused"
 msgstr ""
 
-#: planetary_tool.cpp:276
+#: planetary_tool.cpp:298
 msgid "Enable planetary and solar guiding"
 msgstr ""
 
-#: planetary_tool.cpp:277
+#: planetary_tool.cpp:299
 msgid "Toggle between star and solar/lunar/planetary guiding modes"
 msgstr ""
 
-#: planetary_tool.cpp:281
+#: planetary_tool.cpp:303
 msgid "Enable noise suppression filter (experimental)"
 msgstr ""
 
-#: planetary_tool.cpp:282
+#: planetary_tool.cpp:304
 msgid ""
 "Enable noise filtering only for extremely noisy images. Use this option "
 "cautiously, as it's recommended only when absolutely necessary."
 msgstr ""
 
-#: planetary_tool.cpp:286
+#: planetary_tool.cpp:308
 msgid ""
 "For initial guess of possible radius range connect the gear and set correct "
 "focal length."
 msgstr ""
 
-#: planetary_tool.cpp:295
+#: planetary_tool.cpp:317
 #, c-format
 msgid ""
 "Hint: for solar/lunar detection (pixel size=%.2f, binning=x%d, FL=%d mm) set "
 "the radius to approximately %.0f-%.0f."
 msgstr ""
 
-#: planetary_tool.cpp:303
+#: planetary_tool.cpp:325
 msgid "Min radius:"
 msgstr ""
 
-#: planetary_tool.cpp:307
+#: planetary_tool.cpp:329
 msgid ""
 "Minimum planet radius (in pixels). Set this a few pixels lower than the "
 "actual planet radius. "
 msgstr ""
 
-#: planetary_tool.cpp:309
+#: planetary_tool.cpp:331
 msgid "Max radius:"
 msgstr ""
 
-#: planetary_tool.cpp:313
+#: planetary_tool.cpp:335
 msgid ""
 "Maximum planet radius (in pixels). Set this a few pixels higher than the "
 "actual planet radius. "
 msgstr ""
 
-#: planetary_tool.cpp:326
+#: planetary_tool.cpp:348
 msgid "Edge Detection Threshold:"
 msgstr ""
 
-#: planetary_tool.cpp:329
+#: planetary_tool.cpp:351
 msgid ""
 "Higher values reduce sensitivity to weaker edges, resulting in cleaner "
 "contour. This is displayed in red when the display of internal contour edges "
 "is enabled."
 msgstr ""
 
-#: planetary_tool.cpp:333
+#: planetary_tool.cpp:355
 msgid "Enable ROI"
 msgstr ""
 
-#: planetary_tool.cpp:335
+#: planetary_tool.cpp:357
 msgid ""
 "Enable automatically selected Region Of Interest (ROI) for improved "
 "processing speed and reduced CPU usage."
 msgstr ""
 
-#: planetary_tool.cpp:338
+#: planetary_tool.cpp:360
 msgid "Display internal edges"
 msgstr ""
 
-#: planetary_tool.cpp:339
+#: planetary_tool.cpp:361
 msgid ""
 "Toggle the visibility of internally detected edges and tune detection "
 "parameters to maintain a manageable number of these features while keeping "
@@ -7648,48 +7659,48 @@ msgid ""
 "guiding mode."
 msgstr ""
 
-#: planetary_tool.cpp:358
+#: planetary_tool.cpp:380
 msgid "Mount settings"
 msgstr ""
 
-#: planetary_tool.cpp:360
+#: planetary_tool.cpp:382
 msgid "Tracking"
 msgstr ""
 
-#: planetary_tool.cpp:361
+#: planetary_tool.cpp:383
 msgid "Press and hold CTRL key to toggle mount tracking state"
 msgstr ""
 
-#: planetary_tool.cpp:363 planetary_tool.cpp:1121 planetary_tool.cpp:1247
-#: scope_ascom.cpp:731 scope_ascom.cpp:1077
+#: planetary_tool.cpp:385 planetary_tool.cpp:1146 planetary_tool.cpp:1272
+#: scope_ascom.cpp:740 scope_ascom.cpp:1086
 msgid "Sidereal"
 msgstr ""
 
-#: planetary_tool.cpp:371
+#: planetary_tool.cpp:393
 msgid "Tracking rate"
 msgstr ""
 
-#: planetary_tool.cpp:372
+#: planetary_tool.cpp:394
 msgid "Select the desired tracking rate for the mount"
 msgstr ""
 
-#: planetary_tool.cpp:376
+#: planetary_tool.cpp:398
 msgid "Enable custom tracking rates"
 msgstr ""
 
-#: planetary_tool.cpp:377
+#: planetary_tool.cpp:399
 msgid "Enable custom tracking rates for the Custom tracking mode"
 msgstr ""
 
-#: planetary_tool.cpp:378
+#: planetary_tool.cpp:400
 msgid "Custom rates"
 msgstr ""
 
-#: planetary_tool.cpp:380
+#: planetary_tool.cpp:402
 msgid "Apply custom mount track rates"
 msgstr ""
 
-#: planetary_tool.cpp:383
+#: planetary_tool.cpp:405
 msgid ""
 "Apply the rates below directly to the mount RA and Dec tracking rates "
 "(relative to sidereal). This mode requires mount support for custom tracking "
@@ -7698,11 +7709,11 @@ msgid ""
 "select the Comet/Minor Body tracking mode instead."
 msgstr ""
 
-#: planetary_tool.cpp:388
+#: planetary_tool.cpp:410
 msgid "Comet/Minor Body tracking mode"
 msgstr ""
 
-#: planetary_tool.cpp:390
+#: planetary_tool.cpp:412
 msgid ""
 "Use the rates below when guiding on stars while tracking minor body motion. "
 "This option is available only when guiding is active. This mode keeps the "
@@ -7710,165 +7721,165 @@ msgid ""
 "elongated."
 msgstr ""
 
-#: planetary_tool.cpp:414
+#: planetary_tool.cpp:436
 msgid "Apply custom rate"
 msgstr ""
 
-#: planetary_tool.cpp:415
+#: planetary_tool.cpp:437
 msgid ""
 "Apply the custom mount tracking rates shown above when Tracking rate is set "
 "to Custom."
 msgstr ""
 
-#: planetary_tool.cpp:417 planetary_tool.cpp:853
+#: planetary_tool.cpp:439 planetary_tool.cpp:876
 msgid "Start minor body tracking"
 msgstr ""
 
-#: planetary_tool.cpp:418
+#: planetary_tool.cpp:440
 msgid ""
 "Track a comet, asteroid, or other minor body while guiding on stars. Uses "
 "the rates below without changing the mount tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:421
+#: planetary_tool.cpp:443
 msgid "Stop minor body tracking"
 msgstr ""
 
-#: planetary_tool.cpp:423
+#: planetary_tool.cpp:445
 msgid "Stop minor body tracking started here or from the Comet Tracking tool."
 msgstr ""
 
-#: planetary_tool.cpp:447
+#: planetary_tool.cpp:469
 msgid "Enable video log"
 msgstr ""
 
-#: planetary_tool.cpp:448
+#: planetary_tool.cpp:470
 msgid ""
 "Enable recording camera frames to video log file during guiding (using SER "
 "format)"
 msgstr ""
 
-#: planetary_tool.cpp:465
+#: planetary_tool.cpp:487
 msgid "Exposure (ms)"
 msgstr ""
 
-#: planetary_tool.cpp:465
+#: planetary_tool.cpp:487
 msgid "Camera exposure in milliseconds)"
 msgstr ""
 
-#: planetary_tool.cpp:466
+#: planetary_tool.cpp:488
 msgid "Gain"
 msgstr ""
 
-#: planetary_tool.cpp:466
+#: planetary_tool.cpp:488
 msgid "Camera gain (0-100)"
 msgstr ""
 
-#: planetary_tool.cpp:469
+#: planetary_tool.cpp:491
 msgid ""
 "How long should PHD wait between guide frames? Useful when using very short "
 "exposures but wanting to send guide commands less frequently"
 msgstr ""
 
-#: planetary_tool.cpp:471
+#: planetary_tool.cpp:493
 msgid "Binning"
 msgstr "影像併合"
 
-#: planetary_tool.cpp:472
+#: planetary_tool.cpp:494
 msgid "Camera binning. For solar/planetary guiding 1x1 is recommended."
 msgstr ""
 
-#: planetary_tool.cpp:484
+#: planetary_tool.cpp:506
 msgid ""
 "Use this button to pause/resume detection during clouds or totality instead "
 "of stopping guiding. It preserves object lock position, allowing PHD2 to "
 "realign the object without losing its original position"
 msgstr ""
 
-#: planetary_tool.cpp:546 planetary_tool.cpp:1064 planetary_tool.cpp:1451
+#: planetary_tool.cpp:568 planetary_tool.cpp:1089 planetary_tool.cpp:1485
 msgid "Resume"
 msgstr ""
 
-#: planetary_tool.cpp:565 planetary_tool.cpp:700 planetary_tool.cpp:793
-#: planetary_tool.cpp:1149 planetary_tool.cpp:1156 planetary_tool.cpp:1161
-#: planetary_tool.cpp:1164 planetary_tool.cpp:1243 planetary_tool.cpp:1245
-#: scope_ascom.cpp:1089
+#: planetary_tool.cpp:587 planetary_tool.cpp:722 planetary_tool.cpp:816
+#: planetary_tool.cpp:1174 planetary_tool.cpp:1181 planetary_tool.cpp:1186
+#: planetary_tool.cpp:1189 planetary_tool.cpp:1268 planetary_tool.cpp:1270
+#: scope_ascom.cpp:1098
 msgid "Custom"
 msgstr ""
 
-#: planetary_tool.cpp:812
+#: planetary_tool.cpp:835
 msgid "dRA*cosD/dt"
 msgstr ""
 
-#: planetary_tool.cpp:812 planetary_tool.cpp:813
+#: planetary_tool.cpp:835 planetary_tool.cpp:836
 msgid ":"
 msgstr ""
 
-#: planetary_tool.cpp:813
+#: planetary_tool.cpp:836
 msgid "d(DEC)"
 msgstr ""
 
-#: planetary_tool.cpp:815
+#: planetary_tool.cpp:838
 msgid ""
 "Horizons RA*cos(Dec) rate, arcsec/hour. Apply it only when the mount is "
 "synced to the target, or the mount RA rate will be wrong. Limit is 5x "
 "sidereal rate."
 msgstr ""
 
-#: planetary_tool.cpp:817
+#: planetary_tool.cpp:840
 msgid "Horizons rate of change in Dec, arcsec/hour. Limit is 5x sidereal rate."
 msgstr ""
 
-#: planetary_tool.cpp:853
+#: planetary_tool.cpp:876
 msgid "Update minor body rate"
 msgstr ""
 
-#: planetary_tool.cpp:887
+#: planetary_tool.cpp:910
 msgid ""
 "Setting custom tracking rate failed: driver doesn't support custom RA or Dec "
 "tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:889
+#: planetary_tool.cpp:912
 msgid ""
 "Setting custom tracking rate failed: driver doesn't support custom RA "
 "tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:890
+#: planetary_tool.cpp:913
 msgid ""
 "Setting custom tracking rate failed: driver doesn't support custom Dec "
 "tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:894
+#: planetary_tool.cpp:917
 msgid "Setting custom tracking rate failed: rate parameter is invalid."
 msgstr ""
 
-#: planetary_tool.cpp:940 planetary_tool.cpp:957
+#: planetary_tool.cpp:965 planetary_tool.cpp:982
 msgid "Setting custom tracking rate failed."
 msgstr ""
 
-#: planetary_tool.cpp:1122 planetary_tool.cpp:1136 planetary_tool.cpp:1249
-#: scope_ascom.cpp:735 scope_ascom.cpp:1080
+#: planetary_tool.cpp:1147 planetary_tool.cpp:1161 planetary_tool.cpp:1274
+#: scope_ascom.cpp:744 scope_ascom.cpp:1089
 msgid "Lunar"
 msgstr ""
 
-#: planetary_tool.cpp:1123 planetary_tool.cpp:1143 planetary_tool.cpp:1254
-#: scope_ascom.cpp:739 scope_ascom.cpp:1083
+#: planetary_tool.cpp:1148 planetary_tool.cpp:1168 planetary_tool.cpp:1279
+#: scope_ascom.cpp:748 scope_ascom.cpp:1092
 msgid "Solar"
 msgstr ""
 
-#: planetary_tool.cpp:1124 planetary_tool.cpp:1259 scope_ascom.cpp:743
-#: scope_ascom.cpp:1086
+#: planetary_tool.cpp:1149 planetary_tool.cpp:1284 scope_ascom.cpp:752
+#: scope_ascom.cpp:1095
 msgid "King"
 msgstr ""
 
-#: planetary_tool.cpp:1284
+#: planetary_tool.cpp:1310
 msgid "EQMOD ASCOM"
 msgstr ""
 
-#: planetary_tool.cpp:1514
+#: planetary_tool.cpp:1548
 msgid ""
 "Warning: the sum of camera exposure and time lapse duration must be at least "
 "500 msec (recommended 2000-3000 msec)!"
@@ -8856,7 +8867,7 @@ msgstr ""
 "即使使用最大位移量, PHD2 仍然無法在 %s 時間內讓導星星體得到適合進行修正所需要"
 "的位移量, 除非你找到問題發生真正原因, 否則導星將無法進行。"
 
-#: scope.cpp:1346 scope_alpaca.cpp:517 scope_ascom.cpp:1403
+#: scope.cpp:1346 scope_alpaca.cpp:517 scope_ascom.cpp:1412
 msgid "Guiding stopped: the scope started slewing."
 msgstr "導星中斷: 赤道儀開始轉向."
 
@@ -8889,21 +8900,21 @@ msgstr ""
 msgid "Details..."
 msgstr "詳細..."
 
-#: scope.cpp:1814
+#: scope.cpp:1835
 msgid "RA Calibration Failed: star did not move enough"
 msgstr "赤經校準失敗: 星點移動距離不足"
 
-#: scope.cpp:1821
+#: scope.cpp:1842
 #, c-format
 msgid "West step %3d, dist=%4.1f"
 msgstr "往西 %3d 步, 距離 = %4.1f"
 
-#: scope.cpp:1894
+#: scope.cpp:1900
 #, c-format
 msgid "East step %3d, dist=%4.1f"
 msgstr "往東 %3d 步, 距離 = %4.1f"
 
-#: scope.cpp:1915
+#: scope.cpp:1931
 msgid ""
 "Advisory: Little or no east movement was measured, so guiding will probably "
 "be impaired. Check the guide cable and use the Manual Guide tool to confirm "
@@ -8912,34 +8923,34 @@ msgstr ""
 "提示: 幾乎或完全沒有東向位移, 導星工作會因此受到到影響, 請檢查導星線並利用手"
 "動導星工具來檢查赤道儀的基本運作是否正常."
 
-#: scope.cpp:1978
+#: scope.cpp:1996
 msgid "Clearing backlash step 1"
 msgstr "清除回差步數1"
 
-#: scope.cpp:2017
+#: scope.cpp:2035
 #, c-format
 msgid "Clearing backlash step %3d"
 msgstr "清除回差步數 %3d"
 
-#: scope.cpp:2039
+#: scope.cpp:2057
 msgid "Backlash Clearing Failed: star did not move enough"
 msgstr "回差消除失敗: 星點移動距離不足"
 
-#: scope.cpp:2088
+#: scope.cpp:2106
 msgid "DEC Calibration Failed: star did not move enough"
 msgstr "赤緯校準失敗: 星點移動距離不足"
 
-#: scope.cpp:2095
+#: scope.cpp:2113
 #, c-format
 msgid "North step %3d, dist=%4.1f"
 msgstr "往北 %3d 步, 距離 = %4.1f"
 
-#: scope.cpp:2186
+#: scope.cpp:2188
 #, c-format
 msgid "South step %3d, dist=%4.1f"
 msgstr "往南 %3d 步, 距離 = %4.1f"
 
-#: scope.cpp:2207
+#: scope.cpp:2219
 msgid ""
 "Advisory: Calibration successful but little or no south movement was "
 "measured, so guiding will probably be impaired.\n"
@@ -8952,7 +8963,7 @@ msgstr ""
 "狀況通常由導引纜線故障或赤緯反向間隙過大所致。請檢查導引纜線，並參閱線上說明"
 "文件以了解如何識別此類問題（手動導引、赤緯反向間隙）。"
 
-#: scope.cpp:2214
+#: scope.cpp:2226
 msgid ""
 "Advisory: Calibration successful but little south movement was measured, so "
 "guiding will probably be impaired. \n"
@@ -8966,7 +8977,7 @@ msgstr ""
 "這通常是因為有非常大的赤緯軸回差或相關於赤道儀機械方面問題所引起的\n"
 "請閱讀線上輔助文件, 以了解如何識別這些類型的問題 (手冊指南, 赤緯回差)"
 
-#: scope.cpp:2222
+#: scope.cpp:2234
 msgid ""
 "Advisory: Calibration successful but little south movement was measured, so "
 "guiding may be impaired.\n"
@@ -8980,44 +8991,44 @@ msgstr ""
 "這通常是因為有非常大的赤緯軸回差或相關於赤道儀機械方面問題所引起的\n"
 "請閱讀線上輔助文件, 以了解如何識別這些類型的問題 (赤緯回差)"
 
-#: scope.cpp:2293
+#: scope.cpp:2305
 #, c-format
 msgid "Nudge South %3d"
 msgstr "南向微調 %3d"
 
-#: scope.cpp:2331 stepguider.cpp:771
+#: scope.cpp:2343 stepguider.cpp:771
 msgid "Calibration complete"
 msgstr "校準完成"
 
-#: scope.cpp:2681
+#: scope.cpp:2706
 msgid "Mount Guide Algorithms"
 msgstr "赤道儀導星演算法"
 
-#: scope.cpp:2723
+#: scope.cpp:2748
 msgid "Calibration step (ms)"
 msgstr "校準步數 (ms)"
 
-#: scope.cpp:2724
+#: scope.cpp:2749
 msgid ""
 "How long a guide pulse should be used during calibration? Click \"Advanced..."
 "\" to compute a suitable value."
 msgstr "在校準時所用的導星脈衝長度? 點擊 “進階...”以計算適當的值。"
 
-#: scope.cpp:2728
+#: scope.cpp:2753
 msgid "Advanced..."
 msgstr "進階的..."
 
-#: scope.cpp:2730
+#: scope.cpp:2755
 msgid ""
 "Click to open the Calibration Calculator Dialog to review or change all "
 "calibration parameters"
 msgstr "點擊已開啟校準計算器交談框以檢視或更改所有的校準參數"
 
-#: scope.cpp:2742
+#: scope.cpp:2767
 msgid "Reverse Dec output after meridian flip"
 msgstr "過中天翻轉後同時反轉赤緯輸出"
 
-#: scope.cpp:2744
+#: scope.cpp:2769
 msgid ""
 "Check if your mount needs Dec output reversed after a meridian flip. "
 "Changing this setting will clear the existing calibration data"
@@ -9025,30 +9036,30 @@ msgstr ""
 "如所用的赤道儀需要在過中天翻轉後做赤緯反向輸出, 請勾選這個選項, 改動後會清除"
 "目前的校準結果"
 
-#: scope.cpp:2753
+#: scope.cpp:2778
 msgid "Stop guiding when mount slews"
 msgstr "赤道儀轉動時停止導星"
 
-#: scope.cpp:2755
+#: scope.cpp:2780
 msgid "When checked, PHD will stop guiding if the mount starts slewing"
 msgstr "當選用時, 假如赤道儀開始轉動, PHD 將會停止導星動作"
 
-#: scope.cpp:2764
+#: scope.cpp:2789
 msgid "Stop guiding when mount reports tracking off"
 msgstr ""
 
-#: scope.cpp:2767
+#: scope.cpp:2792
 msgid ""
 "Normally keep this enabled. Disable it only for drivers that report tracking "
 "off during non-sidereal tracking. PHD2 may start or continue guiding even if "
 "the mount has actually stopped tracking."
 msgstr ""
 
-#: scope.cpp:2773
+#: scope.cpp:2798
 msgid "Assume Dec orthogonal to RA"
 msgstr "假設赤緯軸與赤經軸完全垂直"
 
-#: scope.cpp:2776
+#: scope.cpp:2801
 msgid ""
 "Assume Dec axis is perpendicular to RA axis, regardless of calibration. "
 "Prevents RA periodic error from affecting Dec calibration. Option takes "
@@ -9057,49 +9068,49 @@ msgstr ""
 "假設赤緯軸正直於赤經軸，想避免赤經軸的週期性誤差影響赤緯校準，在校準赤委實可"
 "以檢核該選項."
 
-#: scope.cpp:2790
+#: scope.cpp:2815
 msgid ""
 "Check this if you want to apply a backlash compensation guide pulse when "
 "declination direction is reversed."
 msgstr "如果你想在赤緯軸方向翻轉時發送出回差補償導星訊號時, 請核選此選項。"
 
-#: scope.cpp:2799
+#: scope.cpp:2824
 msgid "Amount"
 msgstr "數量"
 
-#: scope.cpp:2799
+#: scope.cpp:2824
 msgid "Size of backlash compensation guide pulse (mSec)"
 msgstr "回差補償導星脈衝長度 (mSec)"
 
-#: scope.cpp:2803
+#: scope.cpp:2828
 msgid "Mount Backlash Compensation"
 msgstr "赤道儀回差補償"
 
-#: scope.cpp:2803
+#: scope.cpp:2828
 msgid "Backlash Compensation"
 msgstr "回差補償"
 
-#: scope.cpp:2816
+#: scope.cpp:2841
 msgid "Minimum length of backlash compensation pulse (mSec)."
 msgstr "回差補償脈衝最小長度 (mSec)."
 
-#: scope.cpp:2819
+#: scope.cpp:2844
 msgid "Maximum length of backlash compensation pulse (mSec)."
 msgstr "回差補償脈衝最大長度 (mSec)."
 
-#: scope.cpp:2826
+#: scope.cpp:2851
 msgid "Use Dec compensation"
 msgstr "使用赤緯補償"
 
-#: scope.cpp:2829
+#: scope.cpp:2854
 msgid "Automatically adjust RA guide rate based on scope declination"
 msgstr "依據赤道儀所指向的赤緯值自動調整赤經軸導星速率"
 
-#: scope.cpp:2835
+#: scope.cpp:2860
 msgid "Max RA duration"
 msgstr "最長的赤經週期時間"
 
-#: scope.cpp:2836 scope.cpp:3060
+#: scope.cpp:2861 scope.cpp:3085
 msgid ""
 "Longest length of pulse to send in RA\n"
 "Default = 2500 ms."
@@ -9107,11 +9118,11 @@ msgstr ""
 "赤經方向送出導星訊號的最長時間\n"
 "預設 = 2500ms。"
 
-#: scope.cpp:2841
+#: scope.cpp:2866
 msgid "Max Dec duration"
 msgstr "最大赤緯週期"
 
-#: scope.cpp:2842
+#: scope.cpp:2867
 msgid ""
 "Longest length of pulse to send in declination\n"
 "Default = 2500 ms. NOTE: this will be ignored if backlash compensation is "
@@ -9120,19 +9131,19 @@ msgstr ""
 "發送至赤緯方向的脈衝最長時長預設值 = 2500 毫秒，注意：若回差補償功能已啟用，"
 "此設定將被忽略"
 
-#: scope.cpp:2855
+#: scope.cpp:2880
 msgid "Dec guide mode"
 msgstr "赤緯導星模式"
 
-#: scope.cpp:2856 scope.cpp:3079
+#: scope.cpp:2881 scope.cpp:3104
 msgid "Directions in which Dec guide commands will be issued"
 msgstr "送出赤緯導星命令的方向"
 
-#: scope.cpp:3062
+#: scope.cpp:3087
 msgid "Mx RA"
 msgstr "Mx RA"
 
-#: scope.cpp:3068
+#: scope.cpp:3093
 msgid ""
 "Longest length of pulse to send in declination\n"
 "Default = 2500 ms.  Increase if drift is fast."
@@ -9140,7 +9151,7 @@ msgstr ""
 "赤緯方向導星訊號傳送的最長時間\n"
 "預設值 = 2500ms, 如果偏移量過大, 請增加該數值。"
 
-#: scope.cpp:3070
+#: scope.cpp:3095
 msgid "Mx DEC"
 msgstr "Mx DEC"
 
@@ -9158,17 +9169,17 @@ msgstr ""
 msgid "Could not connect to the Alpaca mount. See the debug log for details."
 msgstr ""
 
-#: scope_alpaca.cpp:512 scope_ascom.cpp:1395
+#: scope_alpaca.cpp:512 scope_ascom.cpp:1404
 msgid ""
 "PulseGuide command to mount has failed - guiding is likely to be ineffective."
 msgstr "傳送到給赤道儀的導星訊號發生錯誤-導星發生問題。"
 
-#: scope_alpaca.cpp:540 scope_ascom.cpp:1206
+#: scope_alpaca.cpp:540 scope_ascom.cpp:1215
 msgid ""
 "ASCOM driver does not support PulseGuide. Check your ASCOM driver settings."
 msgstr "ASCOM 驅動程式不支援 PulseGuide,  請檢查你的 ASCOM 驅動程式的設定."
 
-#: scope_alpaca.cpp:805 scope_ascom.cpp:1912
+#: scope_alpaca.cpp:805 scope_ascom.cpp:1924
 msgid ""
 "The mount's ASCOM driver is reporting invalid guide speeds. Some guiding "
 "functions including PPEC will be impaired. Contact the ASCOM driver provider "
@@ -9177,23 +9188,28 @@ msgstr ""
 "赤道儀的 ASCOM 驅動程式回報不正確的導星速率, 包括PPEC在內的一些導星功能將受影"
 "響, 請聯繫 ASCOM 驅動程序或赤道儀供應商以取得支援。"
 
-#: scope_ascom.cpp:618
+#: scope_ascom.cpp:627
 msgid ""
 "ASCOM driver problem during disconnect, check the debug log for more "
 "information"
 msgstr "ASCOM 驅動程式在斷線過程中發生問題, 請參考除錯日誌中的詳細資訊"
 
-#: scope_ascom.cpp:1450
+#: scope_ascom.cpp:1459
 msgid ""
 "ASCOM driver failed checking for slewing, see the debug log for more "
 "information."
 msgstr "ASCOM 驅動程式檢查赤道儀轉向動作失敗, 請參考除錯日誌中的詳細資訊."
 
-#: scope_ascom.cpp:1469
+#: scope_ascom.cpp:1478
 msgid ""
 "ASCOM driver failed calling AbortSlew, see the debug log for more "
 "information."
 msgstr "ASCOM 驅動程式呼叫 AbortSlew 失敗, 請參考除錯日誌中的詳細資訊."
+
+#: scope_ascom.cpp:2799
+#, c-format
+msgid "The mount did not change side of pier: %s"
+msgstr ""
 
 #: scope_eqmac.cpp:185 scope_equinox.cpp:188
 msgid " responded it's not connected to a mount"
@@ -9318,15 +9334,15 @@ msgstr "伺服器啟動失敗"
 msgid "Server started"
 msgstr "伺服器已啟用"
 
-#: socket_server.cpp:138
+#: socket_server.cpp:139
 msgid "Server stopped"
 msgstr "伺服器已停止"
 
-#: socket_server.cpp:162
+#: socket_server.cpp:163
 msgid "New server connection"
 msgstr "連接新伺服器"
 
-#: socket_server.cpp:318
+#: socket_server.cpp:319
 #, c-format
 msgid "Lock set to %d,%d"
 msgstr "鎖定設定為 %d,%d"

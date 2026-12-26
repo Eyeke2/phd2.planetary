@@ -35,7 +35,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: open-phd-guiding 2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 02:36+0300\n"
+"POT-Creation-Date: 2026-12-27 14:06+0200\n"
 "PO-Revision-Date: 2020-11-11 01:17+0100\n"
 "Last-Translator: Paweł Pleskaczyński <pawelpleskaczynski@gmail.com>\n"
 "Language-Team: Paweł Pleskaczyński <pawelpleskaczynski@gmail.com>, Jakub "
@@ -48,7 +48,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: about_dialog.cpp:47 myframe.cpp:646
+#: about_dialog.cpp:47 myframe.cpp:647
 #, c-format
 msgid "About %s"
 msgstr "O %s"
@@ -63,8 +63,8 @@ msgstr "Globalne"
 msgid "Camera"
 msgstr "Kamera"
 
-#: advanced_dialog.cpp:102 advanced_dialog.cpp:181 myframe.cpp:2022
-#: myframe.cpp:2635 scope_manual_pointing.cpp:70
+#: advanced_dialog.cpp:102 advanced_dialog.cpp:181 myframe.cpp:2023
+#: myframe.cpp:2644 scope_manual_pointing.cpp:70
 msgid "Guiding"
 msgstr "Guiding"
 
@@ -76,17 +76,17 @@ msgstr "Algorytmy"
 msgid "Other Devices"
 msgstr "Inne urządzenia"
 
-#: advanced_dialog.cpp:120 myframe.cpp:554 myframe.cpp:1110
+#: advanced_dialog.cpp:120 myframe.cpp:555 myframe.cpp:1111
 msgid "Advanced Settings"
 msgstr "Ustawienia zaawansowane"
 
-#: advanced_dialog.cpp:223 guiding_assistant.cpp:543 myframe.cpp:1469
+#: advanced_dialog.cpp:223 guiding_assistant.cpp:543 myframe.cpp:1470
 #: profile_wizard.cpp:411
 msgid "Help"
 msgstr "Pomoc"
 
 #: advanced_dialog.cpp:383 aui_controls.cpp:699 calreview_dialog.cpp:92
-#: config_indi.cpp:108 eegg.cpp:140 gear_dialog.cpp:276 gear_dialog.cpp:279
+#: config_indi.cpp:108 eegg.cpp:141 gear_dialog.cpp:276 gear_dialog.cpp:279
 #: gear_simulator.cpp:2675 testguide.cpp:161 testguide.cpp:205
 msgid "Mount"
 msgstr "Montaż"
@@ -238,7 +238,7 @@ msgid "Aux Mount"
 msgstr "Montaż AUX"
 
 #: aui_controls.cpp:717 calreview_dialog.cpp:101 config_indi.cpp:112
-#: eegg.cpp:138 gear_dialog.cpp:324 gear_dialog.cpp:327 testguide.cpp:173
+#: eegg.cpp:139 gear_dialog.cpp:324 gear_dialog.cpp:327 testguide.cpp:173
 msgid "AO"
 msgstr "Optyka adaptatywna (AO)"
 
@@ -247,7 +247,7 @@ msgstr "Optyka adaptatywna (AO)"
 msgid "Rotator"
 msgstr "Rotator"
 
-#: aui_controls.cpp:748 calibration_assistant.cpp:940
+#: aui_controls.cpp:748 calibration_assistant.cpp:942
 msgid ", "
 msgstr ""
 
@@ -397,8 +397,8 @@ msgstr "Pomiar anulowany"
 #: calibration_assistant.cpp:152 calstep_dialog.cpp:200 cam_FrameMon.cpp:248
 #: cam_qhy.cpp:288 camcal_import_dialog.cpp:46 camera.cpp:1009
 #: configdialog.cpp:62 configdialog.cpp:237 darks_dialog.cpp:52
-#: gear_simulator.cpp:2392 guide_algorithm_gaussian_process.cpp:189
-#: myframe.cpp:3640 planetary_tool.cpp:176 planetary_tool.cpp:186
+#: gear_simulator.cpp:2392 guide_algorithm_gaussian_process.cpp:191
+#: myframe.cpp:3650 planetary_tool.cpp:176 planetary_tool.cpp:186
 #: Refine_DefMap.cpp:62 starcross_test.cpp:51
 msgid ": "
 msgstr ": "
@@ -421,33 +421,33 @@ msgid "Calibration Location"
 msgstr ""
 
 #: calibration_assistant.cpp:189 calibration_assistant.cpp:212
-#: calibration_assistant.cpp:1103
+#: calibration_assistant.cpp:1105
 msgid "Pointing"
 msgstr ""
 
 #: calibration_assistant.cpp:190 calibration_assistant.cpp:213
-#: calibration_assistant.cpp:1104 calreview_dialog.cpp:305
+#: calibration_assistant.cpp:1106 calreview_dialog.cpp:305
 #: calreview_dialog.cpp:349 gear_simulator.cpp:3021 mount.cpp:91
 #: testguide.cpp:164
 msgid "West"
 msgstr "Zachód"
 
 #: calibration_assistant.cpp:191 calibration_assistant.cpp:216
-#: calibration_assistant.cpp:1107 calreview_dialog.cpp:304
+#: calibration_assistant.cpp:1109 calreview_dialog.cpp:304
 #: calreview_dialog.cpp:348 gear_simulator.cpp:3021 mount.cpp:89
 #: testguide.cpp:164
 msgid "East"
 msgstr "Wschód"
 
 #: calibration_assistant.cpp:195 calibration_assistant.cpp:206
-#: calibration_assistant.cpp:1097 calreview_dialog.cpp:137
+#: calibration_assistant.cpp:1099 calreview_dialog.cpp:137
 #: calreview_dialog.cpp:142 calreview_dialog.cpp:388 mount.cpp:227
 #: pierflip_tool.cpp:96 statswindow.cpp:105
 msgid "Declination"
 msgstr "Deklinacja"
 
 #: calibration_assistant.cpp:196 calibration_assistant.cpp:210
-#: calibration_assistant.cpp:1101
+#: calibration_assistant.cpp:1103
 msgid "Meridian offset (degrees)"
 msgstr ""
 
@@ -463,7 +463,7 @@ msgid ""
 "'Pointing' buttons (less than 15 degrees recommended)"
 msgstr ""
 
-#: calibration_assistant.cpp:214 calibration_assistant.cpp:1105
+#: calibration_assistant.cpp:214 calibration_assistant.cpp:1107
 msgid "Scope on the east side of pier, pointing west"
 msgstr ""
 
@@ -522,8 +522,8 @@ msgid ""
 "open to monitor and assess results"
 msgstr ""
 
-#: calibration_assistant.cpp:254 calibration_assistant.cpp:1136
-#: calibration_assistant.cpp:1189 camcal_import_dialog.cpp:128
+#: calibration_assistant.cpp:254 calibration_assistant.cpp:1138
+#: calibration_assistant.cpp:1191 camcal_import_dialog.cpp:128
 #: darks_dialog.cpp:228 darks_dialog.cpp:380 gear_simulator.cpp:2817
 #: guiding_assistant.cpp:135 phdupdate.cpp:809 profile_wizard.cpp:1639
 msgid "Cancel"
@@ -577,7 +577,7 @@ msgid "Mount can't report its pointing position"
 msgstr ""
 
 #: calibration_assistant.cpp:452 calibration_assistant.cpp:649
-#: calibration_assistant.cpp:1037
+#: calibration_assistant.cpp:1039
 msgid "MERIDIAN FLIP!"
 msgstr ""
 
@@ -632,7 +632,7 @@ msgstr ""
 msgid "Slewing..."
 msgstr "Przesuwanie..."
 
-#: calibration_assistant.cpp:701 calibration_assistant.cpp:754
+#: calibration_assistant.cpp:701 calibration_assistant.cpp:756
 msgid "Slew failed! Make sure scope is tracking at sidereal rate"
 msgstr ""
 
@@ -640,188 +640,188 @@ msgstr ""
 msgid "Slew was cancelled"
 msgstr ""
 
-#: calibration_assistant.cpp:731 calibration_assistant.cpp:745
+#: calibration_assistant.cpp:732 calibration_assistant.cpp:747
 msgid "Pausing..."
 msgstr ""
 
-#: calibration_assistant.cpp:748 calibration_assistant.cpp:818
+#: calibration_assistant.cpp:750 calibration_assistant.cpp:820
 msgid ""
 "Wait for tracking to stabilize, then click 'Calibrate' to start calibration "
 "or 'Cancel' to exit"
 msgstr ""
 
-#: calibration_assistant.cpp:783
+#: calibration_assistant.cpp:785
 msgid ""
 "Could not determine tracking status. Make sure scope is un-parked and ready "
 "to slew"
 msgstr ""
 
-#: calibration_assistant.cpp:792
+#: calibration_assistant.cpp:794
 msgid ""
 "Could not start tracking. Make sure scope is un-parked and ready to slew"
 msgstr ""
 
-#: calibration_assistant.cpp:796
+#: calibration_assistant.cpp:798
 msgid "Mount tracking enabled"
 msgstr ""
 
-#: calibration_assistant.cpp:812
+#: calibration_assistant.cpp:814
 msgid "Initial slew to approximate position"
 msgstr ""
 
-#: calibration_assistant.cpp:815
+#: calibration_assistant.cpp:817
 msgid "Final slew north to pre-clear Dec backlash"
 msgstr ""
 
-#: calibration_assistant.cpp:823
+#: calibration_assistant.cpp:825
 msgid "Slewing to calibration location"
 msgstr ""
 
-#: calibration_assistant.cpp:825
+#: calibration_assistant.cpp:827
 msgid ""
 "Wait for tracking to stabilize, then Click 'Calibrate' to start calibration "
 "or 'Cancel' to exit"
 msgstr ""
 
-#: calibration_assistant.cpp:905
+#: calibration_assistant.cpp:907
 msgid "Steps"
 msgstr ""
 
-#: calibration_assistant.cpp:913 calibration_assistant.cpp:1279
+#: calibration_assistant.cpp:915 calibration_assistant.cpp:1281
 msgid "Orthogonality"
 msgstr ""
 
-#: calibration_assistant.cpp:922 comet_tool.cpp:141
+#: calibration_assistant.cpp:924 comet_tool.cpp:141
 msgid "Rates"
 msgstr "Oceny"
 
-#: calibration_assistant.cpp:931
+#: calibration_assistant.cpp:933
 msgid "Sky location (Dec comp disabled)"
 msgstr ""
 
-#: calibration_assistant.cpp:936
+#: calibration_assistant.cpp:938
 msgid "Sky location"
 msgstr ""
 
-#: calibration_assistant.cpp:940
+#: calibration_assistant.cpp:942
 #, c-format
 msgid "(%s)"
 msgstr ""
 
-#: calibration_assistant.cpp:946
+#: calibration_assistant.cpp:948
 msgid ""
 "Calibration result was good, guiding is active using the new calibration"
 msgstr ""
 
-#: calibration_assistant.cpp:952
+#: calibration_assistant.cpp:954
 msgid ""
 "Calibration result was acceptable, guiding is active using the new "
 "calibration"
 msgstr ""
 
-#: calibration_assistant.cpp:959
+#: calibration_assistant.cpp:961
 msgid ""
 "Calibration result was poor, consider re-doing it while following all "
 "recommendations"
 msgstr ""
 
-#: calibration_assistant.cpp:966
+#: calibration_assistant.cpp:968
 msgid "Calibration failed - probably because the mount didn't move at all"
 msgstr ""
 
-#: calibration_assistant.cpp:988
+#: calibration_assistant.cpp:990
 msgid "Scope isn't reporting current position"
 msgstr ""
 
-#: calibration_assistant.cpp:999
+#: calibration_assistant.cpp:1001
 msgid "Slew the scope closer to Dec = 0"
 msgstr ""
 
-#: calibration_assistant.cpp:1006
+#: calibration_assistant.cpp:1008
 msgid "Pre-clearing backlash"
 msgstr ""
 
-#: calibration_assistant.cpp:1015
+#: calibration_assistant.cpp:1017
 msgid "Waiting for calibration to complete"
 msgstr ""
 
-#: calibration_assistant.cpp:1021
+#: calibration_assistant.cpp:1023
 msgid "Calibration could not start - suspend any imaging automation apps"
 msgstr ""
 
-#: calibration_assistant.cpp:1087
+#: calibration_assistant.cpp:1089
 msgid "Save Customized Calibration Position"
 msgstr ""
 
-#: calibration_assistant.cpp:1091
+#: calibration_assistant.cpp:1093
 msgid "Target Position"
 msgstr ""
 
-#: calibration_assistant.cpp:1096
+#: calibration_assistant.cpp:1098
 msgid ""
 "Target declination for slew, as close to Dec = 0 as possible for your "
 "location"
 msgstr ""
 
-#: calibration_assistant.cpp:1100
+#: calibration_assistant.cpp:1102
 msgid ""
 "Target offset from central meridian, in degrees; east or west based on "
 "'Pointing' buttons"
 msgstr ""
 
-#: calibration_assistant.cpp:1108
+#: calibration_assistant.cpp:1110
 msgid "Scope on the west side of pier, pointing east"
 msgstr ""
 
-#: calibration_assistant.cpp:1121
+#: calibration_assistant.cpp:1123
 msgid ""
 "Check this if calibration can only be done on a particular side of the "
 "meridian because of nearby obstructions"
 msgstr ""
 
-#: calibration_assistant.cpp:1123 calibration_assistant.cpp:1171
+#: calibration_assistant.cpp:1125 calibration_assistant.cpp:1173
 msgid "Western sky only"
 msgstr ""
 
-#: calibration_assistant.cpp:1125 calibration_assistant.cpp:1175
+#: calibration_assistant.cpp:1127 calibration_assistant.cpp:1177
 msgid "Eastern sky only"
 msgstr ""
 
-#: calibration_assistant.cpp:1129
+#: calibration_assistant.cpp:1131
 msgid ""
 "If your site location requires a unique sky position for calibration, you "
 "can specify it here."
 msgstr ""
 
-#: calibration_assistant.cpp:1134 calibration_assistant.cpp:1320
-#: planetary_tool.cpp:481 planetary_tool.cpp:1402 planetary_tool.cpp:1419
+#: calibration_assistant.cpp:1136 calibration_assistant.cpp:1322
+#: planetary_tool.cpp:503 planetary_tool.cpp:1436 planetary_tool.cpp:1453
 msgid "Ok"
 msgstr ""
 
-#: calibration_assistant.cpp:1179
+#: calibration_assistant.cpp:1181
 msgid "Calibration Parameters Check"
 msgstr ""
 
-#: calibration_assistant.cpp:1187
+#: calibration_assistant.cpp:1189
 msgid "Recalc"
 msgstr ""
 
-#: calibration_assistant.cpp:1239
+#: calibration_assistant.cpp:1241
 msgid "Explanation of Results"
 msgstr ""
 
-#: calibration_assistant.cpp:1246
+#: calibration_assistant.cpp:1248
 msgid ""
 "Assuming you have followed all the recommendations of the Calibration "
 "Assistant, the information below can help you identify any remaining "
 "problems."
 msgstr ""
 
-#: calibration_assistant.cpp:1251
+#: calibration_assistant.cpp:1253
 msgid "Too Few Steps"
 msgstr ""
 
-#: calibration_assistant.cpp:1255
+#: calibration_assistant.cpp:1257
 msgid ""
 "Calibration was completed with fewer than the desired number of steps.  This "
 "is usually caused by changes to binning, focal length, or mount guide speed "
@@ -829,11 +829,11 @@ msgid ""
 "calibration parameters."
 msgstr ""
 
-#: calibration_assistant.cpp:1265
+#: calibration_assistant.cpp:1267
 msgid "Unexpected Rates"
 msgstr ""
 
-#: calibration_assistant.cpp:1268
+#: calibration_assistant.cpp:1270
 msgid ""
 "Measured RA and Dec movements on the camera sensor aren't related by the "
 "expected ratio (cos(dec)).  This can be caused by substantial weight "
@@ -841,7 +841,7 @@ msgid ""
 "over-tight gear mesh."
 msgstr ""
 
-#: calibration_assistant.cpp:1283
+#: calibration_assistant.cpp:1285
 msgid ""
 "The mount is wandering off-target on one axis while PHD2 is measuring "
 "movement on the other axis. This can be caused by large periodic error in RA "
@@ -849,11 +849,11 @@ msgid ""
 "the mount is probably not guiding correctly."
 msgstr ""
 
-#: calibration_assistant.cpp:1293
+#: calibration_assistant.cpp:1295
 msgid "Sky Location"
 msgstr ""
 
-#: calibration_assistant.cpp:1297
+#: calibration_assistant.cpp:1299
 msgid ""
 "Calibration wasn't done with Dec in the range of -20 to +20.  Outside that "
 "range, measurement errors may degrade the calibration accuracy. If Dec is "
@@ -861,11 +861,11 @@ msgid ""
 "correctly."
 msgstr ""
 
-#: calibration_assistant.cpp:1307
+#: calibration_assistant.cpp:1309
 msgid "Not Enough Movement"
 msgstr ""
 
-#: calibration_assistant.cpp:1310
+#: calibration_assistant.cpp:1312
 msgid ""
 "If you saw an alert saying the guide star did not move enough, the mount may "
 "not be receiving or handling guide commands. If you are using an ST-4 guide "
@@ -1259,8 +1259,8 @@ msgid "Approximate declination where you will do calibration"
 msgstr "Przybliżona deklinacja, na której wykonasz kalibrację"
 
 #: calstep_dialog.cpp:169 camera.cpp:1015 darks_dialog.cpp:220
-#: gear_simulator.cpp:2810 mount.cpp:284 mount.cpp:337 planetary_tool.cpp:1395
-#: planetary_tool.cpp:1411 Refine_DefMap.cpp:181 starcross_test.cpp:146
+#: gear_simulator.cpp:2810 mount.cpp:284 mount.cpp:337 planetary_tool.cpp:1429
+#: planetary_tool.cpp:1445 Refine_DefMap.cpp:181 starcross_test.cpp:146
 #: testguide.cpp:105
 msgid "Reset"
 msgstr "Resetuj"
@@ -1371,7 +1371,7 @@ msgstr "Nie udało się pobrać rozdzielczości kamery Altair."
 msgid "Memory allocation error"
 msgstr "Błąd alokacji pamięci"
 
-#: cam_ascom.cpp:415 scope_ascom.cpp:1427
+#: cam_ascom.cpp:415 scope_ascom.cpp:1436
 msgid ""
 "ASCOM driver failed checking IsPulseGuiding. See the debug log for more "
 "information."
@@ -1666,11 +1666,11 @@ msgstr "Błąd ustawiania parametru gain"
 #: cam_skyraider.cpp:140 cam_skyraider.cpp:149 cam_svb.cpp:193 cam_wdm.cpp:175
 #: cam_wdm.cpp:184 cam_wdm.cpp:224 cam_wdm.cpp:301 cam_wdm.cpp:324
 #: cam_wdm.cpp:331 cam_wdm.cpp:339 cam_wdm.cpp:354 cam_wdm.cpp:362
-#: cam_zwo.cpp:287 gear_dialog.cpp:1467 gear_dialog.cpp:2213
-#: gear_dialog.cpp:2222 gear_dialog.cpp:2229 gear_dialog.cpp:2276
-#: gear_dialog.cpp:2282 scope_ascom.cpp:230 scope_ascom.cpp:261
-#: scope_ascom.cpp:268 scope_ascom.cpp:277 scope_ascom.cpp:293
-#: scope_ascom.cpp:300 scope_ascom.cpp:400 scope_ascom.cpp:408
+#: cam_zwo.cpp:287 gear_dialog.cpp:1504 gear_dialog.cpp:2254
+#: gear_dialog.cpp:2263 gear_dialog.cpp:2270 gear_dialog.cpp:2317
+#: gear_dialog.cpp:2323 scope_ascom.cpp:233 scope_ascom.cpp:264
+#: scope_ascom.cpp:271 scope_ascom.cpp:280 scope_ascom.cpp:296
+#: scope_ascom.cpp:303 scope_ascom.cpp:408 scope_ascom.cpp:416
 #: scope_eqmac.cpp:145 scope_eqmac.cpp:150 scope_equinox.cpp:146
 #: scope_equinox.cpp:151 scope_GC_USBST4.cpp:143 scope_GC_USBST4.cpp:162
 #: scope_GC_USBST4.cpp:176 scope_GC_USBST4.cpp:187 scope_GC_USBST4.cpp:209
@@ -2332,9 +2332,9 @@ msgstr "Wybierz profil z bibliteką darków, który chcesz użyć:"
 #: camcal_import_dialog.cpp:184 camcal_import_dialog.cpp:188 camera.cpp:263
 #: camera.cpp:445 gear_dialog.cpp:459 gear_dialog.cpp:463 gear_dialog.cpp:467
 #: gear_dialog.cpp:471 gear_dialog.cpp:475 gear_dialog.cpp:712
-#: gear_dialog.cpp:1157 gear_dialog.cpp:1967 gear_dialog.cpp:1968
-#: gear_dialog.cpp:1969 log_uploader.cpp:190 mount.cpp:168 mount.cpp:193
-#: mount.cpp:889 myframe.cpp:3494 profile_wizard.cpp:429
+#: gear_dialog.cpp:1157 gear_dialog.cpp:2006 gear_dialog.cpp:2007
+#: gear_dialog.cpp:2008 log_uploader.cpp:190 mount.cpp:168 mount.cpp:193
+#: mount.cpp:889 myframe.cpp:3504 profile_wizard.cpp:429
 #: profile_wizard.cpp:430 profile_wizard.cpp:431 profile_wizard.cpp:679
 #: profile_wizard.cpp:684 profile_wizard.cpp:712 profile_wizard.cpp:908
 #: profile_wizard.cpp:1174 profile_wizard.cpp:1189 profile_wizard.cpp:1224
@@ -2581,7 +2581,7 @@ msgid "Comet Tracking - Active"
 msgstr "Śledzenie komety - aktywne"
 
 #: comet_tool.cpp:88 comet_tool.cpp:204 guider_multistar.cpp:1754
-#: scope.cpp:2788
+#: scope.cpp:2813
 msgid "Enable"
 msgstr "Włącz"
 
@@ -3150,20 +3150,20 @@ msgstr "Przesuwanie nie powiodło się"
 msgid "Slew was canceled"
 msgstr "Przesuwanie zostało anulowane"
 
-#: drift_tool.cpp:607
+#: drift_tool.cpp:608
 msgid "Slewing ..."
 msgstr "Przesuwanie..."
 
-#: drift_tool.cpp:626
+#: drift_tool.cpp:628
 msgid "Coordinates saved."
 msgstr "Współrzędne zapisane."
 
-#: drift_tool.cpp:835 eegg.cpp:291 myframe_events.cpp:937
+#: drift_tool.cpp:837 eegg.cpp:292 myframe_events.cpp:955
 #: polardrift_toolwin.cpp:58 staticpa_toolwin.cpp:103
 msgid "Please connect a camera first."
 msgstr "Najpierw połącz się z kamerą."
 
-#: drift_tool.cpp:843
+#: drift_tool.cpp:845
 msgid ""
 "The Drift Align tool is most effective when PHD2 knows your guide\n"
 "scope focal length and camera pixel size.\n"
@@ -3187,20 +3187,20 @@ msgstr ""
 msgid "There is no calibration data available."
 msgstr "Dane kalibracyjne są niedostępne."
 
-#: eegg.cpp:71 eegg.cpp:296 myframe_events.cpp:1269 myframe_events.cpp:1286
+#: eegg.cpp:71 eegg.cpp:297 myframe_events.cpp:1287 myframe_events.cpp:1304
 msgid "Please connect a mount first."
 msgstr "Najpierw połącz się z montażem."
 
-#: eegg.cpp:122
+#: eegg.cpp:123
 #, c-format
 msgid "Invalid calibration data: %s"
 msgstr ""
 
-#: eegg.cpp:144
+#: eegg.cpp:145
 msgid ", Mount"
 msgstr ", montaż"
 
-#: eegg.cpp:149
+#: eegg.cpp:150
 #, c-format
 msgid ""
 "%s calibration will be cleared - calibration will be re-done when guiding is "
@@ -3209,11 +3209,11 @@ msgstr ""
 "%s kalibracja będzie wyczyszczona - kalibracja zostanie powtórzona przed "
 "rozpoczęciem guidingu."
 
-#: eegg.cpp:151
+#: eegg.cpp:152
 msgid "Clear Calibration"
 msgstr "Wyczyść kalibrację"
 
-#: eegg.cpp:174
+#: eegg.cpp:175
 msgid ""
 "Scope has no current calibration data - you should just do a fresh "
 "calibration."
@@ -3221,7 +3221,7 @@ msgstr ""
 "Teleskop nie ma aktualnych danych kalibracyjnych - wystarczy wykonać nową "
 "kalibrację."
 
-#: eegg.cpp:185
+#: eegg.cpp:186
 msgid ""
 "This is unnecessary because PHD2 has pointing info from the mount.  If you "
 "are seeing run-away Dec guiding after a meridian flip, use Help and look in "
@@ -3231,7 +3231,7 @@ msgstr ""
 "Jeśli widzisz błędne prowadzenie w DEC po meridian flipie, skorzystaj z "
 "Pomocy i poszukaj w indeksie 'Reverse Dec output'."
 
-#: eegg.cpp:195
+#: eegg.cpp:196
 msgid ""
 "Failed to flip calibration - please upload debug log file to PHD2 forum for "
 "assistance."
@@ -3239,12 +3239,12 @@ msgstr ""
 "Nie udało się odwrócić kalibracji - prześlij plik dziennika debugowania na "
 "forum PHD2 w celu uzyskania pomocy."
 
-#: eegg.cpp:201
+#: eegg.cpp:202
 #, c-format
 msgid "Calibration angles flipped: (%.2f, %.2f) to (%.2f, %.2f)"
 msgstr "Odwrócono kąty kalibracji: (%.2f, %.2f) do (%.2f, %.2f)"
 
-#: eegg.cpp:306
+#: eegg.cpp:307
 msgid ""
 "The Guiding Assitant will disable guide output and\n"
 "allow the guide star to drift.\n"
@@ -3256,7 +3256,7 @@ msgstr ""
 "\n"
 "Zgadzasz się na wyłączenie guidingu?"
 
-#: eegg.cpp:310
+#: eegg.cpp:311
 msgid "Confirm Disable Guiding"
 msgstr "Potwierdź wyłączenie guidingu"
 
@@ -3424,7 +3424,7 @@ msgstr "Odłącz wszystko"
 msgid "Disconnect all equipment"
 msgstr "Odłącz wszystko"
 
-#: gear_dialog.cpp:361 myframe.cpp:1464 polardrift_toolwin.cpp:199
+#: gear_dialog.cpp:361 myframe.cpp:1465 polardrift_toolwin.cpp:199
 #: staticpa_toolwin.cpp:414
 msgid "Close"
 msgstr "Zamknij"
@@ -3492,119 +3492,130 @@ msgstr ""
 msgid "Camera Change Warning"
 msgstr "Ostrzeżenie zmany kamery"
 
-#: gear_dialog.cpp:1254
+#: gear_dialog.cpp:1253
+#, c-format
+msgid ""
+"%s: binning was set to 1. The calibration was cleared and must be redone."
+msgstr ""
+
+#: gear_dialog.cpp:1255
+#, c-format
+msgid "%s: binning was set to 1."
+msgstr ""
+
+#: gear_dialog.cpp:1291
 msgid "Camera Connected"
 msgstr "Kamera podłączona"
 
-#: gear_dialog.cpp:1262
+#: gear_dialog.cpp:1299
 msgid "Camera Connect Failed"
 msgstr "Błąd podczas łączenia z kamerą"
 
-#: gear_dialog.cpp:1318
+#: gear_dialog.cpp:1355
 msgid "Camera Disconnected"
 msgstr "Kamera odłączona"
 
-#: gear_dialog.cpp:1455
+#: gear_dialog.cpp:1492
 msgid "Connecting to Mount ..."
 msgstr "Łączenie z montażem ..."
 
-#: gear_dialog.cpp:1467
+#: gear_dialog.cpp:1504
 msgid "Mount does not support the required PulseGuide interface"
 msgstr "Montaż nie wspiera wymaganego interfejsu dla PulseGuide"
 
-#: gear_dialog.cpp:1471
+#: gear_dialog.cpp:1508
 msgid "Mount Connected"
 msgstr "Montaż podłączony"
 
-#: gear_dialog.cpp:1485
+#: gear_dialog.cpp:1522
 msgid "Mount Connect Failed"
 msgstr "Błąd podczas łączenia z montażem"
 
-#: gear_dialog.cpp:1507
+#: gear_dialog.cpp:1544
 msgid "Connecting to Aux Mount ..."
 msgstr "Łączenie z portem AUX ..."
 
-#: gear_dialog.cpp:1516
+#: gear_dialog.cpp:1553
 msgid "Aux Mount Connected"
 msgstr "Połączono z portem AUX montażu"
 
-#: gear_dialog.cpp:1527
+#: gear_dialog.cpp:1564
 msgid "Aux Mount Connect Failed"
 msgstr "Błąd podczas łączenia z portem AUX"
 
-#: gear_dialog.cpp:1551
+#: gear_dialog.cpp:1589
 msgid "Mount Disconnected"
 msgstr "Montaż odłączony"
 
-#: gear_dialog.cpp:1585
+#: gear_dialog.cpp:1624
 msgid "Aux Mount Disconnected"
 msgstr "Port AUX odłączony"
 
-#: gear_dialog.cpp:1619
+#: gear_dialog.cpp:1658
 msgid "Hide"
 msgstr "Ukryj"
 
-#: gear_dialog.cpp:1625
+#: gear_dialog.cpp:1664
 msgid "More Equipment ..."
 msgstr "Więcej sprzętu..."
 
-#: gear_dialog.cpp:1696
+#: gear_dialog.cpp:1735
 msgid "Connecting to AO ..."
 msgstr "Łączenie z AO ..."
 
-#: gear_dialog.cpp:1705
+#: gear_dialog.cpp:1744
 msgid "Centering AO ..."
 msgstr "Wyśrodkowywanie AO ..."
 
-#: gear_dialog.cpp:1715
+#: gear_dialog.cpp:1754
 msgid "AO Connected"
 msgstr "AO podłączona"
 
-#: gear_dialog.cpp:1729
+#: gear_dialog.cpp:1768
 msgid "AO Connect Failed"
 msgstr "Błąd podczas łączenia z AO"
 
-#: gear_dialog.cpp:1760
+#: gear_dialog.cpp:1799
 msgid "AO Disconnected"
 msgstr "AO odłączona"
 
-#: gear_dialog.cpp:1836
+#: gear_dialog.cpp:1875
 msgid "Connecting to Rotator ..."
 msgstr "Łączenie z rotatorem..."
 
-#: gear_dialog.cpp:1848
+#: gear_dialog.cpp:1887
 msgid "Rotator Connected"
 msgstr "Rotator podłączony"
 
-#: gear_dialog.cpp:1862
+#: gear_dialog.cpp:1901
 msgid "Rotator Connect Failed"
 msgstr "Błąd podczas łączenia z rotatorem"
 
-#: gear_dialog.cpp:1887
+#: gear_dialog.cpp:1926
 msgid "Rotator Disconnected"
 msgstr "Rotator rozłączony"
 
-#: gear_dialog.cpp:2162
+#: gear_dialog.cpp:2203
 msgid "New Equipment Profile"
 msgstr "Nowy profil sprzętowy"
 
-#: gear_dialog.cpp:2170
+#: gear_dialog.cpp:2211
 msgid "Name"
 msgstr "Nazwa"
 
-#: gear_dialog.cpp:2175
+#: gear_dialog.cpp:2216
 msgid "Enter the name of the new equipment profile"
 msgstr "Wprowadź nazwę nowego profilu sprzętowego"
 
-#: gear_dialog.cpp:2179
+#: gear_dialog.cpp:2220
 msgid "PHD Defaults"
 msgstr "Ustawienia domyślne PHD"
 
-#: gear_dialog.cpp:2182
+#: gear_dialog.cpp:2223
 msgid "Profile initial settings"
 msgstr "Ustawienia początkowe profilu"
 
-#: gear_dialog.cpp:2187
+#: gear_dialog.cpp:2228
 msgid ""
 "Select PHD Defaults to create a profile with default PHD settings, or select "
 "an existing Equipment Profile to copy its settings into your new profile."
@@ -3613,48 +3624,48 @@ msgstr ""
 "proponowanymi przez PHD lub wybierz istniejący profil sprzętowy, aby "
 "skopiować ustawienia do nowego profilu."
 
-#: gear_dialog.cpp:2212
+#: gear_dialog.cpp:2253
 #, c-format
 msgid "Cannot create profile %s, there is already a profile with that name"
 msgstr "Nie można utworzyć profilu %s, profil o tej nazwie już istnieje"
 
-#: gear_dialog.cpp:2222
+#: gear_dialog.cpp:2263
 #, c-format
 msgid "Could not create profile %s from profile %s"
 msgstr "Nie można utworzyć profilu %s z profilu %s"
 
-#: gear_dialog.cpp:2229 profile_wizard.cpp:1051
+#: gear_dialog.cpp:2270 profile_wizard.cpp:1051
 #, c-format
 msgid "Could not create profile %s"
 msgstr "Nie można utworzyć profilu %s"
 
-#: gear_dialog.cpp:2245
+#: gear_dialog.cpp:2286
 #, c-format
 msgid "Delete profile %s?"
 msgstr "Usunąć profil %s?"
 
-#: gear_dialog.cpp:2245
+#: gear_dialog.cpp:2286
 msgid "Delete Equipment Profile"
 msgstr "Usuń profil sprzętowy"
 
-#: gear_dialog.cpp:2265
+#: gear_dialog.cpp:2306
 #, c-format
 msgid "Rename %s"
 msgstr "Zmień nazwę %s"
 
-#: gear_dialog.cpp:2265
+#: gear_dialog.cpp:2306
 msgid "Rename Equipment Profile"
 msgstr "Zmień nazwę profilu sprzętowego"
 
-#: gear_dialog.cpp:2282
+#: gear_dialog.cpp:2323
 msgid "Could not rename profile"
 msgstr "Nie można zmienić nazwy profilu"
 
-#: gear_dialog.cpp:2296
+#: gear_dialog.cpp:2337
 msgid "Import PHD Equipment Profiles"
 msgstr "Importuj profile sprzętowe PHD"
 
-#: gear_dialog.cpp:2330
+#: gear_dialog.cpp:2371
 msgid "Export PHD Equipment Profile"
 msgstr "Eksportuj profil sprzętowe PHD"
 
@@ -3735,7 +3746,7 @@ msgstr "Amplituda PE i okres muszą być większe od 0"
 msgid "Camera Simulator"
 msgstr "Symulator kamery"
 
-#: gear_simulator.cpp:2584 myframe.cpp:3623
+#: gear_simulator.cpp:2584 myframe.cpp:3633
 msgid "Mode: "
 msgstr "Tryb:"
 
@@ -3802,8 +3813,8 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: gear_simulator.cpp:2645 gear_simulator.cpp:2915 planetary_tool.cpp:482
-#: planetary_tool.cpp:546 planetary_tool.cpp:1064 planetary_tool.cpp:1451
+#: gear_simulator.cpp:2645 gear_simulator.cpp:2915 planetary_tool.cpp:504
+#: planetary_tool.cpp:568 planetary_tool.cpp:1089 planetary_tool.cpp:1485
 msgid "Pause"
 msgstr ""
 
@@ -4071,7 +4082,7 @@ msgstr ""
 msgid "Side of pier: %s"
 msgstr "Strona montażu: %s"
 
-#: graph-stepguider.cpp:87 myframe.cpp:387 myframe.cpp:452
+#: graph-stepguider.cpp:87 myframe.cpp:387 myframe.cpp:453
 msgid "AO Position"
 msgstr "Pozycja AO"
 
@@ -4238,19 +4249,19 @@ msgstr "Dithering"
 msgid "DEC"
 msgstr "DEC"
 
-#: guide_algorithm_gaussian_process.cpp:84
+#: guide_algorithm_gaussian_process.cpp:86
 msgid "Expert Settings"
 msgstr "Ustawienia dla ekspertów"
 
-#: guide_algorithm_gaussian_process.cpp:91
+#: guide_algorithm_gaussian_process.cpp:93
 msgid "Warning!  Intended for use by experts"
 msgstr "Uwaga! Przeznaczone do użycia przez zaawansowanych użytkowników"
 
-#: guide_algorithm_gaussian_process.cpp:101
+#: guide_algorithm_gaussian_process.cpp:103
 msgid "Approximation Data Points"
 msgstr "Punkty danych dla przybliżenia"
 
-#: guide_algorithm_gaussian_process.cpp:102
+#: guide_algorithm_gaussian_process.cpp:104
 #, c-format
 msgid ""
 "Number of data points used in the approximation. Both prediction accuracy as "
@@ -4259,11 +4270,11 @@ msgstr ""
 "Liczba punktów danych używanych w przybliżeniu. Wraz z liczbą punktów danych "
 "rośnie zarówno dokładność prognozowania, jak i czas działania. Domyślne = %d"
 
-#: guide_algorithm_gaussian_process.cpp:110
+#: guide_algorithm_gaussian_process.cpp:112
 msgid "Minimum Worm Cycles (Prediction)"
 msgstr "Minimalna ilość cykli przekładni ślimakowej (przewidywanie)"
 
-#: guide_algorithm_gaussian_process.cpp:111
+#: guide_algorithm_gaussian_process.cpp:113
 #, c-format
 msgid ""
 "Minimal number of worm cycles needed to use the prediction. If there are too "
@@ -4273,11 +4284,11 @@ msgstr ""
 "Jeśli jest zbyt mało punktów danych, prognoza może okazać się niedokładna. "
 "Domyślne = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:121
+#: guide_algorithm_gaussian_process.cpp:123
 msgid "Minimum Worm Cycles (Period Estimation)"
 msgstr "Minimalne ilość cykli przekładni ślimakowej (oszacowanie okresu)"
 
-#: guide_algorithm_gaussian_process.cpp:122
+#: guide_algorithm_gaussian_process.cpp:124
 #, c-format
 msgid ""
 "Minimal number of worm cycles for estimating the period length. If there are "
@@ -4287,11 +4298,11 @@ msgstr ""
 "Jeśli jest zbyt mało punktów danych, oszacowanie może nie działać. Domyślnie "
 "=%d"
 
-#: guide_algorithm_gaussian_process.cpp:130
+#: guide_algorithm_gaussian_process.cpp:132
 msgid "Length Scale (Long Range)"
 msgstr "Skala długości (na długi okres)"
 
-#: guide_algorithm_gaussian_process.cpp:131
+#: guide_algorithm_gaussian_process.cpp:133
 #, c-format
 msgid ""
 "The length scale (in seconds) of the large non-periodic structure. This is "
@@ -4302,21 +4313,21 @@ msgstr ""
 "zasadniczo filtr górnoprzepustowy dla błędu okresowego, a skala długości "
 "określa częstotliwość narożną. Domyślne = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:140
+#: guide_algorithm_gaussian_process.cpp:142
 msgid "Signal Variance (Long Range)"
 msgstr "Wariacje sygnału (na długi okres)"
 
-#: guide_algorithm_gaussian_process.cpp:141
+#: guide_algorithm_gaussian_process.cpp:143
 #, c-format
 msgid "Signal variance (in pixels) of the long-term variations. Default = %.2f"
 msgstr ""
 "Wariacje sygnału (w pikselach) dla długoterminowych wariacji. Domyślne = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:148
+#: guide_algorithm_gaussian_process.cpp:150
 msgid "Length Scale (Periodic)"
 msgstr "Skala długości (okresowa)"
 
-#: guide_algorithm_gaussian_process.cpp:149
+#: guide_algorithm_gaussian_process.cpp:151
 #, c-format
 msgid ""
 "The length scale (in seconds) defines the \"wigglyness\" of the periodic "
@@ -4329,20 +4340,20 @@ msgstr ""
 "zostanie wybrana za mała, mogą zostać wychwycone również struktury "
 "nieokresowe. Domyślne =%.2f"
 
-#: guide_algorithm_gaussian_process.cpp:158
+#: guide_algorithm_gaussian_process.cpp:160
 msgid "Signal Variance (Periodic)"
 msgstr "Wariacja sygnału (okresowa)"
 
-#: guide_algorithm_gaussian_process.cpp:159
+#: guide_algorithm_gaussian_process.cpp:161
 #, c-format
 msgid "The signal variance (in pixels) of the periodic error. Default = %.2f"
 msgstr "Wariacja sygnału (w pikselach) błędu okresowego. Domyślne = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:168
+#: guide_algorithm_gaussian_process.cpp:170
 msgid "Length Scale (Short Range)"
 msgstr "Skala długości (na krótki okres)"
 
-#: guide_algorithm_gaussian_process.cpp:169
+#: guide_algorithm_gaussian_process.cpp:171
 #, c-format
 msgid ""
 "Length scale (in seconds) of the short range non-periodic parts of the gear "
@@ -4353,19 +4364,19 @@ msgstr ""
 "to zasadniczo filtr dolnoprzepustowy dla błędu okresowego, a skala długości "
 "określa częstotliwość narożną. Domyślnie = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:178
+#: guide_algorithm_gaussian_process.cpp:180
 msgid "Signal Variance (Short Range)"
 msgstr "Wariacja sygnału (na krótki okres)"
 
-#: guide_algorithm_gaussian_process.cpp:179
+#: guide_algorithm_gaussian_process.cpp:181
 #, c-format
 msgid ""
 "Signal variance (in pixels) of the short-term variations. Default = %.2f"
 msgstr ""
 "Wariancja sygnału (w pikselach) krótkoterminowych zmian. Domyślnie = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:237
-#: guide_algorithm_gaussian_process.cpp:325
+#: guide_algorithm_gaussian_process.cpp:239
+#: guide_algorithm_gaussian_process.cpp:327
 #, c-format
 msgid ""
 "What percent of the predictive guide correction should be applied? Default = "
@@ -4374,12 +4385,12 @@ msgstr ""
 "Jaki procent przewidzianej korekcji guidingu należy zastosować? Domyślnie = "
 "%.f%%, zwiększ, aby bardziej polegać na przewidywaniach"
 
-#: guide_algorithm_gaussian_process.cpp:242
+#: guide_algorithm_gaussian_process.cpp:244
 msgid "PredWt"
 msgstr ""
 
-#: guide_algorithm_gaussian_process.cpp:248
-#: guide_algorithm_gaussian_process.cpp:333
+#: guide_algorithm_gaussian_process.cpp:250
+#: guide_algorithm_gaussian_process.cpp:335
 #, c-format
 msgid ""
 "What percent of the reactive guide correction should be applied? Default = %."
@@ -4388,12 +4399,12 @@ msgstr ""
 "Jaki procent reaktywnej korekty guidingu należy zastosować? Domyślnie =%.f%"
 "%, dostosuj, jeśli montaż odpowiada za dużo lub za wolno"
 
-#: guide_algorithm_gaussian_process.cpp:253
+#: guide_algorithm_gaussian_process.cpp:255
 msgid "ReactWt"
 msgstr ""
 
-#: guide_algorithm_gaussian_process.cpp:261
-#: guide_algorithm_gaussian_process.cpp:342
+#: guide_algorithm_gaussian_process.cpp:263
+#: guide_algorithm_gaussian_process.cpp:344
 #, c-format
 msgid ""
 "How many (fractional) pixels must the star move to trigger a reactive guide "
@@ -4406,35 +4417,35 @@ msgstr ""
 "binnowanego piksela. Zauważ, że nie ma to wpływu na predykcyjną korektę "
 "guidingu. Domyślnie = %2f"
 
-#: guide_algorithm_gaussian_process.cpp:267 guide_algorithm_hysteresis.cpp:332
+#: guide_algorithm_gaussian_process.cpp:269 guide_algorithm_hysteresis.cpp:332
 #: guide_algorithm_lowpass.cpp:285 guide_algorithm_lowpass2.cpp:306
 #: guide_algorithm_resistswitch.cpp:391 guide_algorithm_zfilter.cpp:355
 msgid "MnMo"
 msgstr "MnMo"
 
-#: guide_algorithm_gaussian_process.cpp:317
+#: guide_algorithm_gaussian_process.cpp:319
 msgid "Predictive PEC Guide Algorithm"
 msgstr "Predykcyjny algorytm guidowania PEC"
 
-#: guide_algorithm_gaussian_process.cpp:324
+#: guide_algorithm_gaussian_process.cpp:326
 msgid "Predictive Weight"
 msgstr "Waga przewidywań"
 
-#: guide_algorithm_gaussian_process.cpp:332
+#: guide_algorithm_gaussian_process.cpp:334
 msgid "Reactive Weight"
 msgstr "Waga reakcji"
 
-#: guide_algorithm_gaussian_process.cpp:341 guide_algorithm_hysteresis.cpp:251
+#: guide_algorithm_gaussian_process.cpp:343 guide_algorithm_hysteresis.cpp:251
 #: guide_algorithm_lowpass.cpp:221 guide_algorithm_lowpass2.cpp:243
 #: guide_algorithm_resistswitch.cpp:317 guide_algorithm_zfilter.cpp:287
 msgid "Minimum Move (pixels)"
 msgstr "Minimalny ruch (piksele)"
 
-#: guide_algorithm_gaussian_process.cpp:351
+#: guide_algorithm_gaussian_process.cpp:353
 msgid "Auto-adjust period"
 msgstr "Automatycznie dopasuj okres"
 
-#: guide_algorithm_gaussian_process.cpp:353
+#: guide_algorithm_gaussian_process.cpp:355
 #, c-format
 msgid ""
 "Auto-adjust the period length based on identified repetitive errors. Default "
@@ -4443,19 +4454,19 @@ msgstr ""
 "Automatycznie dopasuj okres bazując na zidentyfikowanych powtarzających się "
 "błędach. Domyślnie = %s"
 
-#: guide_algorithm_gaussian_process.cpp:354
+#: guide_algorithm_gaussian_process.cpp:356
 msgid "On"
 msgstr "Włącz"
 
-#: guide_algorithm_gaussian_process.cpp:354 scope.cpp:297
+#: guide_algorithm_gaussian_process.cpp:356 scope.cpp:297
 msgid "Off"
 msgstr "Wyłącz"
 
-#: guide_algorithm_gaussian_process.cpp:356
+#: guide_algorithm_gaussian_process.cpp:358
 msgid "Period Length"
 msgstr "Długość okresu"
 
-#: guide_algorithm_gaussian_process.cpp:357
+#: guide_algorithm_gaussian_process.cpp:359
 #, c-format
 msgid ""
 "The period length (in seconds) of the strongest periodic error component.  "
@@ -4464,12 +4475,12 @@ msgstr ""
 "Długość okresu (w sekundach) najmocniejszego czynnika błędu okresowego. "
 "Domyślnie = %.2f"
 
-#: guide_algorithm_gaussian_process.cpp:365
+#: guide_algorithm_gaussian_process.cpp:367
 #, c-format
 msgid "Retain model (%% period)"
 msgstr "Zachowaj model (%% okresu)"
 
-#: guide_algorithm_gaussian_process.cpp:366
+#: guide_algorithm_gaussian_process.cpp:368
 #, c-format
 msgid ""
 "Enter a percentage greater than 0 to retain the PPEC model after guiding "
@@ -4478,11 +4489,11 @@ msgstr ""
 "Wprowadź wartość procentową większą niż 0, aby zachować model PPEC po "
 "zatrzymaniu prowadzenia. Domyślnie = %.f%% długości okresu."
 
-#: guide_algorithm_gaussian_process.cpp:370
+#: guide_algorithm_gaussian_process.cpp:372
 msgid "Expert..."
 msgstr "Ekspert..."
 
-#: guide_algorithm_gaussian_process.cpp:372
+#: guide_algorithm_gaussian_process.cpp:374
 msgid "Change expert options for tuning the predictions. Use at your own risk!"
 msgstr ""
 "Zmień opcje dla użytkowników zaawansowanych dotyczące dostrajania predykcji. "
@@ -4724,15 +4735,15 @@ msgstr ""
 msgid "star lost"
 msgstr "Gwiazda zgubiona"
 
-#: guider.cpp:1782 myframe.cpp:2256
+#: guider.cpp:1782 myframe.cpp:2265
 msgid "Paused"
 msgstr "Pauza"
 
-#: guider.cpp:1782 myframe.cpp:2256
+#: guider.cpp:1782 myframe.cpp:2265
 msgid "/full"
 msgstr ""
 
-#: guider.cpp:1782 myframe.cpp:2256
+#: guider.cpp:1782 myframe.cpp:2265
 msgid "/looping"
 msgstr ""
 
@@ -4992,7 +5003,7 @@ msgid ""
 "spike fragments, are rejected like stars outside the HFD limits."
 msgstr ""
 
-#: guider_multistar.cpp:1805 myframe.cpp:999 myframe.cpp:1082 scope.cpp:299
+#: guider_multistar.cpp:1805 myframe.cpp:1000 myframe.cpp:1083 scope.cpp:299
 msgid "Auto"
 msgstr "Auto"
 
@@ -5327,8 +5338,8 @@ msgstr "ms (test nieudany)"
 msgid "Apply"
 msgstr "Zastosuj"
 
-#: guiding_assistant.cpp:1453 guiding_assistant.cpp:2182 myframe.cpp:3577
-#: myframe.cpp:3589
+#: guiding_assistant.cpp:1453 guiding_assistant.cpp:2182 myframe.cpp:3587
+#: myframe.cpp:3599
 msgid " "
 msgstr ""
 
@@ -5813,7 +5824,7 @@ msgstr "RA:"
 msgid "DEC:"
 msgstr "DEC:"
 
-#: mount.cpp:1328
+#: mount.cpp:1365
 msgid ""
 "Mount guide speeds are different from those used in last calibration.  Do a "
 "new calibration or reset mount guide speed settings to previous values. "
@@ -5822,7 +5833,7 @@ msgstr ""
 "kalibracji. Wykonaj nową kalibrację lub zresetuj ustawienia prędkości "
 "guidowania do poprzednich wartości."
 
-#: mount.cpp:1342
+#: mount.cpp:1379
 msgid ""
 "Current calibration did not have side-of-pier information, so PHD2 can't "
 "automatically correct for meridian flips. You should do a fresh calibration "
@@ -5832,7 +5843,7 @@ msgstr ""
 "montażu, więc PHD2 nie może automatycznie korygować przejścia przez "
 "południk. Powinieneś wykonać nową kalibrację, aby rozwiązać ten problem."
 
-#: mount.cpp:1354
+#: mount.cpp:1391
 msgid ""
 "Profile pixel size doesn't match camera-reported pixel size.  Re-calibrate "
 "to restore correct guiding."
@@ -5840,591 +5851,591 @@ msgstr ""
 "Rozmiar pikseli w profilu nie pasuje do rozmiaru pikseli zgłaszanego przez "
 "kamerę. Przeprowadź ponowną kalibrację, aby przywrócić prawidłowy guiding."
 
-#: mount.cpp:1400
+#: mount.cpp:1437
 msgid "Rotator position has changed, recalibration is needed."
 msgstr "Pozycja rotatora uległa zmianie, wymagana ponowna kalibracja."
 
-#: mount.cpp:1438
+#: mount.cpp:1481
 msgid "Calibration was too far from equator, recalibration is needed."
 msgstr ""
 "Kalibracja była wykonana zbyt daleko od równika, konieczna jest ponowna "
 "kalibracja."
 
-#: mount.cpp:1596
+#: mount.cpp:1640
 msgid "calibration is not marked valid"
 msgstr ""
 
-#: mount.cpp:1598
+#: mount.cpp:1642
 msgid "RA rate is invalid"
 msgstr ""
 
-#: mount.cpp:1600
+#: mount.cpp:1644
 msgid "Dec rate is invalid"
 msgstr ""
 
-#: mount.cpp:1602
+#: mount.cpp:1646
 msgid "RA angle is invalid"
 msgstr ""
 
-#: mount.cpp:1604
+#: mount.cpp:1648
 msgid "Dec angle is invalid"
 msgstr ""
 
-#: mount.cpp:1606
+#: mount.cpp:1650
 msgid "camera binning is invalid"
 msgstr ""
 
-#: mount.cpp:1608
+#: mount.cpp:1652
 msgid "declination is invalid"
 msgstr ""
 
-#: mount.cpp:1610
+#: mount.cpp:1654
 msgid "rotator angle is invalid"
 msgstr ""
 
-#: mount.cpp:1620
+#: mount.cpp:1664
 msgid "mount is not calibrated"
 msgstr ""
 
-#: myframe.cpp:381 myframe.cpp:450
+#: myframe.cpp:381 myframe.cpp:451
 msgid "History"
 msgstr "Historia"
 
-#: myframe.cpp:384 myframe.cpp:451
+#: myframe.cpp:384 myframe.cpp:452
 msgid "Guide Stats"
 msgstr "Status guidera"
 
-#: myframe.cpp:390 myframe.cpp:453
+#: myframe.cpp:390 myframe.cpp:454
 msgid "Star Profile"
 msgstr "Profil gwiazdy"
 
-#: myframe.cpp:393 myframe.cpp:454 target.cpp:52
+#: myframe.cpp:393 myframe.cpp:455 target.cpp:52
 msgid "Target"
 msgstr "Cel"
 
-#: myframe.cpp:543
+#: myframe.cpp:544
 msgid "&Save Image..."
 msgstr "&Zapisz obraz..."
 
-#: myframe.cpp:543
+#: myframe.cpp:544
 msgid "Save current image"
 msgstr "Zapisz aktualny obraz"
 
-#: myframe.cpp:544
+#: myframe.cpp:545
 msgid "E&xit\tAlt-X"
 msgstr "Wyjście\tAlt-X"
 
-#: myframe.cpp:544
+#: myframe.cpp:545
 msgid "Quit this program"
 msgstr "Zamknij program"
 
-#: myframe.cpp:547
+#: myframe.cpp:548
 msgid "&Connect Equipment\tCtrl-C"
 msgstr "Podłącz sprzęt\tCtrl-C"
 
-#: myframe.cpp:547
+#: myframe.cpp:548
 msgid "Connect or disconnect equipment"
 msgstr "Podłącz lub odłącz sprzęt"
 
-#: myframe.cpp:548
+#: myframe.cpp:549
 msgid "&Loop Exposures\tCtrl-L"
 msgstr "Zapętl ekspozycje\tCtrl-L"
 
-#: myframe.cpp:548
+#: myframe.cpp:549
 msgid "Begin looping exposures"
 msgstr "Zacznij zapętlać wykonywanie ekspozycji"
 
-#: myframe.cpp:550
+#: myframe.cpp:551
 msgid "&Guide\tCtrl-G"
 msgstr "Guide\tCtrl-G"
 
-#: myframe.cpp:550
+#: myframe.cpp:551
 msgid "Begin guiding"
 msgstr "Rozpocznij guiding"
 
-#: myframe.cpp:552
+#: myframe.cpp:553
 msgid "&Stop\tCtrl-S"
 msgstr "Stop\tCtrl-S"
 
-#: myframe.cpp:552 myframe.cpp:1104
+#: myframe.cpp:553 myframe.cpp:1105
 msgid "Stop looping and guiding"
 msgstr "Zatrzymaj zapętlanie i guiding"
 
-#: myframe.cpp:554
+#: myframe.cpp:555
 msgid "&Advanced Settings\tCtrl-A"
 msgstr "Ustawienia zaawansowane\tCtrl-A"
 
-#: myframe.cpp:555
+#: myframe.cpp:556
 msgid "&Camera Settings"
 msgstr "Ustawienia kamery"
 
-#: myframe.cpp:555 myframe.cpp:1111 planetary_tool.cpp:436
+#: myframe.cpp:556 myframe.cpp:1112 planetary_tool.cpp:458
 msgid "Camera settings"
 msgstr "Ustawienia kamery"
 
-#: myframe.cpp:559
+#: myframe.cpp:560
 msgid "&Manual Guide"
 msgstr "Ręczny guiding"
 
-#: myframe.cpp:559
+#: myframe.cpp:560
 msgid "Manual / test guide dialog"
 msgstr "Ręczne / testowe okno guidingu"
 
-#: myframe.cpp:560
+#: myframe.cpp:561
 msgid "&Auto-select Star\tAlt-S"
 msgstr "&Auto-wybór gwiazy\tAlt-S"
 
-#: myframe.cpp:560
+#: myframe.cpp:561
 msgid "Automatically select star"
 msgstr "Automatyczny wybór gwiazdy"
 
-#: myframe.cpp:561 myframe_events.cpp:1161 myframe_events.cpp:1168
+#: myframe.cpp:562 myframe_events.cpp:1179 myframe_events.cpp:1186
 msgid "Calibration Assistant..."
 msgstr ""
 
-#: myframe.cpp:561
+#: myframe.cpp:562
 msgid "Slew to a preferred calibration position"
 msgstr ""
 
-#: myframe.cpp:562
+#: myframe.cpp:563
 msgid "&Review Calibration Data\tAlt-C"
 msgstr "&Przejrzyj dane kalibracyjne\tAlt-C"
 
-#: myframe.cpp:563
+#: myframe.cpp:564
 msgid "Review calibration data from last successful calibration"
 msgstr "Przejrzyj dane z poprzedniej udanej kalibracji"
 
-#: myframe.cpp:566
+#: myframe.cpp:567
 msgid "Restore Calibration Data..."
 msgstr "Przywróć dane kalibracyjne..."
 
-#: myframe.cpp:567
+#: myframe.cpp:568
 msgid "Restore calibration data from last successful calibration"
 msgstr "Przywróć dane kalibracyjne z poprzedniej udanej kalibracji"
 
-#: myframe.cpp:568
+#: myframe.cpp:569
 msgid "Enter Calibration Data..."
 msgstr "Wprowadź dane kalibracyjne..."
 
-#: myframe.cpp:568
+#: myframe.cpp:569
 msgid "Manually enter the calibration data"
 msgstr "Wprowadź dane kalibracyjne ręcznie"
 
-#: myframe.cpp:569
+#: myframe.cpp:570
 msgid "Flip Calibration Now"
 msgstr "Odwróć dane kalibracyjne"
 
-#: myframe.cpp:569
+#: myframe.cpp:570
 msgid "Flip the calibration data now"
 msgstr "Odwróć dane kalibracyjne"
 
-#: myframe.cpp:570
+#: myframe.cpp:571
 msgid "Clear Calibration Data..."
 msgstr "Wyczyść dane kalibracyjne..."
 
-#: myframe.cpp:570
+#: myframe.cpp:571
 msgid "Clear calibration data currently in use"
 msgstr "Wyczyść aktualnie używane dane kalibracyjne"
 
-#: myframe.cpp:571
+#: myframe.cpp:572
 msgid "Modify Calibration"
 msgstr "Modyfikuj kalibrację"
 
-#: myframe.cpp:574
+#: myframe.cpp:575
 msgid "Adjust &Lock Position"
 msgstr "Dostosuj &blokadę pozycji"
 
-#: myframe.cpp:574
+#: myframe.cpp:575
 msgid "Adjust the lock position"
 msgstr "Dostosuj blokadę pozycji"
 
-#: myframe.cpp:575
+#: myframe.cpp:576
 msgid "&Comet Tracking"
 msgstr "Śledzenie &komety"
 
-#: myframe.cpp:575
+#: myframe.cpp:576
 msgid "Run the Comet Tracking tool"
 msgstr "Uruchom narzędzie śledzenia komety"
 
-#: myframe.cpp:576
+#: myframe.cpp:577
 msgid "&Planetary and Solar Guiding Tool\tCtrl-P"
 msgstr ""
 
-#: myframe.cpp:577
+#: myframe.cpp:578
 msgid "Run the solar/lunar/planetary guiding tool"
 msgstr ""
 
-#: myframe.cpp:578 myframe_events.cpp:1286 starcross_test.cpp:75
+#: myframe.cpp:579 myframe_events.cpp:1304 starcross_test.cpp:75
 msgid "Star-Cross Test"
 msgstr "Test krzyżowy dla gwiazd"
 
-#: myframe.cpp:578
+#: myframe.cpp:579
 msgid "Run a star-cross test for mount diagnostics"
 msgstr "Uruchom test krzyżowy dla gwiazd w celu diagnostyki montażu"
 
-#: myframe.cpp:579
+#: myframe.cpp:580
 msgid "Calibrate meridian flip"
 msgstr "Skalibruj meridian flip"
 
-#: myframe.cpp:580
+#: myframe.cpp:581
 msgid "Automatically determine the correct meridian flip settings"
 msgstr "Automatycznie określ prawidłowe ustawienia meridian flipa"
 
-#: myframe.cpp:581
+#: myframe.cpp:582
 msgid "&Guiding Assistant"
 msgstr "Asystent &guidingu"
 
-#: myframe.cpp:581
+#: myframe.cpp:582
 msgid "Run the Guiding Assistant"
 msgstr "Uruchom asystent guidingu"
 
-#: myframe.cpp:582
+#: myframe.cpp:583
 msgid "&Drift Align"
 msgstr "Ustaw metodą &dryfu"
 
-#: myframe.cpp:583
+#: myframe.cpp:584
 msgid "Align by analyzing star drift near the celestial equator (Accurate)"
 msgstr ""
 
-#: myframe.cpp:584
+#: myframe.cpp:585
 msgid "&Polar Drift Align"
 msgstr "Ustaw metodą dryfu polarnego"
 
-#: myframe.cpp:585
+#: myframe.cpp:586
 msgid "Align by analyzing star drift near the celestial pole (Simple)"
 msgstr ""
 
-#: myframe.cpp:586
+#: myframe.cpp:587
 msgid "&Static Polar Align"
 msgstr "Ustaw metodą dryfu statycznego"
 
-#: myframe.cpp:587
+#: myframe.cpp:588
 msgid "Align by measuring the RA axis offset from the celestial pole (Fast)"
 msgstr ""
 "Wyrównaj, mierząc przesunięcie osi RA od bieguna niebieskiego (szybkie)"
 
-#: myframe.cpp:589
+#: myframe.cpp:590
 msgid "Enable Server"
 msgstr "Włącz serwer"
 
-#: myframe.cpp:589
+#: myframe.cpp:590
 msgid "Enable PHD2 server capability"
 msgstr "Włącz serwer PHD2"
 
-#: myframe.cpp:590 nudge_lock.cpp:163
+#: myframe.cpp:591 nudge_lock.cpp:163
 msgid "Sticky Lock Position"
 msgstr "Stała blokada pozycji"
 
-#: myframe.cpp:591
+#: myframe.cpp:592
 msgid "Keep the same lock position when guiding starts"
 msgstr "Utrzymuj blokadę pozycji, gdy rozpoczyna się guiding"
 
-#: myframe.cpp:594
+#: myframe.cpp:595
 msgid "Display Toolbar"
 msgstr "Wyświetl pasek narzędzi"
 
-#: myframe.cpp:594
+#: myframe.cpp:595
 msgid "Enable / disable tool bar"
 msgstr "Włącz/wyłącz pasek narzędzi"
 
-#: myframe.cpp:595
+#: myframe.cpp:596
 msgid "Display &Graph"
 msgstr "Wyświetl &wykres"
 
-#: myframe.cpp:595
+#: myframe.cpp:596
 msgid "Enable / disable graph"
 msgstr "Włącz/wyłącz wykres"
 
-#: myframe.cpp:596
+#: myframe.cpp:597
 msgid "Display &Stats"
 msgstr "Wyświetl &status"
 
-#: myframe.cpp:596
+#: myframe.cpp:597
 msgid "Enable / disable guide stats"
 msgstr "Włącz/wyłącz status guidingu"
 
-#: myframe.cpp:597
+#: myframe.cpp:598
 msgid "Display &AO Graph"
 msgstr "Wyświetl wykres &AO"
 
-#: myframe.cpp:597
+#: myframe.cpp:598
 msgid "Enable / disable AO graph"
 msgstr "Włącz/wyłącz wykres AO"
 
-#: myframe.cpp:598
+#: myframe.cpp:599
 msgid "Display &Target"
 msgstr "Wyświetl &cel"
 
-#: myframe.cpp:598
+#: myframe.cpp:599
 msgid "Enable / disable target"
 msgstr "Włącz/wyłącz cel"
 
-#: myframe.cpp:599
+#: myframe.cpp:600
 msgid "Display Star &Profile"
 msgstr "Wyświetl &profil gwiazdy"
 
-#: myframe.cpp:599
+#: myframe.cpp:600
 msgid "Enable / disable star profile view"
 msgstr "Włącz/wyłącz widok profilu gwiazdy"
 
-#: myframe.cpp:601
+#: myframe.cpp:602
 msgid "&No Overlay"
 msgstr "&Brak celownika"
 
-#: myframe.cpp:601
+#: myframe.cpp:602
 msgid "No additional crosshairs"
 msgstr "Brak dodatkowych podziałek"
 
-#: myframe.cpp:602
+#: myframe.cpp:603
 msgid "&Bullseye"
 msgstr "Celownik &krzyżowy"
 
-#: myframe.cpp:602
+#: myframe.cpp:603
 msgid "Centered bullseye overlay"
 msgstr "Wycentrowany celownik"
 
-#: myframe.cpp:603
+#: myframe.cpp:604
 msgid "&Fine Grid"
 msgstr "&Gęsta siatka"
 
-#: myframe.cpp:603 myframe.cpp:604
+#: myframe.cpp:604 myframe.cpp:605
 msgid "Grid overlay"
 msgstr "Podziałka prostokątna"
 
-#: myframe.cpp:604
+#: myframe.cpp:605
 msgid "&Coarse Grid"
 msgstr "&Rzadka siatka"
 
-#: myframe.cpp:605
+#: myframe.cpp:606
 msgid "&RA/Dec"
 msgstr "&RA/DEC"
 
-#: myframe.cpp:605
+#: myframe.cpp:606
 msgid "RA and Dec overlay"
 msgstr "Podziałka RA/DEC"
 
-#: myframe.cpp:606
+#: myframe.cpp:607
 msgid "Spectrograph S&lit"
 msgstr "&Szczelina"
 
-#: myframe.cpp:606
+#: myframe.cpp:607
 msgid "Spectrograph slit overlay"
 msgstr "Ustawienia szczeliny"
 
-#: myframe.cpp:608
+#: myframe.cpp:609
 msgid "Slit Position..."
 msgstr "Pozycja szczeliny..."
 
-#: myframe.cpp:610
+#: myframe.cpp:611
 msgid "Restore Window Positions"
 msgstr "Przywróć pozycję okna"
 
-#: myframe.cpp:611
+#: myframe.cpp:612
 msgid "Restore all windows to their default/docked positions"
 msgstr "Przywróć wszystkie okna do domyślnych/przypiętych pozycji"
 
-#: myframe.cpp:614
+#: myframe.cpp:615
 msgid "Dark &Library..."
 msgstr "&Biblioteka Darków..."
 
-#: myframe.cpp:614
+#: myframe.cpp:615
 msgid "Build a dark library for this profile"
 msgstr "Zbuduj bibliotekę darków dla tego profilu"
 
-#: myframe.cpp:615
+#: myframe.cpp:616
 msgid "Bad-pixel &Map..."
 msgstr "&Mapa Błędnych Pikseli..."
 
-#: myframe.cpp:616
+#: myframe.cpp:617
 msgid "Adjust parameters to create or modify the bad-pixel map"
 msgstr ""
 "Dostosuj parametry, aby utworzyć lub zmodyfikować mapę błędnych pikseli"
 
-#: myframe.cpp:617
+#: myframe.cpp:618
 msgid "Import From Profile..."
 msgstr "Importuj z profilu..."
 
-#: myframe.cpp:618
+#: myframe.cpp:619
 msgid "Import existing dark library/bad-pixel map from a different profile"
 msgstr ""
 "Importuj istniejącą bibliotekę darków/mapę błędnych pikseli z innego profilu"
 
-#: myframe.cpp:621
+#: myframe.cpp:622
 msgid "Use &Dark Library"
 msgstr "Użyj biblioteki &darków"
 
-#: myframe.cpp:621
+#: myframe.cpp:622
 msgid "Use the the dark library for this profile"
 msgstr "Użyj biblioteki darków dla tego profilu"
 
-#: myframe.cpp:623
+#: myframe.cpp:624
 msgid "Use &Bad-pixel Map"
 msgstr "Użyj &mapy błędnych pikseli"
 
-#: myframe.cpp:623
+#: myframe.cpp:624
 msgid "Use the bad-pixel map for this profile"
 msgstr "Użyj mapy błędnych pikseli dla tego profilu"
 
-#: myframe.cpp:628
+#: myframe.cpp:629
 msgid "&Save settings"
 msgstr "Zapisz ustawienia"
 
-#: myframe.cpp:628
+#: myframe.cpp:629
 msgid "Save current camera settings"
 msgstr "Zapis aktualne ustawienia kamery"
 
-#: myframe.cpp:629
+#: myframe.cpp:630
 msgid "&Restore settings"
 msgstr "Przywróć ustawienia"
 
-#: myframe.cpp:629
+#: myframe.cpp:630
 msgid "Restore camera settings"
 msgstr "Przywróć ustawienia kamery"
 
-#: myframe.cpp:634
+#: myframe.cpp:635
 msgid "Show &Bookmarks\tb"
 msgstr "Pokaż znaczniki\tb"
 
-#: myframe.cpp:634
+#: myframe.cpp:635
 msgid "Hide or show bookmarks"
 msgstr "Ukryj lub pokaż znaczniki"
 
-#: myframe.cpp:638
+#: myframe.cpp:639
 msgid "Bookmark &Lock Pos\tShift-B"
 msgstr "Blokada pozycji znaczników\tShift-B"
 
-#: myframe.cpp:639
+#: myframe.cpp:640
 msgid "Set a bookmark at the current lock position"
 msgstr "Zablokuj znacznik w obecnej pozycji"
 
-#: myframe.cpp:641
+#: myframe.cpp:642
 msgid "Bookmark &Star Pos"
 msgstr "Znacznik pozycji gwiazdy"
 
-#: myframe.cpp:642
+#: myframe.cpp:643
 msgid "Set a bookmark at the position of the currently selected star"
 msgstr "Ustaw znacznik na aktualnie wybranej gwieździe"
 
-#: myframe.cpp:643
+#: myframe.cpp:644
 msgid "&Delete all\tCtrl-B"
 msgstr "&Usuń wszystko\tCTRL-B"
 
-#: myframe.cpp:643
+#: myframe.cpp:644
 msgid "Remove all bookmarks"
 msgstr "Usuń wszystkie znaczniki"
 
-#: myframe.cpp:646
+#: myframe.cpp:647
 msgid "&About..."
 msgstr "O..."
 
-#: myframe.cpp:647
+#: myframe.cpp:648
 msgid "&Check for updates"
 msgstr "Sprawdź aktualizacje"
 
-#: myframe.cpp:647
+#: myframe.cpp:648
 msgid "Check for PHD2 software updates"
 msgstr "Sprawdź aktualizacje oprogramowania PHD2"
 
-#: myframe.cpp:648
+#: myframe.cpp:649
 msgid "Online Support"
 msgstr "Wsparcie online"
 
-#: myframe.cpp:648
+#: myframe.cpp:649
 msgid "Ask for help in the PHD2 Forum"
 msgstr "Poproś o pomoc na Forum PHD2"
 
-#: myframe.cpp:649
+#: myframe.cpp:650
 msgid "Open Log Folder"
 msgstr "Otwórz folder dzienników"
 
-#: myframe.cpp:649
+#: myframe.cpp:650
 msgid "Open the log folder"
 msgstr "Otwórz folder dzienników"
 
-#: myframe.cpp:650
+#: myframe.cpp:651
 msgid "Upload Log Files..."
 msgstr "Prześlij pliki dziennika..."
 
-#: myframe.cpp:650
+#: myframe.cpp:651
 msgid "Upload log files for review"
 msgstr "Prześlij pliki dziennika do przejrzenia"
 
-#: myframe.cpp:651
+#: myframe.cpp:652
 msgid "&Contents...\tF1"
 msgstr "Zawartość...\tF1"
 
-#: myframe.cpp:651
+#: myframe.cpp:652
 msgid "Full help"
 msgstr "Pełna pomoc"
 
-#: myframe.cpp:652
+#: myframe.cpp:653
 msgid "&Impatient Instructions"
 msgstr "&Instrukcja dla niecierpliwych"
 
-#: myframe.cpp:652
+#: myframe.cpp:653
 msgid "Quick instructions for the impatient"
 msgstr "Skrócona instrukcja dla niecierpliwych"
 
-#: myframe.cpp:655
+#: myframe.cpp:656
 msgid "&File"
 msgstr "Plik"
 
-#: myframe.cpp:656
+#: myframe.cpp:657
 msgid "&Guide"
 msgstr ""
 
-#: myframe.cpp:665
+#: myframe.cpp:666
 msgid "&Tools"
 msgstr "Narzędzia"
 
-#: myframe.cpp:666
+#: myframe.cpp:667
 msgid "&View"
 msgstr "Widok"
 
-#: myframe.cpp:667
+#: myframe.cpp:668
 msgid "&Darks"
 msgstr "&Darki"
 
-#: myframe.cpp:668
+#: myframe.cpp:669
 msgid "&Bookmarks"
 msgstr "Znaczniki"
 
-#: myframe.cpp:669
+#: myframe.cpp:670
 msgid "&Help"
 msgstr "Pomoc"
 
-#: myframe.cpp:709
+#: myframe.cpp:710
 msgid "Custom: 0.999 s"
 msgstr ""
 
-#: myframe.cpp:743 myframe.cpp:980 myframe.cpp:1085
+#: myframe.cpp:744 myframe.cpp:981 myframe.cpp:1086
 #, c-format
 msgid "Custom: %g s"
 msgstr "Niestandardowe: %g s"
 
-#: myframe.cpp:876
+#: myframe.cpp:877
 #, c-format
 msgid "%g s"
 msgstr ""
 
-#: myframe.cpp:879
+#: myframe.cpp:880
 #, c-format
 msgid "%.*f s"
 msgstr ""
 
-#: myframe.cpp:1086
+#: myframe.cpp:1087
 msgid "Edit Custom..."
 msgstr "Edytuj niestandardowe..."
 
-#: myframe.cpp:1090
+#: myframe.cpp:1091
 msgid "Camera exposure duration"
 msgstr "Długość ekspozycji"
 
-#: myframe.cpp:1095
+#: myframe.cpp:1096
 msgid "Screen gamma (brightness)"
 msgstr "Gamma obrazu (jasność)"
 
-#: myframe.cpp:1098
+#: myframe.cpp:1099
 msgid ""
 "Connect to equipment. Shift-click to reconnect the same equipment last "
 "connected."
@@ -6432,57 +6443,57 @@ msgstr ""
 "Połącz ze sprzętem. Kliknij z wciśniętym klawiszem Shift, aby podłączyć "
 "ostatnio używany sprzęt."
 
-#: myframe.cpp:1099
+#: myframe.cpp:1100
 msgid "Begin looping exposures for frame and focus"
 msgstr "Rozpocznij ciągłe ekspozycje dla klatek i ostrzenia"
 
-#: myframe.cpp:1101
+#: myframe.cpp:1102
 msgid "Auto-select Star. Shift-click to de-select star."
 msgstr ""
 "Automatycznie wybierz gwiazdę. Kliknij z wciśniętym klawiszem Shift, aby "
 "usunąć zaznaczenie gwiazdy."
 
-#: myframe.cpp:1103
+#: myframe.cpp:1104
 msgid "Begin guiding (PHD). Shift-click to force calibration."
 msgstr ""
 "Rozpocznij guiding (PHD). Kliknij z wciśniętym klawiszem Shift, aby wymusić "
 "kalibrację."
 
-#: myframe.cpp:1106
+#: myframe.cpp:1107
 msgid "Exposure duration"
 msgstr "Długość ekspozycji"
 
-#: myframe.cpp:1107
+#: myframe.cpp:1108
 msgid "Gamma"
 msgstr "Gamma"
 
-#: myframe.cpp:1108
+#: myframe.cpp:1109
 msgid "Lost-star sound"
 msgstr ""
 
-#: myframe.cpp:1108 myframe.cpp:3266
+#: myframe.cpp:1109 myframe.cpp:3276
 msgid "Mute lost-star alarm"
 msgstr ""
 
-#: myframe.cpp:1112 myframe.cpp:1113
+#: myframe.cpp:1113 myframe.cpp:1114
 msgid "Planetary and Solar Guiding Tool"
 msgstr ""
 
-#: myframe.cpp:1179
+#: myframe.cpp:1180
 #, c-format
 msgid "Could not find help file %s"
 msgstr "Nie odnaleziono pliku %s"
 
-#: myframe.cpp:1395 myframe_events.cpp:651 myframe_events.cpp:690
-#: myframe_events.cpp:695
+#: myframe.cpp:1396 myframe_events.cpp:654 myframe_events.cpp:693
+#: myframe_events.cpp:698
 msgid "Mount stopped tracking - guiding will stop if tracking does not resume."
 msgstr ""
 
-#: myframe.cpp:1401
+#: myframe.cpp:1402
 msgid "Trouble-shooting and Analysis"
 msgstr "Rozwiązywanie problemów i analiza"
 
-#: myframe.cpp:1454
+#: myframe.cpp:1455
 msgid ""
 "Don't show\n"
 " again"
@@ -6490,23 +6501,23 @@ msgstr ""
 "Nie pokazuj\n"
 "  więcej"
 
-#: myframe.cpp:2024 myframe.cpp:2301
+#: myframe.cpp:2025 myframe.cpp:2310
 msgid "Looping"
 msgstr "Zapętlanie"
 
-#: myframe.cpp:2154
+#: myframe.cpp:2163
 msgid "Capturing single exposure"
 msgstr "Przechwytywanie pojedynczej ekspozycji"
 
-#: myframe.cpp:2224
+#: myframe.cpp:2233
 msgid "Waiting for devices..."
 msgstr "Oczekiwanie na urządzenia..."
 
-#: myframe.cpp:2270
+#: myframe.cpp:2279
 msgid "Resumed"
 msgstr "Wznowiono"
 
-#: myframe.cpp:2319
+#: myframe.cpp:2328
 msgid ""
 "Cannot guide while refining a Bad-pixel Map. Please close the Refine Bad-"
 "pixel Map window."
@@ -6514,35 +6525,35 @@ msgstr ""
 "Guiding nie jest możliwy podczas poprawiania mapy błędnych pikseli. Proszę "
 "zamknąć okno Popraw mapę błędnych pikseli."
 
-#: myframe.cpp:2330 myframe.cpp:2336
+#: myframe.cpp:2339 myframe.cpp:2345
 #, c-format
 msgid "Invalid calibration data: %s. Please clear calibration and recalibrate."
 msgstr ""
 
-#: myframe.cpp:2462
+#: myframe.cpp:2471
 #, c-format
 msgid "Dither by %.2f,%.2f"
 msgstr "Dithering przez %.2f,%.2f"
 
-#: myframe.cpp:2510
+#: myframe.cpp:2519
 msgid "Are you sure you want to exit while capturing is active?"
 msgstr "Czy jesteś pewien, że chcesz wyjść podczas przechwytywania?"
 
-#: myframe.cpp:2511
+#: myframe.cpp:2520
 msgid "Confirm Exit"
 msgstr "Potwierdź wyjście"
 
-#: myframe.cpp:2839
+#: myframe.cpp:2849
 #, c-format
 msgid "FITS file is not of an image: %s"
 msgstr "Plik FITS nie zawiera obrazu: %s"
 
-#: myframe.cpp:2847 usImage.cpp:460
+#: myframe.cpp:2857 usImage.cpp:460
 #, c-format
 msgid "Unsupported type or read error loading FITS file %s"
 msgstr "Nieobsługiwany typ lub błąd podczas odczytu pliku FITS %s"
 
-#: myframe.cpp:2857
+#: myframe.cpp:2867
 msgid ""
 "Existing dark library has frames with incompatible formats - please rebuild "
 "the dark library from scratch."
@@ -6550,82 +6561,82 @@ msgstr ""
 "Istniejąca biblioteka darków zawiera klatki z niekompatybilnymi formatami - "
 "przebuduj bibliotekę darków."
 
-#: myframe.cpp:2869
+#: myframe.cpp:2879
 #, c-format
 msgid "Memory allocation error reading FITS file %s"
 msgstr "Błąd alokacji pamięci podczas odczytu pliku FITS %s"
 
-#: myframe.cpp:2876
+#: myframe.cpp:2886
 #, c-format
 msgid "Error reading data from %s"
 msgstr "Błąd odczytu danych z %s"
 
-#: myframe.cpp:2928 usImage.cpp:515
+#: myframe.cpp:2938 usImage.cpp:515
 #, c-format
 msgid "Error opening FITS file %s"
 msgstr "Błąd podczas otwierania pliku FITS %s"
 
-#: myframe.cpp:2994
+#: myframe.cpp:3004
 msgid ""
 "Dark library does not match the camera in this profile. Check that you are "
 "connected to the camera you want to use for guiding."
 msgstr ""
 
-#: myframe.cpp:3047
+#: myframe.cpp:3057
 msgid ""
 "Dark library and bad-pixel maps don't match the current camera. Check that "
 "you are connected to the camera you want to use for guiding."
 msgstr ""
 
-#: myframe.cpp:3085
+#: myframe.cpp:3095
 msgid "You must connect a camera before loading dark frames"
 msgstr "Musisz połączyć się z kamerą przed wczytaniem klatki dark"
 
-#: myframe.cpp:3092
+#: myframe.cpp:3102
 msgid "Darks not loaded"
 msgstr "Darki nie zostały wczytane"
 
-#: myframe.cpp:3099
+#: myframe.cpp:3109
 msgid "Darks loaded"
 msgstr "Darki zostały wczytane"
 
-#: myframe.cpp:3112
+#: myframe.cpp:3122
 #, c-format
 msgid "Error saving darks FITS file %s"
 msgstr "Błąd podczas zapisywania pliku FITS z darkami %s"
 
-#: myframe.cpp:3266
+#: myframe.cpp:3276
 msgid "Unmute lost-star alarm"
 msgstr ""
 
-#: myframe.cpp:3326
+#: myframe.cpp:3336
 msgid ""
 "Binning or camera pixel size changed unexpectedly. You should use separate "
 "profiles for different image scales."
 msgstr ""
 
-#: myframe.cpp:3336
+#: myframe.cpp:3346
 msgid "Global Settings"
 msgstr "Ustawienia globalne"
 
-#: myframe.cpp:3384
+#: myframe.cpp:3394
 #, c-format
 msgid "Enter a focal length in millimeters, between %.f and %.f"
 msgstr ""
 
-#: myframe.cpp:3434 myframe.cpp:3519
+#: myframe.cpp:3444 myframe.cpp:3529
 msgid "System default"
 msgstr "Domyślny systemowy"
 
-#: myframe.cpp:3446
+#: myframe.cpp:3456
 msgid "Language-Name"
 msgstr "Polski"
 
-#: myframe.cpp:3487
+#: myframe.cpp:3497
 msgid "Reset Configuration"
 msgstr "Resetuj konfigurację"
 
-#: myframe.cpp:3489
+#: myframe.cpp:3499
 msgid ""
 "Reset all configuration and program settings to fresh install status. This "
 "will require restarting PHD2"
@@ -6633,11 +6644,11 @@ msgstr ""
 "Zresetuj wszystkie ustawienia konfiguracji i programu do stanu nowej "
 "instalacji. Będzie to wymagało ponownego uruchomienia PHD2"
 
-#: myframe.cpp:3490
+#: myframe.cpp:3500
 msgid "Reset \"Don't Show Again\" messages"
 msgstr "Resetuj komunikaty \"Nie pokazuj ponownie\""
 
-#: myframe.cpp:3492
+#: myframe.cpp:3502
 msgid ""
 "Restore any messages that were hidden when you checked \"Don't show this "
 "again\"."
@@ -6645,27 +6656,27 @@ msgstr ""
 "Przywróć wszystkie komunikaty, które były ukryte po zaznaczeniu opcji \"Nie "
 "pokazuj tego ponownie\"."
 
-#: myframe.cpp:3494
+#: myframe.cpp:3504
 msgid "2x2 mean"
 msgstr "Średnia 2x2"
 
-#: myframe.cpp:3494
+#: myframe.cpp:3504
 msgid "3x3 median"
 msgstr "Mediana 3x3"
 
-#: myframe.cpp:3500
+#: myframe.cpp:3510
 msgid "Noise Reduction"
 msgstr "Redukcja szumu"
 
-#: myframe.cpp:3501
+#: myframe.cpp:3511
 msgid "Technique to reduce noise in images"
 msgstr "Techniki redukcji szumu obrazu"
 
-#: myframe.cpp:3507 planetary_tool.cpp:468
+#: myframe.cpp:3517 planetary_tool.cpp:490
 msgid "Time Lapse (ms)"
 msgstr "Time Lapse (ms)"
 
-#: myframe.cpp:3508
+#: myframe.cpp:3518
 msgid ""
 "How long should PHD wait between guide frames? Default = 0ms, useful when "
 "using very short exposures (e.g., using a video camera) but wanting to send "
@@ -6675,11 +6686,11 @@ msgstr ""
 "podczas korzystania z bardzo krótkich ekspozycji (np. podczas korzystania z "
 "kamer wideo), gdy nie potrzeba bardzo częstych akcji guidera"
 
-#: myframe.cpp:3516
+#: myframe.cpp:3526
 msgid "Focal length (mm)"
 msgstr "Ogniskowa (mm)"
 
-#: myframe.cpp:3517
+#: myframe.cpp:3527
 msgid ""
 "Guider telescope focal length, used with the camera pixel size to display "
 "guiding error in arc-sec."
@@ -6687,78 +6698,78 @@ msgstr ""
 "Ogniskowa guidera. Używana z rozmiarem piksela kamery w celu pokazania "
 "błędów prowadzenia w sekundach łuku."
 
-#: myframe.cpp:3522
+#: myframe.cpp:3532
 msgid "Language"
 msgstr "Język"
 
-#: myframe.cpp:3523
+#: myframe.cpp:3533
 #, c-format
 msgid "%s Language. You'll have to restart PHD to take effect."
 msgstr "Język %s. Musisz zrestartować program, aby zastosować zmiany."
 
-#: myframe.cpp:3528 phdupdate.cpp:960 phdupdate.cpp:966
+#: myframe.cpp:3538 phdupdate.cpp:960 phdupdate.cpp:966
 msgid "Software Update"
 msgstr "Aktualizacja"
 
-#: myframe.cpp:3529
+#: myframe.cpp:3539
 msgid "Automatically check for updates"
 msgstr "Automatycznie sprawdzaj dostępność aktualizacji"
 
-#: myframe.cpp:3530
+#: myframe.cpp:3540
 msgid "Check for software updates when PHD2 starts (recommended)"
 msgstr "Sprawdź aktualizacje oprogramowania po uruchomieniu PHD2 (zalecane)"
 
-#: myframe.cpp:3532
+#: myframe.cpp:3542
 msgid "Only check for major releases"
 msgstr "Sprawdzaj tylko wersje główne"
 
-#: myframe.cpp:3533
+#: myframe.cpp:3543
 msgid "Ignore minor (development) releases when checking for updates"
 msgstr "Ignoruj drobne (rozwojowe) wydania podczas sprawdzania aktualizacji"
 
-#: myframe.cpp:3540
+#: myframe.cpp:3550
 msgid "Log File Location"
 msgstr "Lokalizacja plików dziennika"
 
-#: myframe.cpp:3543
+#: myframe.cpp:3553
 msgid ""
 "Folder for guide and debug logs; empty string to restore the default location"
 msgstr ""
 "Folder na dzienniki guidingu i debugowania; zostaw to pole puste, aby "
 "przywrócić domyślną lokalizację"
 
-#: myframe.cpp:3544
+#: myframe.cpp:3554
 msgid "Browse..."
 msgstr "Przeglądaj..."
 
-#: myframe.cpp:3557
+#: myframe.cpp:3567
 msgid "Enable diagnostic image logging"
 msgstr "Włącz rejestrowanie obrazów diagnostycznych"
 
-#: myframe.cpp:3558
+#: myframe.cpp:3568
 msgid "Save guider images based on options below"
 msgstr "Zapisz obrazy guidera na podstawie poniższych opcji"
 
-#: myframe.cpp:3561
+#: myframe.cpp:3571
 msgid "Save Guider Images"
 msgstr "Zapisuj obrazy guidera"
 
-#: myframe.cpp:3564
+#: myframe.cpp:3574
 msgid "For all lost-star frames"
 msgstr "Dla wszystkich klatek z utraconą gwiazdą"
 
-#: myframe.cpp:3565
+#: myframe.cpp:3575
 msgid "Save guider image whenever a lost-star event occurs"
 msgstr ""
 "Zapisz obraz guidera za każdym razem, gdy nastąpi wydarzenie utracenia "
 "gwiazdy"
 
-#: myframe.cpp:3567
+#: myframe.cpp:3577
 msgid "For all Auto-select Star frames"
 msgstr ""
 "Dla wszystkich klatek z włączoną opcją automatycznego wykrywania gwiazdy"
 
-#: myframe.cpp:3568
+#: myframe.cpp:3578
 msgid ""
 "Save guider image when a star auto-selection is made. Note: the image is "
 "always saved when star auto-selection fails, regardless of this setting."
@@ -6767,11 +6778,11 @@ msgstr ""
 "obraz jest zawsze zapisywany w przypadku niepowodzenia automatycznego wyboru "
 "gwiazdy, niezależnie od tego ustawienia."
 
-#: myframe.cpp:3572
+#: myframe.cpp:3582
 msgid "When relative error exceeds"
 msgstr "Gdy błąd względny przekracza"
 
-#: myframe.cpp:3574
+#: myframe.cpp:3584
 msgid ""
 "Save guider images when the error for the current frame exceeds the average "
 "error by this factor. For example, if the average (RMS) error is 0.5 pixels, "
@@ -6781,7 +6792,7 @@ msgstr ""
 "ten współczynnik. Na przykład, jeśli średni błąd (RMS) wynosi 0,5 piksela, a "
 "błąd bieżącej klatki wynosi 1,5 piksela, błąd względny wynosi 3"
 
-#: myframe.cpp:3580
+#: myframe.cpp:3590
 msgid ""
 "Relative error threshold. Relative error is the ratio between the current "
 "frame's error and the average error"
@@ -6789,11 +6800,11 @@ msgstr ""
 "Względny próg błędu. Względny błąd to stosunek błędu bieżącej ramki do "
 "średniego błędu"
 
-#: myframe.cpp:3585
+#: myframe.cpp:3595
 msgid "When absolute error exceeds (pixels)"
 msgstr "Gdy błąd bezwzględny przekracza (piksele)"
 
-#: myframe.cpp:3587
+#: myframe.cpp:3597
 msgid ""
 "Save guider images when the distance between the guide star and the lock "
 "position exceeds this many pixels"
@@ -6801,87 +6812,87 @@ msgstr ""
 "Zapisz obrazy guidera, gdy odległość między gwiazdą a pozycją blokady "
 "przekracza tę liczbę pikseli"
 
-#: myframe.cpp:3591
+#: myframe.cpp:3601
 msgid "Absolute error threshold in pixels"
 msgstr "Bezwzględny próg błędu w pikselach"
 
-#: myframe.cpp:3596
+#: myframe.cpp:3606
 msgid "Until this count is reached"
 msgstr "Dopóki ta liczba nie zostanie osiągnięta"
 
-#: myframe.cpp:3597
+#: myframe.cpp:3607
 msgid ""
 "Save each guider image until the specified number of images have been saved"
 msgstr ""
 "Zapisz każdy obraz guidera do momentu zapisania określonej liczby obrazów"
 
-#: myframe.cpp:3600
+#: myframe.cpp:3610
 msgid "Number of images to save"
 msgstr "Liczba obrazów do zapisania"
 
-#: myframe.cpp:3615
+#: myframe.cpp:3625
 msgid "Dither Settings"
 msgstr "Ustawienia ditheringu"
 
-#: myframe.cpp:3616
+#: myframe.cpp:3626
 msgid "Random"
 msgstr "Losowy"
 
-#: myframe.cpp:3617
+#: myframe.cpp:3627
 msgid ""
 "Each dither command moves the lock position a random distance on each axis"
 msgstr ""
 "Każde polecenie ditheringu przesuwa pozycję blokady o losową odległość na "
 "każdej osi"
 
-#: myframe.cpp:3618
+#: myframe.cpp:3628
 msgid "Spiral"
 msgstr "Spirala"
 
-#: myframe.cpp:3619
+#: myframe.cpp:3629
 msgid "Each dither command moves the lock position along a spiral path"
 msgstr ""
 "Każde polecenie ditheringu przesuwa pozycję blokady wzdłuż ścieżki spiralnej"
 
-#: myframe.cpp:3620
+#: myframe.cpp:3630
 msgid "Random Spiral"
 msgstr ""
 
-#: myframe.cpp:3621
+#: myframe.cpp:3631
 msgid "Each dither command adds a spiral step and half of a random step"
 msgstr ""
 
-#: myframe.cpp:3629
+#: myframe.cpp:3639
 msgid "RA only"
 msgstr "Tylko RA"
 
-#: myframe.cpp:3630
+#: myframe.cpp:3640
 msgid "Constrain dither to RA only"
 msgstr "Ogranicz dithering tylko do osi RA"
 
-#: myframe.cpp:3636
+#: myframe.cpp:3646
 msgid "Scaling for dither commands. Default = 1.0 (0.1-100.0)"
 msgstr ""
 
-#: myframe.cpp:3640 testguide.cpp:126
+#: myframe.cpp:3650 testguide.cpp:126
 msgid "Scale"
 msgstr "Skala"
 
-#: myframe.cpp:3648
+#: myframe.cpp:3658
 msgid "Show graph time cursor"
 msgstr ""
 
-#: myframe.cpp:3650
+#: myframe.cpp:3660
 msgid ""
 "Show a vertical cursor line in the guiding graph with the timestamp and "
 "error values for the cursor position"
 msgstr ""
 
-#: myframe.cpp:3653 profile_wizard.cpp:396
+#: myframe.cpp:3663 profile_wizard.cpp:396
 msgid "Auto restore calibration"
 msgstr "Auto przywracanie kalibracji"
 
-#: myframe.cpp:3656
+#: myframe.cpp:3666
 msgid ""
 "For this equipment profile, automatically restore data from last successful "
 "calibration after gear is connected."
@@ -6889,65 +6900,65 @@ msgstr ""
 "W przypadku tego profilu sprzętu automatycznie przywracaj dane z ostatniej "
 "udanej kalibracji po podłączeniu sprzętu."
 
-#: myframe.cpp:3673 scope.cpp:2815
+#: myframe.cpp:3683 scope.cpp:2840
 msgid "Min"
 msgstr "Min"
 
-#: myframe.cpp:3673
+#: myframe.cpp:3683
 msgid "Auto exposure minimum duration"
 msgstr "Minimalna długość automatycznej ekspozycji"
 
-#: myframe.cpp:3674 scope.cpp:2818
+#: myframe.cpp:3684 scope.cpp:2843
 msgid "Max"
 msgstr "Max"
 
-#: myframe.cpp:3674
+#: myframe.cpp:3684
 msgid "Auto exposure maximum duration"
 msgstr "Maksymalna długość automatycznej ekspozycji"
 
-#: myframe.cpp:3676
+#: myframe.cpp:3686
 msgid "Target SNR"
 msgstr "SNR gwiazdy"
 
-#: myframe.cpp:3676
+#: myframe.cpp:3686
 msgid "Auto exposure target SNR value"
 msgstr "Dobierz czas ekspozycji, aby osiągnąć odpowiedni SNR gwiazdy"
 
-#: myframe.cpp:3678
+#: myframe.cpp:3688
 msgid "Auto Exposure"
 msgstr "Auto ekspozycja"
 
-#: myframe.cpp:3686
+#: myframe.cpp:3696
 msgid "Use Variable Exposure Delays"
 msgstr ""
 
-#: myframe.cpp:3688
+#: myframe.cpp:3698
 msgid ""
 "Use \"short\" delay for calibration, looping, dithering, GA, \"long\" delay "
 "for normal guiding"
 msgstr ""
 
-#: myframe.cpp:3695
+#: myframe.cpp:3705
 msgid "Short delay (sec)"
 msgstr ""
 
-#: myframe.cpp:3696
+#: myframe.cpp:3706
 msgid "Short delay for calibration, looping, dithering, GA"
 msgstr ""
 
-#: myframe.cpp:3697
+#: myframe.cpp:3707
 msgid "Long delay (sec)"
 msgstr ""
 
-#: myframe.cpp:3698
+#: myframe.cpp:3708
 msgid "Long delay for normal guiding"
 msgstr ""
 
-#: myframe.cpp:3700
+#: myframe.cpp:3710
 msgid "Variable Exposure Delay (High-precision encoder mounts)"
 msgstr ""
 
-#: myframe.cpp:3795
+#: myframe.cpp:3805
 msgid ""
 "This will reset all PHD2 configuration values and restart the program.  Are "
 "you sure?"
@@ -6955,15 +6966,15 @@ msgstr ""
 "Spowoduje to zresetowanie wszystkich wartości konfiguracyjnych PHD2 i "
 "ponowne uruchomienie programu. Jesteś pewny?"
 
-#: myframe.cpp:3796
+#: myframe.cpp:3806
 msgid "Confirmation"
 msgstr "Potwierdzenie"
 
-#: myframe.cpp:3831
+#: myframe.cpp:3841
 msgid "Restart PHD2"
 msgstr "Zrestartuj PHD2"
 
-#: myframe.cpp:3832
+#: myframe.cpp:3842
 msgid ""
 "You must restart PHD2 for the language change to take effect.\n"
 "Would you like to restart PHD2 now?"
@@ -7070,12 +7081,12 @@ msgstr "Obraz nie może zostać zapisany jako %s"
 msgid "%s saved"
 msgstr "Plik %s został zapisany"
 
-#: myframe_events.cpp:384 myframe_events.cpp:774 myframe_events.cpp:905
+#: myframe_events.cpp:384 myframe_events.cpp:792 myframe_events.cpp:923
 msgid "Please connect to a camera first"
 msgstr "Najpierw połącz się z kamerą"
 
-#: myframe_events.cpp:384 myframe_events.cpp:774 myframe_events.cpp:781
-#: myframe_events.cpp:905 myframe_events.cpp:912 myframe_events.cpp:944
+#: myframe_events.cpp:384 myframe_events.cpp:792 myframe_events.cpp:799
+#: myframe_events.cpp:923 myframe_events.cpp:930 myframe_events.cpp:962
 #: Refine_DefMap.cpp:307
 msgid "Info"
 msgstr "Informacja"
@@ -7094,15 +7105,15 @@ msgstr ""
 "kamery, który może mieć inny rozmiar od zwyczajnej klatki podczas guidingu "
 "dla tej kamery."
 
-#: myframe_events.cpp:668
+#: myframe_events.cpp:671
 msgid "Guiding stopped: the mount is parked."
 msgstr ""
 
-#: myframe_events.cpp:696 scope.cpp:727
+#: myframe_events.cpp:699 scope.cpp:727
 msgid "Guiding stopped: the mount is not tracking."
 msgstr ""
 
-#: myframe_events.cpp:710
+#: myframe_events.cpp:713
 #, c-format
 msgid ""
 "The AO exceeded its travel limit stepping from (%d, %d) to (%d, %d) and "
@@ -7113,7 +7124,7 @@ msgstr ""
 "kontynuować kalibracji. Spróbuj zmniejszyć ustawienie limitu ruchu AO do %d "
 "lub mniej i spróbuj ponownie."
 
-#: myframe_events.cpp:719
+#: myframe_events.cpp:722
 #, c-format
 msgid ""
 "The AO exceeded its travel limit stepping from (%d, %d) to (%d, %d) and has "
@@ -7123,59 +7134,59 @@ msgstr ""
 "wyśrodkowana. Spróbuj zmniejszyć ustawienie limitu ruchu AO do %d lub mniej "
 "i spróbuj ponownie."
 
-#: myframe_events.cpp:781 myframe_events.cpp:944
+#: myframe_events.cpp:799 myframe_events.cpp:962
 msgid " does not support the Dark Library feature"
 msgstr ""
 
-#: myframe_events.cpp:797
+#: myframe_events.cpp:815
 msgid "You must connect a camera before loading a dark library"
 msgstr "Musisz się połączyć z kamerą przed załadowaniem biblioteki darków"
 
-#: myframe_events.cpp:805
+#: myframe_events.cpp:823
 msgid "LoadDarkHandler: "
 msgstr ""
 
-#: myframe_events.cpp:805
+#: myframe_events.cpp:823
 msgid " does not support the Dark Library feature\n"
 msgstr ""
 
-#: myframe_events.cpp:834
+#: myframe_events.cpp:852
 msgid "Dark library unloaded"
 msgstr "Biblioteka darków została deaktywowana"
 
-#: myframe_events.cpp:850
+#: myframe_events.cpp:868
 msgid "You must connect a camera before loading a bad-pixel map"
 msgstr "Musisz się połączyć z kamerą przed załadowaniem mapy błędnych pikseli"
 
-#: myframe_events.cpp:858
+#: myframe_events.cpp:876
 msgid "LoadDefectMapHandler: "
 msgstr ""
 
-#: myframe_events.cpp:858
+#: myframe_events.cpp:876
 msgid " does not support the Defect Map feature\n"
 msgstr ""
 
-#: myframe_events.cpp:875
+#: myframe_events.cpp:893
 msgid "Defect map loaded"
 msgstr "Mapa defektów wczytana"
 
-#: myframe_events.cpp:879
+#: myframe_events.cpp:897
 msgid "Defect map not loaded"
 msgstr "Mapa defektów nie została wczytana"
 
-#: myframe_events.cpp:891
+#: myframe_events.cpp:909
 msgid "Bad-pixel map unloaded"
 msgstr "Mapa błędnych pikseli została deaktywowana"
 
-#: myframe_events.cpp:912 Refine_DefMap.cpp:307
+#: myframe_events.cpp:930 Refine_DefMap.cpp:307
 msgid " does not support the Bad Pixel Map feature"
 msgstr ""
 
-#: myframe_events.cpp:1055
+#: myframe_events.cpp:1073
 msgid "Guider"
 msgstr ""
 
-#: myframe_events.cpp:1142
+#: myframe_events.cpp:1160
 msgid ""
 "For best results, use a Dark Library or a Bad-pixel Map while guiding. This "
 "will help prevent PHD from locking on to a hot pixel. Use the Darks menu to "
@@ -7185,51 +7196,51 @@ msgstr ""
 "podczas guidingu. Pomoże to przed śledzeniem przez PHD hot pikseli. Użyj "
 "menu 'Dark' w celu zbudowania biblioteki darków lub mapy błędnych pikseli."
 
-#: myframe_events.cpp:1159
+#: myframe_events.cpp:1177
 msgid ""
 "Scope isn't pointing in recommended sky area for calibration - run the "
 "Calibration Assistant to improve results."
 msgstr ""
 
-#: myframe_events.cpp:1161 myframe_events.cpp:1168
+#: myframe_events.cpp:1179 myframe_events.cpp:1186
 msgid "Calibrate here"
 msgstr ""
 
-#: myframe_events.cpp:1164
+#: myframe_events.cpp:1182
 msgid ""
 "With the scope pointing this close to the pole, calibration can be degraded "
 "and may "
 msgstr ""
 
-#: myframe_events.cpp:1165
+#: myframe_events.cpp:1183
 msgid ""
 "fail altogether.  Run the Calibration Assistant and follow the instructions "
 "to eliminate these risks, "
 msgstr ""
 
-#: myframe_events.cpp:1167
+#: myframe_events.cpp:1185
 msgid ""
 "including slewing the scope as close as practical to the recommended "
 "position."
 msgstr ""
 
-#: myframe_events.cpp:1215
+#: myframe_events.cpp:1233
 msgid "Are you sure you want to force recalibration?"
 msgstr ""
 
-#: myframe_events.cpp:1216
+#: myframe_events.cpp:1234
 msgid "Force Recalibration"
 msgstr "Wymuś kalibrację"
 
-#: myframe_events.cpp:1269 testguide.cpp:158
+#: myframe_events.cpp:1287 testguide.cpp:158
 msgid "Manual Guide"
 msgstr "Ręczny guiding"
 
-#: myframe_events.cpp:1302 pierflip_tool.cpp:78
+#: myframe_events.cpp:1320 pierflip_tool.cpp:78
 msgid "Meridian Flip Calibration Tool"
 msgstr "Narzędzie kalibracji meridian flipa"
 
-#: myframe_events.cpp:1361
+#: myframe_events.cpp:1379
 msgid ""
 "With your current setting for Dec guide mode, this version of PHD2 will "
 "dither in Declination. To restore the old behavior you can set the RA-only "
@@ -7240,11 +7251,11 @@ msgstr ""
 "ustawić opcję RA-only w ustawieniach ditheringu w oknie dialogowym "
 "Zaawansowane."
 
-#: myframe_events.cpp:1364
+#: myframe_events.cpp:1382
 msgid "Set RA-only now"
 msgstr "Ustaw \"tylko dla RA\" teraz"
 
-#: myframe_events.cpp:1384
+#: myframe_events.cpp:1402
 msgid ""
 "It looks like this is a first-time connection to your camera and mount. The "
 "Setup Wizard can help\n"
@@ -7257,15 +7268,15 @@ msgstr ""
 "a także ustali wyjściowe parametry guidingu dla nowej konfiguracji. \n"
 "Czy chcesz użyć kreatora?"
 
-#: myframe_events.cpp:1387 profile_wizard.cpp:1635
+#: myframe_events.cpp:1405 profile_wizard.cpp:1635
 msgid "Yes"
 msgstr "Tak"
 
-#: myframe_events.cpp:1387 profile_wizard.cpp:1637
+#: myframe_events.cpp:1405 profile_wizard.cpp:1637
 msgid "No"
 msgstr "Nie"
 
-#: myframe_events.cpp:1387
+#: myframe_events.cpp:1405
 msgid "Setup Wizard Recommendation"
 msgstr "Rekomendowane ustawienia"
 
@@ -7659,71 +7670,71 @@ msgstr ""
 "guidowaniem w deklinacji. Jeśli Twój montaż może guidować w deklinacji, "
 "ustaw tryb guidowania w DEC na Auto i spróbuj ponownie."
 
-#: planetary.cpp:253
+#: planetary.cpp:255
 msgid "Solar/planetary guiding mode: enabled\n"
 msgstr ""
 
-#: planetary.cpp:267
+#: planetary.cpp:269
 msgid "Solar/planetary guiding mode: disabled\n"
 msgstr ""
 
-#: planetary.cpp:337
+#: planetary.cpp:339
 msgid "SHARPNESS: "
 msgstr ""
 
-#: planetary.cpp:339
+#: planetary.cpp:341
 msgid "RADIUS: "
-msgstr ""
-
-#: planetary.cpp:562
-#, c-format
-msgid "Object at (%.1f, %.1f)"
 msgstr ""
 
 #: planetary.cpp:564
 #, c-format
+msgid "Object at (%.1f, %.1f)"
+msgstr ""
+
+#: planetary.cpp:566
+#, c-format
 msgid "Object at (%.1f, %.1f) radius=%d"
 msgstr ""
 
-#: planetary.cpp:1002
+#: planetary.cpp:1004
 msgid "RefineDiskCenter: failed to start a thread\n"
 msgstr ""
 
-#: planetary.cpp:1314
+#: planetary.cpp:1316
 msgid ""
 "Too many contour points detected. Please apply pixel binning, enable ROI, or "
 "increase the Edge Detection Threshold."
 msgstr ""
 
-#: planetary.cpp:1452
+#: planetary.cpp:1454
 msgid "\\"
 msgstr ""
 
-#: planetary.cpp:1453
+#: planetary.cpp:1455
 msgid "PHD2"
 msgstr ""
 
-#: planetary.cpp:1482 planetary_tool.cpp:1075 scope.cpp:367
+#: planetary.cpp:1484 planetary_tool.cpp:1100 scope.cpp:367
 msgid "INDI Mount"
 msgstr "Montaż INDI"
 
-#: planetary.cpp:1715
+#: planetary.cpp:1913
 msgid "Object not found"
 msgstr ""
 
-#: planetary.cpp:1762
+#: planetary.cpp:1960
 msgid ""
 "ERROR: camera frame size exceeds maximum limit. Please apply binning to "
 "reduce the frame size."
 msgstr ""
 
-#: planetary.cpp:1852
+#: planetary.cpp:2050
 msgid ""
 "ERROR: exception occurred during image processing: change detection "
 "parameters"
 msgstr ""
 
-#: planetary.cpp:1858
+#: planetary.cpp:2056
 msgid "ERROR: unknown exception occurred in solar system object detection"
 msgstr ""
 
@@ -7745,83 +7756,83 @@ msgstr ""
 msgid "Planetary and solar guiding | paused"
 msgstr ""
 
-#: planetary_tool.cpp:276
+#: planetary_tool.cpp:298
 msgid "Enable planetary and solar guiding"
 msgstr ""
 
-#: planetary_tool.cpp:277
+#: planetary_tool.cpp:299
 msgid "Toggle between star and solar/lunar/planetary guiding modes"
 msgstr ""
 
-#: planetary_tool.cpp:281
+#: planetary_tool.cpp:303
 msgid "Enable noise suppression filter (experimental)"
 msgstr ""
 
-#: planetary_tool.cpp:282
+#: planetary_tool.cpp:304
 msgid ""
 "Enable noise filtering only for extremely noisy images. Use this option "
 "cautiously, as it's recommended only when absolutely necessary."
 msgstr ""
 
-#: planetary_tool.cpp:286
+#: planetary_tool.cpp:308
 msgid ""
 "For initial guess of possible radius range connect the gear and set correct "
 "focal length."
 msgstr ""
 
-#: planetary_tool.cpp:295
+#: planetary_tool.cpp:317
 #, c-format
 msgid ""
 "Hint: for solar/lunar detection (pixel size=%.2f, binning=x%d, FL=%d mm) set "
 "the radius to approximately %.0f-%.0f."
 msgstr ""
 
-#: planetary_tool.cpp:303
+#: planetary_tool.cpp:325
 msgid "Min radius:"
 msgstr ""
 
-#: planetary_tool.cpp:307
+#: planetary_tool.cpp:329
 msgid ""
 "Minimum planet radius (in pixels). Set this a few pixels lower than the "
 "actual planet radius. "
 msgstr ""
 
-#: planetary_tool.cpp:309
+#: planetary_tool.cpp:331
 msgid "Max radius:"
 msgstr ""
 
-#: planetary_tool.cpp:313
+#: planetary_tool.cpp:335
 msgid ""
 "Maximum planet radius (in pixels). Set this a few pixels higher than the "
 "actual planet radius. "
 msgstr ""
 
-#: planetary_tool.cpp:326
+#: planetary_tool.cpp:348
 msgid "Edge Detection Threshold:"
 msgstr ""
 
-#: planetary_tool.cpp:329
+#: planetary_tool.cpp:351
 msgid ""
 "Higher values reduce sensitivity to weaker edges, resulting in cleaner "
 "contour. This is displayed in red when the display of internal contour edges "
 "is enabled."
 msgstr ""
 
-#: planetary_tool.cpp:333
+#: planetary_tool.cpp:355
 msgid "Enable ROI"
 msgstr ""
 
-#: planetary_tool.cpp:335
+#: planetary_tool.cpp:357
 msgid ""
 "Enable automatically selected Region Of Interest (ROI) for improved "
 "processing speed and reduced CPU usage."
 msgstr ""
 
-#: planetary_tool.cpp:338
+#: planetary_tool.cpp:360
 msgid "Display internal edges"
 msgstr ""
 
-#: planetary_tool.cpp:339
+#: planetary_tool.cpp:361
 msgid ""
 "Toggle the visibility of internally detected edges and tune detection "
 "parameters to maintain a manageable number of these features while keeping "
@@ -7829,48 +7840,48 @@ msgid ""
 "guiding mode."
 msgstr ""
 
-#: planetary_tool.cpp:358
+#: planetary_tool.cpp:380
 msgid "Mount settings"
 msgstr ""
 
-#: planetary_tool.cpp:360
+#: planetary_tool.cpp:382
 msgid "Tracking"
 msgstr ""
 
-#: planetary_tool.cpp:361
+#: planetary_tool.cpp:383
 msgid "Press and hold CTRL key to toggle mount tracking state"
 msgstr ""
 
-#: planetary_tool.cpp:363 planetary_tool.cpp:1121 planetary_tool.cpp:1247
-#: scope_ascom.cpp:731 scope_ascom.cpp:1077
+#: planetary_tool.cpp:385 planetary_tool.cpp:1146 planetary_tool.cpp:1272
+#: scope_ascom.cpp:740 scope_ascom.cpp:1086
 msgid "Sidereal"
 msgstr ""
 
-#: planetary_tool.cpp:371
+#: planetary_tool.cpp:393
 msgid "Tracking rate"
 msgstr ""
 
-#: planetary_tool.cpp:372
+#: planetary_tool.cpp:394
 msgid "Select the desired tracking rate for the mount"
 msgstr ""
 
-#: planetary_tool.cpp:376
+#: planetary_tool.cpp:398
 msgid "Enable custom tracking rates"
 msgstr ""
 
-#: planetary_tool.cpp:377
+#: planetary_tool.cpp:399
 msgid "Enable custom tracking rates for the Custom tracking mode"
 msgstr ""
 
-#: planetary_tool.cpp:378
+#: planetary_tool.cpp:400
 msgid "Custom rates"
 msgstr ""
 
-#: planetary_tool.cpp:380
+#: planetary_tool.cpp:402
 msgid "Apply custom mount track rates"
 msgstr ""
 
-#: planetary_tool.cpp:383
+#: planetary_tool.cpp:405
 msgid ""
 "Apply the rates below directly to the mount RA and Dec tracking rates "
 "(relative to sidereal). This mode requires mount support for custom tracking "
@@ -7879,11 +7890,11 @@ msgid ""
 "select the Comet/Minor Body tracking mode instead."
 msgstr ""
 
-#: planetary_tool.cpp:388
+#: planetary_tool.cpp:410
 msgid "Comet/Minor Body tracking mode"
 msgstr ""
 
-#: planetary_tool.cpp:390
+#: planetary_tool.cpp:412
 msgid ""
 "Use the rates below when guiding on stars while tracking minor body motion. "
 "This option is available only when guiding is active. This mode keeps the "
@@ -7891,165 +7902,165 @@ msgid ""
 "elongated."
 msgstr ""
 
-#: planetary_tool.cpp:414
+#: planetary_tool.cpp:436
 msgid "Apply custom rate"
 msgstr ""
 
-#: planetary_tool.cpp:415
+#: planetary_tool.cpp:437
 msgid ""
 "Apply the custom mount tracking rates shown above when Tracking rate is set "
 "to Custom."
 msgstr ""
 
-#: planetary_tool.cpp:417 planetary_tool.cpp:853
+#: planetary_tool.cpp:439 planetary_tool.cpp:876
 msgid "Start minor body tracking"
 msgstr ""
 
-#: planetary_tool.cpp:418
+#: planetary_tool.cpp:440
 msgid ""
 "Track a comet, asteroid, or other minor body while guiding on stars. Uses "
 "the rates below without changing the mount tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:421
+#: planetary_tool.cpp:443
 msgid "Stop minor body tracking"
 msgstr ""
 
-#: planetary_tool.cpp:423
+#: planetary_tool.cpp:445
 msgid "Stop minor body tracking started here or from the Comet Tracking tool."
 msgstr ""
 
-#: planetary_tool.cpp:447
+#: planetary_tool.cpp:469
 msgid "Enable video log"
 msgstr ""
 
-#: planetary_tool.cpp:448
+#: planetary_tool.cpp:470
 msgid ""
 "Enable recording camera frames to video log file during guiding (using SER "
 "format)"
 msgstr ""
 
-#: planetary_tool.cpp:465
+#: planetary_tool.cpp:487
 msgid "Exposure (ms)"
 msgstr ""
 
-#: planetary_tool.cpp:465
+#: planetary_tool.cpp:487
 msgid "Camera exposure in milliseconds)"
 msgstr ""
 
-#: planetary_tool.cpp:466
+#: planetary_tool.cpp:488
 msgid "Gain"
 msgstr ""
 
-#: planetary_tool.cpp:466
+#: planetary_tool.cpp:488
 msgid "Camera gain (0-100)"
 msgstr ""
 
-#: planetary_tool.cpp:469
+#: planetary_tool.cpp:491
 msgid ""
 "How long should PHD wait between guide frames? Useful when using very short "
 "exposures but wanting to send guide commands less frequently"
 msgstr ""
 
-#: planetary_tool.cpp:471
+#: planetary_tool.cpp:493
 msgid "Binning"
 msgstr ""
 
-#: planetary_tool.cpp:472
+#: planetary_tool.cpp:494
 msgid "Camera binning. For solar/planetary guiding 1x1 is recommended."
 msgstr ""
 
-#: planetary_tool.cpp:484
+#: planetary_tool.cpp:506
 msgid ""
 "Use this button to pause/resume detection during clouds or totality instead "
 "of stopping guiding. It preserves object lock position, allowing PHD2 to "
 "realign the object without losing its original position"
 msgstr ""
 
-#: planetary_tool.cpp:546 planetary_tool.cpp:1064 planetary_tool.cpp:1451
+#: planetary_tool.cpp:568 planetary_tool.cpp:1089 planetary_tool.cpp:1485
 msgid "Resume"
 msgstr ""
 
-#: planetary_tool.cpp:565 planetary_tool.cpp:700 planetary_tool.cpp:793
-#: planetary_tool.cpp:1149 planetary_tool.cpp:1156 planetary_tool.cpp:1161
-#: planetary_tool.cpp:1164 planetary_tool.cpp:1243 planetary_tool.cpp:1245
-#: scope_ascom.cpp:1089
+#: planetary_tool.cpp:587 planetary_tool.cpp:722 planetary_tool.cpp:816
+#: planetary_tool.cpp:1174 planetary_tool.cpp:1181 planetary_tool.cpp:1186
+#: planetary_tool.cpp:1189 planetary_tool.cpp:1268 planetary_tool.cpp:1270
+#: scope_ascom.cpp:1098
 msgid "Custom"
 msgstr ""
 
-#: planetary_tool.cpp:812
+#: planetary_tool.cpp:835
 msgid "dRA*cosD/dt"
 msgstr ""
 
-#: planetary_tool.cpp:812 planetary_tool.cpp:813
+#: planetary_tool.cpp:835 planetary_tool.cpp:836
 msgid ":"
 msgstr ""
 
-#: planetary_tool.cpp:813
+#: planetary_tool.cpp:836
 msgid "d(DEC)"
 msgstr ""
 
-#: planetary_tool.cpp:815
+#: planetary_tool.cpp:838
 msgid ""
 "Horizons RA*cos(Dec) rate, arcsec/hour. Apply it only when the mount is "
 "synced to the target, or the mount RA rate will be wrong. Limit is 5x "
 "sidereal rate."
 msgstr ""
 
-#: planetary_tool.cpp:817
+#: planetary_tool.cpp:840
 msgid "Horizons rate of change in Dec, arcsec/hour. Limit is 5x sidereal rate."
 msgstr ""
 
-#: planetary_tool.cpp:853
+#: planetary_tool.cpp:876
 msgid "Update minor body rate"
 msgstr ""
 
-#: planetary_tool.cpp:887
+#: planetary_tool.cpp:910
 msgid ""
 "Setting custom tracking rate failed: driver doesn't support custom RA or Dec "
 "tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:889
+#: planetary_tool.cpp:912
 msgid ""
 "Setting custom tracking rate failed: driver doesn't support custom RA "
 "tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:890
+#: planetary_tool.cpp:913
 msgid ""
 "Setting custom tracking rate failed: driver doesn't support custom Dec "
 "tracking rate."
 msgstr ""
 
-#: planetary_tool.cpp:894
+#: planetary_tool.cpp:917
 msgid "Setting custom tracking rate failed: rate parameter is invalid."
 msgstr ""
 
-#: planetary_tool.cpp:940 planetary_tool.cpp:957
+#: planetary_tool.cpp:965 planetary_tool.cpp:982
 msgid "Setting custom tracking rate failed."
 msgstr ""
 
-#: planetary_tool.cpp:1122 planetary_tool.cpp:1136 planetary_tool.cpp:1249
-#: scope_ascom.cpp:735 scope_ascom.cpp:1080
+#: planetary_tool.cpp:1147 planetary_tool.cpp:1161 planetary_tool.cpp:1274
+#: scope_ascom.cpp:744 scope_ascom.cpp:1089
 msgid "Lunar"
 msgstr ""
 
-#: planetary_tool.cpp:1123 planetary_tool.cpp:1143 planetary_tool.cpp:1254
-#: scope_ascom.cpp:739 scope_ascom.cpp:1083
+#: planetary_tool.cpp:1148 planetary_tool.cpp:1168 planetary_tool.cpp:1279
+#: scope_ascom.cpp:748 scope_ascom.cpp:1092
 msgid "Solar"
 msgstr ""
 
-#: planetary_tool.cpp:1124 planetary_tool.cpp:1259 scope_ascom.cpp:743
-#: scope_ascom.cpp:1086
+#: planetary_tool.cpp:1149 planetary_tool.cpp:1284 scope_ascom.cpp:752
+#: scope_ascom.cpp:1095
 msgid "King"
 msgstr ""
 
-#: planetary_tool.cpp:1284
+#: planetary_tool.cpp:1310
 msgid "EQMOD ASCOM"
 msgstr ""
 
-#: planetary_tool.cpp:1514
+#: planetary_tool.cpp:1548
 msgid ""
 "Warning: the sum of camera exposure and time lapse duration must be at least "
 "500 msec (recommended 2000-3000 msec)!"
@@ -9091,7 +9102,7 @@ msgstr ""
 "dużych ruchów gwiazdy w %s. Guiding będzie utrudniony, dopóki nie "
 "wyeliminujesz źródła tych problemów."
 
-#: scope.cpp:1346 scope_alpaca.cpp:517 scope_ascom.cpp:1403
+#: scope.cpp:1346 scope_alpaca.cpp:517 scope_ascom.cpp:1412
 msgid "Guiding stopped: the scope started slewing."
 msgstr "Guiding zatrzymany: montaż zaczął się przesuwać."
 
@@ -9131,21 +9142,21 @@ msgstr ""
 msgid "Details..."
 msgstr "Szczegóły..."
 
-#: scope.cpp:1814
+#: scope.cpp:1835
 msgid "RA Calibration Failed: star did not move enough"
 msgstr "Błąd kalibracji RA: gwiazda wykonała zbyt krótki ruch"
 
-#: scope.cpp:1821
+#: scope.cpp:1842
 #, c-format
 msgid "West step %3d, dist=%4.1f"
 msgstr "Krok na zachód %3d, odl. =%4.1f"
 
-#: scope.cpp:1894
+#: scope.cpp:1900
 #, c-format
 msgid "East step %3d, dist=%4.1f"
 msgstr "Krok na wschód %3d, odl. =%4.1f"
 
-#: scope.cpp:1915
+#: scope.cpp:1931
 msgid ""
 "Advisory: Little or no east movement was measured, so guiding will probably "
 "be impaired. Check the guide cable and use the Manual Guide tool to confirm "
@@ -9155,34 +9166,34 @@ msgstr ""
 "prawdopodobnie będzie utrudnione. Sprawdź kabel guidera i użyj narzędzia "
 "\"Ręczny Guiding\", aby sprawdzić podstawowe działanie montażu."
 
-#: scope.cpp:1978
+#: scope.cpp:1996
 msgid "Clearing backlash step 1"
 msgstr "Usuwanie luzu: krok 1"
 
-#: scope.cpp:2017
+#: scope.cpp:2035
 #, c-format
 msgid "Clearing backlash step %3d"
 msgstr "Usuwanie luzu: krok %3d"
 
-#: scope.cpp:2039
+#: scope.cpp:2057
 msgid "Backlash Clearing Failed: star did not move enough"
 msgstr "Błąd usuwania luzów: gwiazda wykonała zbyt krótki ruch"
 
-#: scope.cpp:2088
+#: scope.cpp:2106
 msgid "DEC Calibration Failed: star did not move enough"
 msgstr "Błąd kalibracji RA: gwiazda wykonała zbyt krótki ruch"
 
-#: scope.cpp:2095
+#: scope.cpp:2113
 #, c-format
 msgid "North step %3d, dist=%4.1f"
 msgstr "Krok na północ %3d, odl. =%4.1f"
 
-#: scope.cpp:2186
+#: scope.cpp:2188
 #, c-format
 msgid "South step %3d, dist=%4.1f"
 msgstr "Krok na południe %3d, odl. =%4.1f"
 
-#: scope.cpp:2207
+#: scope.cpp:2219
 msgid ""
 "Advisory: Calibration successful but little or no south movement was "
 "measured, so guiding will probably be impaired.\n"
@@ -9192,7 +9203,7 @@ msgid ""
 "types of problems (Manual Guide, Declination backlash)."
 msgstr ""
 
-#: scope.cpp:2214
+#: scope.cpp:2226
 msgid ""
 "Advisory: Calibration successful but little south movement was measured, so "
 "guiding will probably be impaired. \n"
@@ -9208,7 +9219,7 @@ msgstr ""
 "Przeczytaj pomoc online, aby dowiedzieć się, jak zidentyfikować tego typu "
 "problemy (ręczny guiding, luz deklinacyjny)."
 
-#: scope.cpp:2222
+#: scope.cpp:2234
 msgid ""
 "Advisory: Calibration successful but little south movement was measured, so "
 "guiding may be impaired.\n"
@@ -9224,24 +9235,24 @@ msgstr ""
 "Przeczytaj pomoc online, aby dowiedzieć się, jak radzić sobie z tego typu "
 "problemem (luz deklinacyjny)."
 
-#: scope.cpp:2293
+#: scope.cpp:2305
 #, c-format
 msgid "Nudge South %3d"
 msgstr "Korekta na południe %3d"
 
-#: scope.cpp:2331 stepguider.cpp:771
+#: scope.cpp:2343 stepguider.cpp:771
 msgid "Calibration complete"
 msgstr "Kalibracja zakończona"
 
-#: scope.cpp:2681
+#: scope.cpp:2706
 msgid "Mount Guide Algorithms"
 msgstr "Algorytmy guidowania montażu"
 
-#: scope.cpp:2723
+#: scope.cpp:2748
 msgid "Calibration step (ms)"
 msgstr "Krok kalibracji (ms)"
 
-#: scope.cpp:2724
+#: scope.cpp:2749
 msgid ""
 "How long a guide pulse should be used during calibration? Click \"Advanced..."
 "\" to compute a suitable value."
@@ -9249,11 +9260,11 @@ msgstr ""
 "Jak długi powinien być impuls guidowania podczas kalibracji? Kliknij "
 "\"Zaawansowane...\", aby obliczyć odpowiednią wartość."
 
-#: scope.cpp:2728
+#: scope.cpp:2753
 msgid "Advanced..."
 msgstr "Zaawansowane..."
 
-#: scope.cpp:2730
+#: scope.cpp:2755
 msgid ""
 "Click to open the Calibration Calculator Dialog to review or change all "
 "calibration parameters"
@@ -9261,11 +9272,11 @@ msgstr ""
 "Kliknij, aby otworzyć okno dialogowe kalkulatora kalibracji, aby przejrzeć "
 "lub zmienić wszystkie parametry kalibracji"
 
-#: scope.cpp:2742
+#: scope.cpp:2767
 msgid "Reverse Dec output after meridian flip"
 msgstr "Odwróć guiding w DEC po meridian flipie"
 
-#: scope.cpp:2744
+#: scope.cpp:2769
 msgid ""
 "Check if your mount needs Dec output reversed after a meridian flip. "
 "Changing this setting will clear the existing calibration data"
@@ -9274,30 +9285,30 @@ msgstr ""
 "flipie. Zmiana tego ustawienia spowoduje wyczyszczenie istniejących danych "
 "kalibracji"
 
-#: scope.cpp:2753
+#: scope.cpp:2778
 msgid "Stop guiding when mount slews"
 msgstr "Zatrzymaj guiding podczas przesuwania montażu"
 
-#: scope.cpp:2755
+#: scope.cpp:2780
 msgid "When checked, PHD will stop guiding if the mount starts slewing"
 msgstr "Po zaznaczeniu PHD zatrzyma guiding podczas przemieszczania montażu"
 
-#: scope.cpp:2764
+#: scope.cpp:2789
 msgid "Stop guiding when mount reports tracking off"
 msgstr ""
 
-#: scope.cpp:2767
+#: scope.cpp:2792
 msgid ""
 "Normally keep this enabled. Disable it only for drivers that report tracking "
 "off during non-sidereal tracking. PHD2 may start or continue guiding even if "
 "the mount has actually stopped tracking."
 msgstr ""
 
-#: scope.cpp:2773
+#: scope.cpp:2798
 msgid "Assume Dec orthogonal to RA"
 msgstr "Przyjmij, że DEC jest ortogonalne z RA"
 
-#: scope.cpp:2776
+#: scope.cpp:2801
 msgid ""
 "Assume Dec axis is perpendicular to RA axis, regardless of calibration. "
 "Prevents RA periodic error from affecting Dec calibration. Option takes "
@@ -9307,7 +9318,7 @@ msgstr ""
 "Zapobiega to przenoszeniu się błędu okresowego RA na kalibrację DEC. Opcja "
 "uwzględniana podczas kalibracji DEC."
 
-#: scope.cpp:2790
+#: scope.cpp:2815
 msgid ""
 "Check this if you want to apply a backlash compensation guide pulse when "
 "declination direction is reversed."
@@ -9315,44 +9326,44 @@ msgstr ""
 "Zaznacz tę opcję, jeśli chcesz zastosować impuls kompensujący luz osiowy, "
 "gdy kierunek deklinacji jest odwrócony."
 
-#: scope.cpp:2799
+#: scope.cpp:2824
 msgid "Amount"
 msgstr "Wartość"
 
-#: scope.cpp:2799
+#: scope.cpp:2824
 msgid "Size of backlash compensation guide pulse (mSec)"
 msgstr "Wielkość impulsu kompensującego luz osiowy (ms)"
 
-#: scope.cpp:2803
+#: scope.cpp:2828
 msgid "Mount Backlash Compensation"
 msgstr "Kompensacja luzu montażu"
 
-#: scope.cpp:2803
+#: scope.cpp:2828
 msgid "Backlash Compensation"
 msgstr "Kompensacja luzu"
 
-#: scope.cpp:2816
+#: scope.cpp:2841
 msgid "Minimum length of backlash compensation pulse (mSec)."
 msgstr "Minimalna długość impulsu kompensującego luz osiowy (ms)"
 
-#: scope.cpp:2819
+#: scope.cpp:2844
 msgid "Maximum length of backlash compensation pulse (mSec)."
 msgstr "Maksymalna długość impulsu kompensującego luz osiowy (ms)"
 
-#: scope.cpp:2826
+#: scope.cpp:2851
 msgid "Use Dec compensation"
 msgstr "Używaj kompensacji dla osi DEC"
 
-#: scope.cpp:2829
+#: scope.cpp:2854
 msgid "Automatically adjust RA guide rate based on scope declination"
 msgstr ""
 "Automatycznie dostosuj prędkość guidingu RA na podstawie deklinacji teleskopu"
 
-#: scope.cpp:2835
+#: scope.cpp:2860
 msgid "Max RA duration"
 msgstr "Maksymalny czas ruchu RA"
 
-#: scope.cpp:2836 scope.cpp:3060
+#: scope.cpp:2861 scope.cpp:3085
 msgid ""
 "Longest length of pulse to send in RA\n"
 "Default = 2500 ms."
@@ -9360,30 +9371,30 @@ msgstr ""
 "Najdłuższa długość impulsu do wysłania w RA\n"
 "Domyślnie = 2500 ms."
 
-#: scope.cpp:2841
+#: scope.cpp:2866
 msgid "Max Dec duration"
 msgstr "Maksymalny czas ruchu DEC"
 
-#: scope.cpp:2842
+#: scope.cpp:2867
 msgid ""
 "Longest length of pulse to send in declination\n"
 "Default = 2500 ms. NOTE: this will be ignored if backlash compensation is "
 "enabled"
 msgstr ""
 
-#: scope.cpp:2855
+#: scope.cpp:2880
 msgid "Dec guide mode"
 msgstr "Tryb guidingu w DEC"
 
-#: scope.cpp:2856 scope.cpp:3079
+#: scope.cpp:2881 scope.cpp:3104
 msgid "Directions in which Dec guide commands will be issued"
 msgstr "Kierunki, w których będą wydawane polecenia guidingu DEC"
 
-#: scope.cpp:3062
+#: scope.cpp:3087
 msgid "Mx RA"
 msgstr "Mx RA"
 
-#: scope.cpp:3068
+#: scope.cpp:3093
 msgid ""
 "Longest length of pulse to send in declination\n"
 "Default = 2500 ms.  Increase if drift is fast."
@@ -9391,7 +9402,7 @@ msgstr ""
 "Najdłuższa długość impulsu do wysłania w DEC\n"
 "Domyślnie = 2500 ms. Zwiększ, jeśli dryf jest zbyt szybki."
 
-#: scope.cpp:3070
+#: scope.cpp:3095
 msgid "Mx DEC"
 msgstr "Mx DEC"
 
@@ -9409,28 +9420,28 @@ msgstr ""
 msgid "Could not connect to the Alpaca mount. See the debug log for details."
 msgstr ""
 
-#: scope_alpaca.cpp:512 scope_ascom.cpp:1395
+#: scope_alpaca.cpp:512 scope_ascom.cpp:1404
 msgid ""
 "PulseGuide command to mount has failed - guiding is likely to be ineffective."
 msgstr ""
 "Wysłanie polecenia PulseGuide do montażu nie powiodło się - guiding "
 "prawdopodobnie nie będzie skuteczny."
 
-#: scope_alpaca.cpp:540 scope_ascom.cpp:1206
+#: scope_alpaca.cpp:540 scope_ascom.cpp:1215
 msgid ""
 "ASCOM driver does not support PulseGuide. Check your ASCOM driver settings."
 msgstr ""
 "Sterownik ASCOM nie obsługuje PulseGuide. Sprawdź ustawienia sterownika "
 "ASCOM."
 
-#: scope_alpaca.cpp:805 scope_ascom.cpp:1912
+#: scope_alpaca.cpp:805 scope_ascom.cpp:1924
 msgid ""
 "The mount's ASCOM driver is reporting invalid guide speeds. Some guiding "
 "functions including PPEC will be impaired. Contact the ASCOM driver provider "
 "or mount vendor for support."
 msgstr ""
 
-#: scope_ascom.cpp:618
+#: scope_ascom.cpp:627
 msgid ""
 "ASCOM driver problem during disconnect, check the debug log for more "
 "information"
@@ -9438,7 +9449,7 @@ msgstr ""
 "Problem ze sterownikiem ASCOM podczas rozłączania, sprawdź dziennik "
 "debugowania, aby uzyskać więcej informacji"
 
-#: scope_ascom.cpp:1450
+#: scope_ascom.cpp:1459
 msgid ""
 "ASCOM driver failed checking for slewing, see the debug log for more "
 "information."
@@ -9446,13 +9457,18 @@ msgstr ""
 "Sterownik ASCOM nie sprawdził przesunięcia. Więcej informacji można znaleźć "
 "w dzienniku debugowania."
 
-#: scope_ascom.cpp:1469
+#: scope_ascom.cpp:1478
 msgid ""
 "ASCOM driver failed calling AbortSlew, see the debug log for more "
 "information."
 msgstr ""
 "Sterownik ASCOM nie mógł wywołać AbortSlew. Więcej informacji można znaleźć "
 "w dzienniku debugowania."
+
+#: scope_ascom.cpp:2799
+#, c-format
+msgid "The mount did not change side of pier: %s"
+msgstr ""
 
 #: scope_eqmac.cpp:185 scope_equinox.cpp:188
 msgid " responded it's not connected to a mount"
@@ -9585,15 +9601,15 @@ msgstr "Błąd podczas uruchamiania serwera"
 msgid "Server started"
 msgstr "Serwer aktywny"
 
-#: socket_server.cpp:138
+#: socket_server.cpp:139
 msgid "Server stopped"
 msgstr "Serwer zatrzymany"
 
-#: socket_server.cpp:162
+#: socket_server.cpp:163
 msgid "New server connection"
 msgstr "Nowe połączenie z serwerem"
 
-#: socket_server.cpp:318
+#: socket_server.cpp:319
 #, c-format
 msgid "Lock set to %d,%d"
 msgstr "Zablokowano na %d,%d"
