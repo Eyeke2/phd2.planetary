@@ -223,8 +223,16 @@ static bool MountOffsetsToHorizonsRates(double decRadians, double raOffset, doub
     if (!horizonsRaCosDRate || !horizonsDecRate || decRadians == UNKNOWN_DECLINATION)
         return false;
 
-    *horizonsRaCosDRate = raOffset * 15.0 * cos(decRadians) * 3600.0;
-    *horizonsDecRate = decOffset * 3600.0;
+    // These rates are per second; a reading beyond the limit is taken as per hour
+    double const raCosDecPerSourceUnit = raOffset * 15.0 * cos(decRadians);
+    double const maxRatePerSecond = MAX_HORIZONS_TRACK_RATE_ARCSEC_PER_HOUR / 3600.0;
+    bool const perSecondOutsideEnvelope = fabs(raCosDecPerSourceUnit) > maxRatePerSecond || fabs(decOffset) > maxRatePerSecond;
+    bool const perHourInsideEnvelope =
+        fabs(raCosDecPerSourceUnit / 3600.0) <= maxRatePerSecond && fabs(decOffset / 3600.0) <= maxRatePerSecond;
+    double const sourceUnitsPerHour = perSecondOutsideEnvelope && perHourInsideEnvelope ? 1.0 : 3600.0;
+
+    *horizonsRaCosDRate = raCosDecPerSourceUnit * sourceUnitsPerHour;
+    *horizonsDecRate = decOffset * sourceUnitsPerHour;
     return true;
 }
 
