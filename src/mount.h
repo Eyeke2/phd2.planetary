@@ -81,6 +81,8 @@ struct Calibration
     double xAngle;
     double yAngle;
     double declination; // radians, or UNKNOWN_DECLINATION
+    bool clientDeclination; // declination was set by a server client
+    double mountDeclination; // reported by the mount, or UNKNOWN_DECLINATION
     double rotatorAngle;
     unsigned short binning;
     PierSide pierSide;
@@ -89,7 +91,7 @@ struct Calibration
     bool isValid;
     wxString timestamp;
 
-    Calibration() : isValid(false) { }
+    Calibration() : clientDeclination(false), mountDeclination(UNKNOWN_DECLINATION), isValid(false) { }
 };
 
 enum CalibrationIssueType
@@ -177,6 +179,8 @@ class Mount : public wxMessageBoxProxy
     CalibrationIssueType m_calIssue;
     double m_xRate; // rate adjusted for declination
     double m_yAngleError; // orthogonality error
+
+    void UpdateDecCompensation(double newDeclination, bool alert);
 
 protected:
     bool m_guidingEnabled;
@@ -311,6 +315,13 @@ public:
 
     virtual bool DecCompensationEnabled() const;
     virtual void AdjustCalibrationForScopePointing();
+
+    // the guiding target's declination, radians or UNKNOWN_DECLINATION: a server client's when set, else the mount's
+    static double TargetDeclination();
+    static void SetClientDeclination(double declination); // UNKNOWN_DECLINATION goes back to the mount's
+    static bool HasClientDeclination();
+    static void StoreTargetDeclination(Calibration *cal);
+    static void LoadDeclinationSource(const wxString& prefix, Calibration *cal);
 
     // untranslated strings for logging
     static wxString DeclinationStr(double dec, const wxString& numFormatStr = "%.1f");

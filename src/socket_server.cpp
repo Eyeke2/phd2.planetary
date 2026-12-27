@@ -133,6 +133,7 @@ bool MyFrame::StartServer(bool state)
         std::for_each(s_clients.begin(), s_clients.end(), std::mem_fn(&wxSocketBase::Destroy));
         s_clients.clear();
         EvtServer.EventServerStop();
+        Mount::SetClientDeclination(UNKNOWN_DECLINATION);
         delete SocketServer;
         SocketServer = nullptr;
         StatusMsg(_("Server stopped"));

@@ -1971,7 +1971,7 @@ void GuidingAsstWin::SetupPlanetaryGuiding()
             cal.xAngle = pMount->xAngle();
             cal.yAngle = pMount->yAngle();
         }
-        cal.declination = pPointingSource->GetDeclinationRadians();
+        Mount::StoreTargetDeclination(&cal);
         cal.pierSide = pPointingSource->SideOfPier();
         cal.raGuideParity = cal.decGuideParity = GUIDE_PARITY_UNCHANGED;
         cal.rotatorAngle = Rotator::RotatorPosition();

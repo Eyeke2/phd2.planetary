@@ -2067,7 +2067,7 @@ void Guider::UpdateLockPosShiftCameraCoords()
                 // account for scope declination
                 if (pPointingSource)
                 {
-                    double dec = m_lockPosShift.decValid ? radians(m_lockPosShift.dec) : pPointingSource->GetDeclinationRadians();
+                    double dec = m_lockPosShift.decValid ? radians(m_lockPosShift.dec) : Mount::TargetDeclination();
                     if (dec != UNKNOWN_DECLINATION)
                     {
                         radec_rates.X *= cos(dec);

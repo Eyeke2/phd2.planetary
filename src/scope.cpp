@@ -2325,7 +2325,7 @@ bool Scope::UpdateCalibrationState(const PHD_Point& currentLocation)
             GetLastCalibration(&m_prevCalibration);
             LoadCalibrationDetails(&m_prevCalibrationDetails);
             Calibration cal(m_calibration);
-            cal.declination = pPointingSource->GetDeclinationRadians();
+            StoreTargetDeclination(&cal);
             cal.pierSide = pPointingSource->SideOfPier();
             cal.rotatorAngle = Rotator::RotatorPosition();
             cal.binning = pCamera->GetBinning();

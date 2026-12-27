@@ -2698,6 +2698,7 @@ static void load_calibration(Mount *mnt)
     cal.xAngle = pConfig->Profile.GetDouble(prefix + "xAngle", 0.0);
     cal.yAngle = pConfig->Profile.GetDouble(prefix + "yAngle", M_PI / 2.0);
     cal.declination = pConfig->Profile.GetDouble(prefix + "declination", 0.0);
+    Mount::LoadDeclinationSource(prefix, &cal);
     int t = pConfig->Profile.GetInt(prefix + "pierSide", PIER_SIDE_UNKNOWN);
     cal.pierSide = t == PIER_SIDE_EAST ? PIER_SIDE_EAST : t == PIER_SIDE_WEST ? PIER_SIDE_WEST : PIER_SIDE_UNKNOWN;
     cal.raGuideParity = guide_parity(pConfig->Profile.GetInt(prefix + "raGuideParity", GUIDE_PARITY_UNKNOWN));

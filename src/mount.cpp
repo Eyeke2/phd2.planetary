@@ -1290,6 +1290,43 @@ bool Mount::DecCompensationEnabled() const
     return false;
 }
 
+static double s_clientDeclination = UNKNOWN_DECLINATION;
+
+bool Mount::HasClientDeclination()
+{
+    return s_clientDeclination != UNKNOWN_DECLINATION;
+}
+
+double Mount::TargetDeclination()
+{
+    if (HasClientDeclination())
+        return s_clientDeclination;
+    return pPointingSource ? pPointingSource->GetDeclinationRadians() : UNKNOWN_DECLINATION;
+}
+
+void Mount::SetClientDeclination(double declination)
+{
+    if (declination == s_clientDeclination)
+        return;
+
+    s_clientDeclination = declination;
+    Debug.Write(wxString::Format("Target declination: %s\n",
+                                 HasClientDeclination() ? DeclinationStr(declination) + " (client)" : wxString("mount's")));
+
+    Scope *scope = TheScope();
+    if (scope && scope->IsCalibrated() && pFrame && pFrame->pGuider && pFrame->pGuider->IsGuiding())
+        scope->UpdateDecCompensation(TargetDeclination(), false);
+}
+
+void Mount::StoreTargetDeclination(Calibration *cal)
+{
+    cal->mountDeclination = pPointingSource->GetDeclinationRadians();
+    cal->clientDeclination = HasClientDeclination();
+    cal->declination = cal->clientDeclination ? s_clientDeclination : cal->mountDeclination;
+    Debug.Write(wxString::Format("Calibration declination: %s (%s), mount's %s\n", DeclinationStr(cal->declination),
+                                 cal->clientDeclination ? "client" : "mount", DeclinationStr(cal->mountDeclination)));
+}
+
 /*
  * Adjust the calibration data for the scope's current coordinates.
  *
@@ -1300,7 +1337,7 @@ bool Mount::DecCompensationEnabled() const
  */
 void Mount::AdjustCalibrationForScopePointing()
 {
-    double newDeclination = pPointingSource->GetDeclinationRadians();
+    double newDeclination = TargetDeclination();
     PierSide newPierSide = pPointingSource->SideOfPier();
     double newRotatorAngle = Rotator::RotatorPosition();
     unsigned short binning = pCamera->GetBinning();
@@ -1422,9 +1459,14 @@ void Mount::AdjustCalibrationForScopePointing()
         }
     }
 
-    // compensate RA guide rate for declination if the declination changed and we know both the
-    // calibration declination and the current declination.  This must be done after all other adjustments that may
-    // update the calibration data in the registry.  The adjusted x_Rate is never persisted
+    // This must be done after all other adjustments that may update the calibration data in the registry.
+    UpdateDecCompensation(newDeclination, true);
+}
+
+// compensate RA guide rate for declination if the declination changed and we know both the
+// calibration declination and the current declination.  The adjusted x_Rate is never persisted
+void Mount::UpdateDecCompensation(double newDeclination, bool alert)
+{
     bool deccomp = false;
 
     if (newDeclination != m_cal.declination && newDeclination != UNKNOWN_DECLINATION &&
@@ -1435,7 +1477,8 @@ void Mount::AdjustCalibrationForScopePointing()
         if (fabs(m_cal.declination) > Scope::DEC_COMP_LIMIT)
         {
             Debug.AddLine("skipping Dec comp: initial calibration too far from equator");
-            pFrame->Alert(_("Calibration was too far from equator, recalibration is needed."));
+            if (alert)
+                pFrame->Alert(_("Calibration was too far from equator, recalibration is needed."));
         }
         else if (!DecCompensationEnabled())
         {
@@ -1448,8 +1491,9 @@ void Mount::AdjustCalibrationForScopePointing()
             m_xRate = (m_cal.xRate / cos(m_cal.declination)) * cos(newDeclination);
             deccomp = true;
 
-            Debug.Write(wxString::Format("Dec comp: XRate %.3f -> %.3f for dec %.1f -> dec %.1f\n", m_cal.xRate * 1000.0,
-                                         m_xRate * 1000.0, degrees(m_cal.declination), degrees(newDeclination)));
+            Debug.Write(wxString::Format("Dec comp: XRate %.3f -> %.3f for dec %.1f -> dec %.1f (%s)\n", m_cal.xRate * 1000.0,
+                                         m_xRate * 1000.0, degrees(m_cal.declination), degrees(newDeclination),
+                                         HasClientDeclination() ? "client" : "mount"));
         }
     }
     if (!deccomp && m_xRate != m_cal.xRate)
@@ -1653,6 +1697,8 @@ void Mount::SetCalibration(const Calibration& cal)
     m_cal.yRate = cal.yRate;
     m_cal.binning = cal.binning;
     m_cal.declination = cal.declination;
+    m_cal.clientDeclination = cal.clientDeclination;
+    m_cal.mountDeclination = cal.mountDeclination;
     m_cal.pierSide = cal.pierSide;
     if (cal.raGuideParity != GUIDE_PARITY_UNCHANGED)
         m_cal.raGuideParity = cal.raGuideParity;
@@ -1685,6 +1731,8 @@ void Mount::SetCalibration(const Calibration& cal)
     pConfig->Profile.SetDouble(prefix + "yRate", m_cal.yRate);
     pConfig->Profile.SetInt(prefix + "binning", m_cal.binning);
     pConfig->Profile.SetDouble(prefix + "declination", m_cal.declination);
+    pConfig->Profile.SetBoolean(prefix + "clientDeclination", m_cal.clientDeclination);
+    pConfig->Profile.SetDouble(prefix + "mountDeclination", m_cal.mountDeclination);
     pConfig->Profile.SetInt(prefix + "pierSide", m_cal.pierSide);
     pConfig->Profile.SetInt(prefix + "raGuideParity", m_cal.raGuideParity);
     pConfig->Profile.SetInt(prefix + "decGuideParity", m_cal.decGuideParity);
@@ -1939,6 +1987,13 @@ void Mount::NotifyDirectMove(const PHD_Point& dist)
         m_pYGuideAlgorithm->DirectMoveApplied(dist.Y);
 }
 
+// a calibration saved without these entries has the mount's declination
+void Mount::LoadDeclinationSource(const wxString& prefix, Calibration *cal)
+{
+    cal->clientDeclination = pConfig->Profile.GetBoolean(prefix + "clientDeclination", false);
+    cal->mountDeclination = pConfig->Profile.GetDouble(prefix + "mountDeclination", cal->declination);
+}
+
 void Mount::GetLastCalibration(Calibration *cal) const
 {
     // avoid modal error dialogs on the get_cal_data RPC path
@@ -1954,6 +2009,7 @@ void Mount::GetLastCalibration(Calibration *cal) const
         cal->xAngle = pConfig->Profile.GetDouble(prefix + "xAngle", 0.0);
         cal->yAngle = pConfig->Profile.GetDouble(prefix + "yAngle", 0.0);
         cal->declination = pConfig->Profile.GetDouble(prefix + "declination", 0.0);
+        LoadDeclinationSource(prefix, cal);
         cal->pierSide = pier_side(pConfig->Profile.GetInt(prefix + "pierSide", PIER_SIDE_UNKNOWN));
         cal->raGuideParity = guide_parity(pConfig->Profile.GetInt(prefix + "raGuideParity", GUIDE_PARITY_UNKNOWN));
         cal->decGuideParity = guide_parity(pConfig->Profile.GetInt(prefix + "decGuideParity", GUIDE_PARITY_UNKNOWN));

@@ -3903,6 +3903,11 @@ static void get_cal_data(JObj& response, const json_value *params)
         last << NV("xAngle", b.xAngle);
         last << NV("yAngle", b.yAngle);
         last << NV("declination", b.declination);
+        last << NV("declinationSource", b.clientDeclination ? "client" : "mount");
+        if (b.mountDeclination == UNKNOWN_DECLINATION)
+            last << NV("mountDeclination", NULL_VALUE);
+        else
+            last << NV("mountDeclination", b.mountDeclination);
         last << NV("rotatorAngle", b.rotatorAngle);
         last << NV("binning", b.binning);
         if (b.pierSide == PIER_SIDE_UNKNOWN)
@@ -4367,6 +4372,53 @@ static void set_calibration_parity(JObj& response, const json_value *params)
     response << jrpc_result(0);
 }
 
+// The client that set the target's declination; the mount's is used again when it disconnects.
+static wxSocketClient *s_targetDecClient = nullptr;
+
+static void release_target_declination()
+{
+    s_targetDecClient = nullptr;
+    Mount::SetClientDeclination(UNKNOWN_DECLINATION);
+}
+
+// {"method": "set_target_declination", "params": {"dec": 23.4}, "id": 1}
+// degrees; null goes back to the mount's declination
+static void set_target_declination(JObj& response, const json_value *params, ClientData *cd)
+{
+    VERIFY_GUIDER(response);
+
+    Params p("dec", params);
+    const json_value *val = p.param("dec");
+    double dec = 0.0;
+    if (!val || (val->type != JSON_NULL && !(float_param(val, &dec) && dec >= -90.0 && dec <= 90.0)))
+    {
+        response << jrpc_error(JSONRPC_INVALID_PARAMS, "expected dec param, -90 to 90 or null");
+        return;
+    }
+
+    if (!cd)
+    {
+        response << jrpc_error(JSONRPC_INTERNAL_ERROR, "client state not available");
+        return;
+    }
+
+    if (s_targetDecClient && s_targetDecClient != cd->cli)
+    {
+        response << jrpc_error(1, "target declination already set by another client");
+        return;
+    }
+
+    if (val->type == JSON_NULL)
+        release_target_declination();
+    else
+    {
+        s_targetDecClient = cd->cli;
+        Mount::SetClientDeclination(radians(dec));
+    }
+
+    response << jrpc_result(0);
+}
+
 static void set_cooler_state(JObj& response, const json_value *params)
 {
     Params p("enabled", params);
@@ -4636,6 +4688,7 @@ static bool handle_request(JRpcCall& call)
         { "set_sticky_lock", &set_sticky_lock, EXT_PROTOCOL_SOLAR4 },
 
         { "set_calibration_parity", &set_calibration_parity, EXT_PROTOCOL_SOLAR5 },
+        { "set_target_declination", nullptr, EXT_PROTOCOL_SOLAR5, &set_target_declination },
 
         { "get_drift_measurement", &get_drift_measurement, EXT_PROTOCOL_SOLAR2 },
         { "get_mount_side_of_pier", &get_mount_side_of_pier, EXT_PROTOCOL_SOLAR2 },
@@ -4894,6 +4947,7 @@ void EventServer::EventServerStop()
         destroy_client(*it);
     }
     m_eventServerClients.clear();
+    s_targetDecClient = nullptr;
 
     delete m_serverSocket;
     m_serverSocket = nullptr;
@@ -4940,22 +4994,28 @@ void EventServer::OnEventServerClientEvent(wxSocketEvent& event)
     {
         Debug.Write(wxString::Format("evsrv: cli %p disconnect\n", cli));
 
-        wxMutexLocker lck(m_clientsLock);
-        unsigned int const n = m_eventServerClients.erase(cli);
-        if (n != 1)
         {
-            // already released by an earlier LOST
-            Debug.AddLine("client disconnected but not present in client set!");
-            return;
+            wxMutexLocker lck(m_clientsLock);
+            unsigned int const n = m_eventServerClients.erase(cli);
+            if (n != 1)
+            {
+                // already released by an earlier LOST
+                Debug.AddLine("client disconnected but not present in client set!");
+                return;
+            }
+
+            if (cli == s_frameExportClient)
+            {
+                s_frameExportClient = nullptr;
+                FrameExport::Enable(false);
+            }
+
+            destroy_client(cli);
         }
 
-        if (cli == s_frameExportClient)
-        {
-            s_frameExportClient = nullptr;
-            FrameExport::Enable(false);
-        }
-
-        destroy_client(cli);
+        // reads the mount, so not under the lock
+        if (cli == s_targetDecClient)
+            release_target_declination();
     }
     else if (event.GetSocketEvent() == wxSOCKET_INPUT)
     {
