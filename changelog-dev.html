@@ -1,4 +1,17 @@
 <p>
+    <h4>2.6.14-solar.7.3</h4>
+    27 December 2026
+    <ul>
+        <li>Fixed mount jumps that could occur with some drivers when a client application changed the tracking rate during a guide
+            pulse, slew or axis move. PHD2 now waits for the movement to end before setting the new rate</li>
+        <li>Fixed a calibration error that could reverse the lock position shift during comet tracking on mounts that exclude
+            guide pulses from their reported position</li>
+        <li>Fixed a crash in the Predictive PEC guide algorithm</li>
+        <li>Fixed a crash when changing camera or focal length settings with no mount connected</li>
+        <li>New server commands</li>
+    </ul>
+
+<p>
     <h4>2.6.14-solar.7.2</h4>
     20 October 2026
     <ul>
