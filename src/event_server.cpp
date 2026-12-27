@@ -2916,9 +2916,9 @@ static void sync_coordinates(JObj& response, const json_value* params)
         return;
     }
 
-    if (pFrame->pGuider && pFrame->pGuider->IsCalibratingOrGuiding())
+    if (pFrame->pGuider && pFrame->pGuider->IsCalibrating())
     {
-        response << jrpc_error(1, "cannot sync to coordinates while calibrating or guiding");
+        response << jrpc_error(1, "cannot sync to coordinates while calibrating");
         return;
     }
 
