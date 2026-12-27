@@ -621,7 +621,10 @@ void MyFrame::OnMoveComplete(wxThreadEvent& event_)
         if (event.moveOptions & MOVEOPT_MANUAL)
         {
             Debug.Write(wxString::Format("Manual Move completed, result = %d\n", event.result));
+            assert(m_pendingManualMoves > 0);
+            m_pendingManualMoves--;
             ClearStatusBarGuiderInfo();
+            SendRequestedTrackingRate();
             return;
         }
 
@@ -738,6 +741,21 @@ void MyFrame::OnMoveComplete(wxThreadEvent& event_)
     {
         POSSIBLY_UNUSED(Msg);
     }
+
+    SendRequestedTrackingRate();
+}
+
+void MyFrame::SendRequestedTrackingRate()
+{
+    if (pGuider)
+        pGuider->m_SolarSystemObject.SendRequestedTrackingRate();
+}
+
+void MyFrame::SendRequestedTrackingRateFirst()
+{
+    // an AO schedules its mount bumps on a worker thread
+    if (pGuider && wxThread::IsMain())
+        pGuider->m_SolarSystemObject.SendRequestedTrackingRateFirst();
 }
 
 void MyFrame::OnButtonStop(wxCommandEvent& WXUNUSED(event))

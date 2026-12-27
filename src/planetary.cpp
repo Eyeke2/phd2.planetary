@@ -56,7 +56,9 @@ static float gaussianWeight[GAUSSIAN_SIZE];
 #define HOMOGRAPHY_DIST_THRESHOLD 5.0
 
 // Initialize solar/planetary detection module
-SolarSystemObject::SolarSystemObject() : m_remoteDetCond(m_remoteDetMutex)
+SolarSystemObject::SolarSystemObject()
+    : m_rateRequestTimer(this), m_sendingRateRequest(false), m_rateRequestRefused(false), m_lastRateRequestId(0),
+      m_remoteDetCond(m_remoteDetMutex)
 {
     m_requestPlanetaryModeUpdate = false;
     m_paramEnabled = false;
@@ -1524,6 +1526,13 @@ bool SolarSystemObject::GetMountTrackingState(bool& trackingValid, bool& trackin
     return true;
 }
 
+static double MaxTrackingRateOffset()
+{
+    double const siderealSecsPerSec = 0.9973;
+    const double siderealRate = 3600.0 / (15.0 * siderealSecsPerSec);
+    return 10 * siderealRate;
+}
+
 // Set mount tracking rate
 bool SolarSystemObject::SetMountTrackingRate(const wxString& rateStr, double ra_offset, double dec_offset)
 {
@@ -1546,9 +1555,7 @@ bool SolarSystemObject::SetMountTrackingRate(const wxString& rateStr, double ra_
     else if (rate == "custom") {
         if (pPointingSource->SetTrackingRate(driveSidereal))
             return false;
-        double const siderealSecsPerSec = 0.9973;
-        const double siderealRate = 3600.0 / (15.0 * siderealSecsPerSec);
-        if ((fabs(ra_offset) > 10 * siderealRate) || (fabs(dec_offset) > 10 * siderealRate))
+        if (fabs(ra_offset) > MaxTrackingRateOffset() || fabs(dec_offset) > MaxTrackingRateOffset())
             return false;
         bool bErr = pPointingSource->SetTrackingRateOffsets(ra_offset, dec_offset);
         if (bErr)
@@ -1570,6 +1577,197 @@ bool SolarSystemObject::SetMountTrackingRate(const wxString& rateStr, double ra_
     else
         Debug.Write(wxString::Format("Set custom tracking rate: %s\n", rate));
     return !bErr;
+}
+
+enum
+{
+    RATE_REQUEST_POLL_MS = 500,
+};
+
+// Some drivers make the mount jump when a rate arrives while they move it
+const char *SolarSystemObject::TrackingRateHeldBy() const
+{
+    Scope const *scope = TheScope();
+    if ((scope && scope->IsBusy()) || pFrame->HasPendingManualMoves())
+        return "guide pulse";
+    if (pPointingSource && EventServer::MoveAxisWorkersActive(pPointingSource))
+        return "axis move";
+    if (pPointingSource && pPointingSource->CanCheckSlewing() && pPointingSource->Slewing())
+        return "slew";
+    return nullptr;
+}
+
+int SolarSystemObject::PutRateRequest(const wxString& rate, double ra_offset, double dec_offset, bool report)
+{
+    std::unique_ptr<RateRequest> const older(std::move(m_rateRequest));
+
+    m_rateRequest.reset(new RateRequest());
+    m_rateRequest->id = ++m_lastRateRequestId;
+    m_rateRequest->report = report;
+    m_rateRequest->rate = rate;
+    m_rateRequest->raOffset = ra_offset;
+    m_rateRequest->decOffset = dec_offset;
+    m_rateRequest->failures = 0;
+    m_rateRequest->pausing = false;
+    m_rateRequest->heldBy = nullptr;
+
+    int const id = m_rateRequest->id;
+    if (older)
+    {
+        Debug.Write(
+            wxString::Format("tracking rate request: %s replaced by %s after %ld ms\n", older->rate, rate, older->age.Time()));
+        ReportRateRequest(*older, "replaced");
+    }
+    return id;
+}
+
+void SolarSystemObject::ReportRateRequest(const RateRequest& request, const char *result) const
+{
+    EvtServer.NotifyMountTrackingRate(request.id, request.rate, result, request.age.Time(),
+                                      request.heldBy ? request.heldBy : "");
+}
+
+// The driver can run the event loop while it is called
+bool SolarSystemObject::SendRateToMount(const wxString& rate, double ra_offset, double dec_offset)
+{
+    m_sendingRateRequest = true;
+    bool const ok = SetMountTrackingRate(rate, ra_offset, dec_offset);
+    m_sendingRateRequest = false;
+
+    if (ok)
+        m_rateRequestRefused = false;
+    if (m_rateRequest)
+        pFrame->CallAfter(&MyFrame::SendRequestedTrackingRate);
+    return ok;
+}
+
+bool SolarSystemObject::RequestMountTrackingRate(const wxString& rateStr, double ra_offset, double dec_offset, bool report,
+                                                 int *id)
+{
+    *id = 0;
+    wxString const rate = rateStr.Lower();
+    bool const custom = rate == "custom";
+
+    if (!custom && rate != "sidereal" && rate != "solar" && rate != "lunar")
+    {
+        if (rate == "stop")
+            DropRequestedTrackingRate("tracking is switched off");
+        return SetMountTrackingRate(rate, ra_offset, dec_offset);
+    }
+
+    if (!pPointingSource || !pPointingSource->IsConnected())
+    {
+        Debug.Write(wxString::Format("tracking rate request: %s refused, mount not connected\n", rate));
+        return false;
+    }
+
+    if (custom)
+    {
+        if ((!pPointingSource->CanSetRightAscensionRate() && !pPointingSource->CanSetDeclinationRate()) ||
+            fabs(ra_offset) > MaxTrackingRateOffset() || fabs(dec_offset) > MaxTrackingRateOffset())
+        {
+            Debug.Write(wxString::Format("tracking rate request: custom %.6f, %.6f refused, not supported or out of range\n",
+                                         ra_offset, dec_offset));
+            return false;
+        }
+    }
+    else if (!m_sendingRateRequest && !TrackingRateHeldBy())
+    {
+        DropRequestedTrackingRate("a newer rate is set");
+        return SendRateToMount(rate, ra_offset, dec_offset);
+    }
+
+    *id = PutRateRequest(rate, ra_offset, dec_offset, report);
+    pFrame->CallAfter(&MyFrame::SendRequestedTrackingRate);
+
+    return report || !(custom && m_rateRequestRefused);
+}
+
+void SolarSystemObject::SendRequestedTrackingRate()
+{
+    if (!m_rateRequest || m_rateRequest->pausing || m_sendingRateRequest)
+        return;
+
+    if (!pPointingSource || !pPointingSource->IsConnected())
+    {
+        DropRequestedTrackingRate("mount not connected");
+        return;
+    }
+
+    if (const char *heldBy = TrackingRateHeldBy())
+    {
+        if (m_rateRequest->heldBy != heldBy)
+        {
+            m_rateRequest->heldBy = heldBy;
+            Debug.Write(wxString::Format("tracking rate request: %s waits for the end of: %s\n", m_rateRequest->rate, heldBy));
+        }
+        if (!m_rateRequestTimer.IsRunning())
+            m_rateRequestTimer.Start(RATE_REQUEST_POLL_MS, wxTIMER_ONE_SHOT);
+        return;
+    }
+
+    DeliverRateRequest();
+}
+
+void SolarSystemObject::DeliverRateRequest()
+{
+    std::unique_ptr<RateRequest> request(std::move(m_rateRequest));
+
+    if (SendRateToMount(request->rate, request->raOffset, request->decOffset))
+    {
+        if (request->heldBy)
+            Debug.Write(wxString::Format("tracking rate request: %s sent after %ld ms, held by: %s\n", request->rate,
+                                         request->age.Time(), request->heldBy));
+        ReportRateRequest(*request, "sent");
+    }
+    else if (!m_rateRequest && ++request->failures < 2)
+    {
+        Debug.Write(wxString::Format("tracking rate request: %s failed, trying once more\n", request->rate));
+        m_rateRequest = std::move(request);
+        m_rateRequest->pausing = true;
+        m_rateRequestTimer.Start(RATE_REQUEST_POLL_MS, wxTIMER_ONE_SHOT);
+    }
+    else
+    {
+        Debug.Write(wxString::Format("tracking rate request: %s refused by the mount, given up\n", request->rate));
+        if (!m_rateRequest && !request->report)
+            m_rateRequestRefused = true;
+        ReportRateRequest(*request, "refused");
+    }
+}
+
+void SolarSystemObject::SendRequestedTrackingRateFirst()
+{
+    if (!m_rateRequest)
+        return;
+    m_rateRequestTimer.Stop();
+    m_rateRequest->pausing = false;
+    SendRequestedTrackingRate();
+}
+
+void SolarSystemObject::FlushRequestedTrackingRate(Scope *scope)
+{
+    if (!scope || scope != pPointingSource)
+        return;
+
+    bool const responding = !scope->RespondingDisconnectPosted();
+    if (responding && m_rateRequest && !m_sendingRateRequest && pPointingSource->IsConnected())
+    {
+        Debug.Write(wxString::Format("tracking rate request: %s sent before the mount is disconnected\n", m_rateRequest->rate));
+        DeliverRateRequest();
+    }
+    DropRequestedTrackingRate(responding ? "the mount is disconnected" : "the mount is not responding");
+    m_rateRequestRefused = false;
+}
+
+void SolarSystemObject::DropRequestedTrackingRate(const char *reason)
+{
+    m_rateRequestTimer.Stop();
+    if (!m_rateRequest)
+        return;
+    std::unique_ptr<RateRequest> const request(std::move(m_rateRequest));
+    Debug.Write(wxString::Format("tracking rate request: %s dropped, %s\n", request->rate, reason));
+    ReportRateRequest(*request, "dropped");
 }
 
 // Check mount tracking state

@@ -2825,6 +2825,7 @@ static void park(JObj& response, const json_value *params)
         response << jrpc_error(1, "mount not connected");
         return;
     }
+    pFrame->SendRequestedTrackingRateFirst();
     if (!pPointingSource->Park())
     {
         // Refresh the cached parked state so the next guide pulse / slew / move-axis is gated
@@ -2880,6 +2881,7 @@ static void slew_to_coordinates(JObj& response, const json_value* params)
 
     if (async && pPointingSource->CanSlewAsync())
     {
+        pFrame->SendRequestedTrackingRateFirst();
         if (!pPointingSource->SlewToCoordinatesAsync(ra, dec))
             response << jrpc_result(0);
         else
@@ -2887,6 +2889,7 @@ static void slew_to_coordinates(JObj& response, const json_value* params)
     }
     else if (!async && pPointingSource->CanSlew())
     {
+        pFrame->SendRequestedTrackingRateFirst();
         if (!pPointingSource->SlewToCoordinates(ra, dec))
             response << jrpc_result(0);
         else
@@ -2996,6 +2999,17 @@ static bool request_move_axis_stop(Scope *scope, GuideAxis axis)
     {
         s_moveAxisCancelRequested[axis] = true;
         return true;
+    }
+    return false;
+}
+
+bool EventServer::MoveAxisWorkersActive(const Scope *scope)
+{
+    wxMutexLocker lock(s_moveAxisLock);
+    for (int axis = GUIDE_RA; axis <= GUIDE_DEC; ++axis)
+    {
+        if (s_moveAxisScope[axis] == scope && s_moveAxisActive[axis] > 0)
+            return true;
     }
     return false;
 }
@@ -3212,6 +3226,7 @@ static void move_axis(JObj& response, const json_value *params)
                                              rate, remappedRate));
                 rate = remappedRate;
             }
+            pFrame->SendRequestedTrackingRateFirst();
         }
 
         unsigned int generation = register_move_axis_worker(pPointingSource, a);
@@ -3844,8 +3859,16 @@ static void set_mount_tracking(JObj& response, const json_value *params)
     if (val && val->type == JSON_FLOAT)
         dec_rate = val->float_value;
 
-    if (pFrame->pGuider && pFrame->pGuider->m_SolarSystemObject.SetMountTrackingRate(rate, ra_rate, dec_rate))
-        response << jrpc_result(0);
+    val = p.param("report");
+    bool const report = val && val->type == JSON_BOOL && val->int_value;
+
+    int request = 0;
+    if (pFrame->pGuider &&
+        pFrame->pGuider->m_SolarSystemObject.RequestMountTrackingRate(rate, ra_rate, dec_rate, report, &request))
+        response << jrpc_result(request);
+    else if (request)
+        response << jrpc_error(
+            1, wxString::Format("mount refused the previous custom tracking rate; request %d is tried", request));
     else
         response << jrpc_error(1, "failed to set mount tracking rate");
 }
@@ -5499,6 +5522,19 @@ void EventServer::NotifyGearChange()
 {
     wxMutexLocker lck(m_clientsLock);
     Ev ev("GearChange");
+    do_notify(m_eventServerClients, ev);
+}
+
+void EventServer::NotifyMountTrackingRate(int request, const wxString& rate, const char *result, int waitedMs,
+                                          const char *heldBy)
+{
+    wxMutexLocker lck(m_clientsLock);
+    Ev ev("MountTrackingRate");
+    ev << NV("Request", request);
+    ev << NV("Rate", rate);
+    ev << NV("Result", result);
+    ev << NV("WaitedMs", waitedMs);
+    ev << NV("HeldBy", heldBy);
     do_notify(m_eventServerClients, ev);
 }
 

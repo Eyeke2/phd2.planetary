@@ -1262,6 +1262,7 @@ bool StaticPaToolWin::MoveWestBy(double thetadeg)
     double slew_ra = norm_ra(cur_ra - thetadeg * 24.0 / 360.0);
     //    slew_ra = slew_ra - 24.0 * floor(slew_ra / 24.0);
     Debug.AddLine(wxString::Format("StaticPA: Slewing from RA hrs: %.3f to:%.3f", cur_ra, slew_ra));
+    pFrame->SendRequestedTrackingRateFirst();
     if (pPointingSource->SlewToCoordinatesAsync(slew_ra, cur_dec))
     {
         Debug.AddLine("StaticPA: MoveWestBy: async slew failed");

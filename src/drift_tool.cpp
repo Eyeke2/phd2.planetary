@@ -593,6 +593,7 @@ void DriftToolWin::OnSlew(wxCommandEvent& evt)
                 return false;
             }
         };
+        pFrame->SendRequestedTrackingRateFirst();
         SlewInBg bg(this, slew_ra, decSlew);
         if (bg.Run())
         {
@@ -605,6 +606,7 @@ void DriftToolWin::OnSlew(wxCommandEvent& evt)
         m_slewing = true;
         m_slew->Enable(false);
         GetStatusBar()->PushStatusText(_("Slewing ..."));
+        pFrame->SendRequestedTrackingRateFirst();
         if (pPointingSource->SlewToCoordinates(slew_ra, decSlew))
         {
             GetStatusBar()->PopStatusText();

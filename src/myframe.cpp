@@ -434,6 +434,7 @@ MyFrame::MyFrame()
     CaptureActive = false;
     m_exposurePending = false;
     m_trackingStopPending = false;
+    m_pendingManualMoves = 0;
 
     m_mgr.GetArtProvider()->SetColour(wxAUI_DOCKART_BACKGROUND_COLOUR, *wxBLACK);
     m_mgr.GetArtProvider()->SetMetric(wxAUI_DOCKART_GRADIENT_TYPE, wxAUI_GRADIENT_VERTICAL);
@@ -2061,6 +2062,8 @@ void MyFrame::SchedulePrimaryMove(Mount *mount, const GuiderOffset& ofs, unsigne
     Debug.Write(wxString::Format("SchedulePrimaryMove(%p, x=%.2f, y=%.2f, opts=%u)\n", mount, ofs.cameraOfs.X, ofs.cameraOfs.Y,
                                  moveOptions));
 
+    SendRequestedTrackingRateFirst();
+
     wxCriticalSectionLocker lock(m_CSpWorkerThread);
 
     assert(mount);
@@ -2077,6 +2080,8 @@ void MyFrame::ScheduleSecondaryMove(Mount *mount, const GuiderOffset& ofs, unsig
 {
     Debug.Write(wxString::Format("ScheduleSecondaryMove(%p, x=%.2f, y=%.2f, opts=%u)\n", mount, ofs.cameraOfs.X,
                                  ofs.cameraOfs.Y, moveOptions));
+
+    SendRequestedTrackingRateFirst();
 
     wxCriticalSectionLocker lock(m_CSpWorkerThread);
 
@@ -2100,12 +2105,16 @@ void MyFrame::ScheduleSecondaryMove(Mount *mount, const GuiderOffset& ofs, unsig
 
 void MyFrame::ScheduleAxisMove(Mount *mount, const GUIDE_DIRECTION direction, int duration, unsigned int moveOptions)
 {
+    SendRequestedTrackingRateFirst();
+
     wxCriticalSectionLocker lock(m_CSpWorkerThread);
 
     assert(mount);
 
     if ((moveOptions & MOVEOPT_MANUAL) == 0)
         mount->IncrementRequestCount();
+    else
+        m_pendingManualMoves++;
 
     assert(m_pPrimaryWorkerThread);
     m_pPrimaryWorkerThread->EnqueueWorkerThreadAxisMove(mount, direction, duration, moveOptions);

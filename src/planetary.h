@@ -40,6 +40,10 @@
 
 #include "ser_file.h"
 
+#include <memory>
+
+class Scope;
+
 // Solar, lunar and planetary detection state and control class
 class SolarSystemObject
 {
@@ -92,6 +96,38 @@ private:
 
     std::atomic<bool> m_updateDiameters;
     std::atomic<bool> m_disableCustomRateOverride;
+
+    struct RateRequest
+    {
+        int id;
+        bool report;
+        wxString rate;
+        double raOffset;
+        double decOffset;
+        int failures;
+        bool pausing;
+        const char *heldBy;
+        wxStopWatch age;
+    };
+    class RateRequestTimer : public wxTimer
+    {
+        SolarSystemObject *m_owner;
+
+    public:
+        RateRequestTimer(SolarSystemObject *owner) : m_owner(owner) { }
+        void Notify() override { m_owner->SendRequestedTrackingRateFirst(); }
+    };
+    std::unique_ptr<RateRequest> m_rateRequest;
+    RateRequestTimer m_rateRequestTimer;
+    bool m_sendingRateRequest;
+    bool m_rateRequestRefused;
+    int m_lastRateRequestId;
+
+    const char *TrackingRateHeldBy() const;
+    int PutRateRequest(const wxString& rate, double ra_offset, double dec_offset, bool report);
+    void ReportRateRequest(const RateRequest& request, const char *result) const;
+    bool SendRateToMount(const wxString& rate, double ra_offset, double dec_offset);
+    void DeliverRateRequest();
 
     std::vector<cv::Point2f> m_diskContour;
     int m_centoid_x;
@@ -254,6 +290,13 @@ public:
     bool GetMountTrackingState(bool& trackingValid, bool& tracking, wxString& rate, bool& offsetsValid, double& raOffset,
                                double& decOffset);
     bool SetMountTrackingRate(const wxString& rate, double ra_rate, double dec_rate);
+
+    // id: 0 when the mount has the rate, else the number of its MountTrackingRate event
+    bool RequestMountTrackingRate(const wxString& rate, double ra_rate, double dec_rate, bool report, int *id);
+    void SendRequestedTrackingRate();
+    void SendRequestedTrackingRateFirst();
+    void FlushRequestedTrackingRate(Scope *scope);
+    void DropRequestedTrackingRate(const char *reason);
 
     void ShowVisualElements(bool state);
     bool VisualElementsEnabled() { return m_showVisualElements; }

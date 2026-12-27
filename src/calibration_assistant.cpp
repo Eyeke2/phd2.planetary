@@ -714,6 +714,7 @@ bool CalibrationAssistant::PerformSlew(double ra, double dec)
                 return false;
             }
         };
+        pFrame->SendRequestedTrackingRateFirst();
         SlewInBg bg(this, ra, dec);
         m_isSlewing = true;
         // Additional 2-sec delays are used here because some mount controllers report slew-completions before the mount has
@@ -739,6 +740,7 @@ bool CalibrationAssistant::PerformSlew(double ra, double dec)
     {
         wxBusyCursor busy;
         m_isSlewing = true;
+        pFrame->SendRequestedTrackingRateFirst();
         if (!pPointingSource->SlewToCoordinates(ra, dec))
         {
             m_isSlewing = false;

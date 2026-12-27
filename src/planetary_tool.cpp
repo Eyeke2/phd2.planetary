@@ -776,6 +776,7 @@ void PlanetToolWin::OnMinorBodyTrackingClick(wxCommandEvent& event)
 
     if (pPointingSource && pPointingSource->IsConnected())
     {
+        pSolarSystemObj->DropRequestedTrackingRate("a rate is set in the Planetary tool");
         pPointingSource->SetTrackingRate(driveSidereal);
         pPointingSource->SetTrackingRateOffsets(0.0, 0.0);
     }
@@ -954,6 +955,8 @@ void PlanetToolWin::ApplyCurrentCustomRate()
         showFailure(unsupportedMessage(missingRa, missingDec));
         return;
     }
+
+    pSolarSystemObj->DropRequestedTrackingRate("a rate is set in the Planetary tool");
 
     wxString setRateError;
     if (pPointingSource->SetTrackingRate(driveSidereal, &setRateError))
@@ -1291,6 +1294,7 @@ void PlanetToolWin::OnMountTrackingRateClick(wxCommandEvent& event)
         Debug.Write(wxString::Format("Solar/planetary: setting mount tracking rate to %s\n", rateStr));
         if (pPointingSource->m_mountRates[driveRate].canSet)
         {
+            pSolarSystemObj->DropRequestedTrackingRate("a rate is set in the Planetary tool");
             pPointingSource->SetTrackingRate(driveRate == driveCustom ? driveSidereal : driveRate);
             if (!(driveRate == driveCustom && m_overrideCustomRate->IsChecked() && pSolarSystemObj->Get_SolarSystemObjMode()))
                 pPointingSource->SetTrackingRateOffsets(0, 0);
@@ -1306,6 +1310,7 @@ void PlanetToolWin::OnMountTrackingRateClick(wxCommandEvent& event)
         if (pPointingSource->Name().StartsWith(_("EQMOD ASCOM")) &&
             !(driveRate == driveCustom && m_overrideCustomRate->IsChecked() && pSolarSystemObj->Get_SolarSystemObjMode()))
         {
+            pSolarSystemObj->DropRequestedTrackingRate("a rate is set in the Planetary tool");
             Debug.Write(wxString::Format("Solar/planetary: setting RA tracking offset %.6f for EQMOD ASCOM\n", ra_offset));
             pPointingSource->SetTrackingRateOffsets(ra_offset, 0);
         }

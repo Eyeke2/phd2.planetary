@@ -342,6 +342,7 @@ public:
     wxStopWatch m_guidingElapsed;
     // grace period before a mount-tracking-stopped report cancels guiding
     bool m_trackingStopPending;
+    int m_pendingManualMoves; // not in the mount's request count
     wxStopWatch m_trackingStopTimer;
     Star::FindMode m_starFindMode;
     double m_minStarHFD;
@@ -495,6 +496,9 @@ public:
     void ScheduleSecondaryMove(Mount *mount, const GuiderOffset& ofs, unsigned int moveOptions);
     void ScheduleAxisMove(Mount *mount, const GUIDE_DIRECTION direction, int duration, unsigned int moveOptions);
     void ScheduleManualMove(Mount *mount, const GUIDE_DIRECTION direction, int duration);
+    bool HasPendingManualMoves() const { return m_pendingManualMoves > 0; }
+    void SendRequestedTrackingRate();
+    void SendRequestedTrackingRateFirst();
 
     void StartCapturing();
     bool StopCapturing();

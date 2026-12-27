@@ -1583,6 +1583,7 @@ void GearDialog::OnButtonDisconnectScope(wxCommandEvent& event)
             throw THROW_INFO("OnButtonDisconnectScope: called when not connected");
         }
 
+        pFrame->pGuider->m_SolarSystemObject.FlushRequestedTrackingRate(m_pScope);
         m_pScope->Disconnect();
 
         pFrame->StatusMsg(_("Mount Disconnected"));
@@ -1618,6 +1619,7 @@ void GearDialog::OnButtonDisconnectAuxScope(wxCommandEvent& event)
             throw THROW_INFO("OnButtonDisconnectAuxScope: called when not connected");
         }
 
+        pFrame->pGuider->m_SolarSystemObject.FlushRequestedTrackingRate(m_pAuxScope);
         m_pAuxScope->Disconnect();
         pFrame->StatusMsg(_("Aux Mount Disconnected"));
         EvtServer.NotifyGearChange();
@@ -2158,12 +2160,14 @@ void GearDialog::Shutdown(bool forced)
     if (!forced && m_pScope && m_pScope->IsConnected())
     {
         Debug.AddLine("Shutdown: disconnect scope");
+        pFrame->pGuider->m_SolarSystemObject.FlushRequestedTrackingRate(m_pScope);
         m_pScope->Disconnect();
     }
 
     if (m_pAuxScope && m_pAuxScope->IsConnected())
     {
         Debug.AddLine("Shutdown: disconnect aux scope");
+        pFrame->pGuider->m_SolarSystemObject.FlushRequestedTrackingRate(m_pAuxScope);
         m_pAuxScope->Disconnect();
     }
 

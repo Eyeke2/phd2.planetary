@@ -93,6 +93,7 @@ public:
     void NotifyGuidingParam(const wxString& name, const wxString& val);
     void NotifyConfigurationChange();
     void NotifyGearChange();
+    void NotifyMountTrackingRate(int request, const wxString& rate, const char *result, int waitedMs, const char *heldBy);
     void NotifyStartCapture();
     void NotifyPlanetaryDetection(bool detected, int points, double score, int radius);
     void NotifyDetectionRequest(int frame);
@@ -111,6 +112,7 @@ public:
     // the fast path.
     static bool InRpcCall();
     static void CancelMoveAxisWorkers(Scope *scope);
+    static bool MoveAxisWorkersActive(const Scope *scope);
 
 private:
     void OnEventServerEvent(wxSocketEvent& evt);
